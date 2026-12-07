@@ -1,0 +1,66 @@
+/* Tailwind + shadcn tokens for React islands (React Bits and shadcn/ui components).
+
+   - No Preflight: the Astro pages keep their own hand-written CSS (site.css) untouched.
+   - Tailwind only scans .tsx/.jsx files, so a class name in an .astro file
+     (e.g. "container") never becomes a Tailwind utility by accident.
+   - Utilities sit in a cascade layer, so unlayered site.css rules win on conflicts.
+   - Tokens are namespaced --ui-* so they can't collide with page-level variables
+     (design/styles.astro already defines its own --muted). */
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+
+@source "../**/*.{tsx,jsx}";
+
+/* The site has no dark mode. Tie `dark:` to a .dark class that is never set,
+   so components don't flip to dark styles when the visitor's OS is in dark mode. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Restrained palette: paper base, one ink, one accent. Values mirror site.css. */
+  --ui-paper: #ece8ed;
+  --ui-ink: #0d1a33;
+  --ui-accent: #e3fc00;
+
+  --ui-background: var(--ui-paper);
+  --ui-foreground: var(--ui-ink);
+  --ui-card: #f4f1f5;
+  --ui-muted: color-mix(in oklab, var(--ui-ink) 6%, var(--ui-paper));
+  --ui-muted-foreground: #5a6070;
+  --ui-border: color-mix(in oklab, var(--ui-ink) 16%, transparent);
+  --ui-destructive: #e10000;
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-ink);
+  --color-popover: var(--ui-card);
+  --color-popover-foreground: var(--ui-ink);
+  --color-primary: var(--ui-ink);
+  --color-primary-foreground: var(--ui-paper);
+  --color-secondary: var(--ui-muted);
+  --color-secondary-foreground: var(--ui-ink);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-ink);
+  --color-destructive: var(--ui-destructive);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-border);
+  --color-ring: var(--ui-ink);
+  --color-paper: var(--ui-paper);
+  --color-ink: var(--ui-ink);
+
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Dosis", "Trebuchet MS", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+}

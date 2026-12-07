@@ -5,12 +5,14 @@ import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
 
+import react from '@astrojs/react';
+
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://portfolio-manasi.netlify.app/',
-  integrations: [sitemap()],
+  integrations: [sitemap(), react()],
   // The old projects list now lives at /work.
   redirects: {
     '/projects': '/work',
