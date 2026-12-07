@@ -18,6 +18,23 @@ React is available **only as islands** for animated or interactive pieces (React
 - Mount in Astro with a hydration directive, usually `client:visible` (`client:load` only if it's above the fold and must run immediately):
   `<SplitText client:visible text="..." />`
 - Every animated island must respect `prefers-reduced-motion: reduce` and render the final, static state instead (check `window.matchMedia("(prefers-reduced-motion: reduce)")` or the component's own prop if it has one).
+- The shadcn MCP suggests `pnpm dlx …` commands; pnpm isn't installed on this Mac, so run them with `npx` instead.
+- React Bits files are plain source, so they must pass `npx tsc --noEmit` (Astro's strict tsconfig needs type-only imports, e.g. `import { type CSSProperties } from 'react'`).
+
+### Installed React Bits components
+
+Both are in `src/components/react/`, use GSAP, and already handle reduced motion (StrokeText jumps to the finished state; FoldText swaps the fold for a 0.2s fade). Tested on a dev page, no console errors.
+
+- **StrokeText** (`StrokeText.tsx`): outline draws on, then the fill wipes in.
+  - Single line of SVG text only, no wrapping: short phrases like "About me." or a pull-quote line.
+  - It renders a `role="img"` span with `aria-label`, so put it **inside** the real heading tag: `<h1><StrokeText client:load text="About me." … /></h1>`.
+  - Its defaults don't match the site: set `fontFamily`, `fontWeight`, `fontSize` (px number; it shrinks to fit narrower containers), `strokeColor` and `fillColor` (default stroke is purple).
+  - With the defaults the fill only finishes about 4s after load. For a hero, shorten it (e.g. `drawDuration={1}` `fillDelay={0}`).
+  - Without JS the SVG stays hidden: add a `<noscript>` text fallback inside the heading.
+- **FoldText** (`FoldText.tsx`): text unfolds into place like creased paper.
+  - Defaults are display-sized (80px, weight 800, tight tracking). For body text pass `fontSize="inherit" fontWeight="inherit" style={{ lineHeight: 1.55, letterSpacing: 0 }}`.
+  - `splitBy="line"` splits on `\n` in the text, not on visual line wraps. Put explicit line breaks in the string for a line-by-line unfold.
+  - Pieces start at opacity 0; `SiteLayout.astro` has a `<noscript>` style that shows them flat without JS.
 
 ## Design rules
 
