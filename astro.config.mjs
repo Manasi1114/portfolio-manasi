@@ -13,9 +13,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://portfolio-manasi.netlify.app/',
   integrations: [sitemap(), react()],
-  // The old projects list now lives at /work.
+  // Pages the homepage has replaced: old links land on the matching part of it.
   redirects: {
-    '/projects': '/work',
+    '/projects': '/#work',
+    '/work': '/#work',
+    '/design': '/#outside',
+    '/socials': '/#contact',
+    '/sitemap': '/#contents',
   },
 
   vite: {

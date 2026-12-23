@@ -4,7 +4,7 @@ description: "Finally, we successfully planned a group trip to a new city. City 
 category: "Travel"
 caption: "Udaipur, the City of Lakes"
 order: 3
-date: "28th Aug'25"
+date: "28 Aug 2025"
 layout: ../../layouts/BlogLayout.astro
 ---
 

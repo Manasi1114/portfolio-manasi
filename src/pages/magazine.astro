@@ -1,34 +1,26 @@
 ---
-// Magazine (Figma: Page · Magazine).
+// Magazine. Photos and their rows are PHOTOS in src/data/site.js.
 import SiteLayout from "../layouts/SiteLayout.astro";
-import Title from "../components/Title.astro";
 import { PHOTOS } from "../data/site.js";
-const heights = [500, 360, 440, 560, 600, 440];
+
+const lead = "Photographs from campus, cities and the light in between.";
 ---
 
-<SiteLayout title="Magazine" description="Photographs from campus, cities and the light in between.">
-  <section class="tile t-navy pad-lg">
-    <p class="label">Off the clock · Magazine</p>
-    <Title text="I see." />
-    <p class="lede">Photographs from campus, cities and the light in between.</p>
-  </section>
-
-  {PHOTOS.map((row, r) => (
-    <div class={`row ${row.length === 3 ? "row-3" : row.length === 2 ? (r === 0 ? "row-2-1" : "row-1-1") : ""} mag-row`} style={`--h: ${heights[r]}px;`}>
-      {row.map((p) => (
-        <figure>
-          <div class="media mag"><img src={p.src} alt={p.caption} loading="lazy" /></div>
-          <figcaption class="figcap">{p.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
-  ))}
+<SiteLayout title="Magazine" section="outside" description={lead}>
+  <div class="open">
+    <h1>Magazine</h1>
+    <p class="lead">{lead}</p>
+  </div>
+  <div class="roll">
+    {PHOTOS.map((row, r) => (
+      <div class:list={{ inset: r % 3 !== 1 }}>
+        {row.map((p) => (
+          <figure style={`--r: ${(p.w / p.h).toFixed(3)}`}>
+            <img src={p.src} width={p.w} height={p.h} alt={p.caption} loading={r ? "lazy" : "eager"} />
+            <figcaption class="cap">{p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+  </div>
 </SiteLayout>
-
-<style>
-  .mag { height: var(--h); }
-  @media (max-width: 860px) {
-    .mag-row { grid-template-columns: 1fr !important; }
-    .mag { height: auto; aspect-ratio: 4 / 3; }
-  }
-</style>

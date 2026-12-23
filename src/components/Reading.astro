@@ -1,0 +1,33 @@
+---
+// A page to read: a big title, one comfortable column, and the facts in the margin.
+// Used by posts, field reports, poems and quotes.
+//   facts: [["Place", "Surat"], …]
+//   image: { src, alt, caption, focus }, a wide photo that runs off the right edge
+//   next:  { label, title, href, note }
+import { slanted } from "../data/site.js";
+const { label, title, lead, facts = [], image, next, textClass = "" } = Astro.props;
+---
+
+<article>
+  <div class="open">
+    <p class="lab">{label}</p>
+    <h1 set:html={slanted(title)} />
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {image && (
+    <figure class="wide">
+      <img src={image.src} alt={image.alt ?? ""} style={`object-position: ${image.focus ?? "center"}`} />
+      {image.caption && <figcaption class="cap">{image.caption}</figcaption>}
+    </figure>
+  )}
+  <div class="read">
+    <dl>{facts.filter(([, v]) => v).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <div class:list={["txt", textClass]}><slot /></div>
+  </div>
+</article>
+{next && (
+  <a class="next" href={next.href}>
+    <span class="lab">{next.label}</span>
+    <span><b class="hl" set:html={slanted(next.title)} />{next.note && <i>{next.note}</i>}</span>
+  </a>
+)}

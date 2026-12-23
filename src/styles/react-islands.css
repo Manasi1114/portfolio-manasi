@@ -20,15 +20,15 @@
 
 :root {
   /* Restrained palette: paper base, one ink, one accent. Values mirror site.css. */
-  --ui-paper: #ece8ed;
-  --ui-ink: #0d1a33;
-  --ui-accent: #e3fc00;
+  --ui-paper: #fbfaf5;
+  --ui-ink: #090c02;
+  --ui-accent: #fecf00;
 
   --ui-background: var(--ui-paper);
   --ui-foreground: var(--ui-ink);
-  --ui-card: #f4f1f5;
+  --ui-card: #ffffff;
   --ui-muted: color-mix(in oklab, var(--ui-ink) 6%, var(--ui-paper));
-  --ui-muted-foreground: #5a6070;
+  --ui-muted-foreground: #55584f;
   --ui-border: color-mix(in oklab, var(--ui-ink) 16%, transparent);
   --ui-destructive: #e10000;
   --radius: 0.25rem;

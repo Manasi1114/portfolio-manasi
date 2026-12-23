@@ -1,126 +1,268 @@
 ---
-// Homepage (Figma: Homepage Final).
-import SiteLayout from "../layouts/SiteLayout.astro";
-import { CV_URL, EMAIL, INSTAGRAM, PROJECTS } from "../data/site.js";
-const [p1, p2, p3] = PROJECTS;
+// Homepage: "Letters from an open book".
+// It has its own styles (src/styles/home.css) and motion (src/scripts/home.js),
+// so nothing here changes the other pages, which use SiteLayout.
+import "../styles/home.css";
+import Head from "../components/Head.astro";
+import Menu from "../components/Menu.astro";
+import { CV_URL, EMAIL, LINKS, OUTSIDE } from "../data/site.js";
+
+const title = "Manasi Shrivastava · UI/UX and visual designer";
+const description =
+  "Sharply researched, value-based clean design. Product and interface design by Manasi Shrivastava, shaped by a background in publishing, typography and ecology.";
+
+// The contents page: [name, link, page number].
+const CHAPTERS = [
+  ["Hotel in Virpur", "#hotel", 4],
+  ["Fieldwork", "#fieldwork", 6],
+  ["Book-tracking app", "#book-app", 8],
+  ["A Walk in the Park", "#walk", 10],
+  ["How I work", "#how", 12],
+  ["About me", "#about", 14],
+  ["Outside work", "#outside", 16],
+];
 ---
 
-<SiteLayout section="">
-  <!-- Band 1: hero | featured + right now -->
-  <div class="row row-2-1">
-    <section class="tile t-navy pad-lg" style="gap: 24px;">
-      <p class="label">Hello, I’m Manasi</p>
-      <h1 class="display d-xl"><span class="red">Sharply</span> researched,<br />value-based clean design<span class="lime">.</span></h1>
-      <p class="lede">
-        I design websites, digital products and books, starting from field research. Freelancing now · M.Des.
-        Communication Design, Dhirubhai Ambani University, 2026.
-      </p>
-      <div class="btns push">
-        <a class="btn" href="/work">See selected work →</a>
-        <a class="btn btn-lime" href={CV_URL}>Download CV</a>
-        <a class="btn btn-ghost" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Project enquiry")}`}>Available for work</a>
-      </div>
-    </section>
-    <div class="col">
-      <div class="media fill" style="flex: 1; min-height: 240px;">
-        <span class="caption-strip" style="background: var(--white); color: var(--navy); border: 1px solid var(--steel); font-size: 16px; padding: 10px 14px;">
-          Featured · {p1.title}
-        </span>
-      </div>
-      <section class="tile t-steel">
-        <div class="top"><p class="label">Right now</p><span class="dot" aria-hidden="true"></span></div>
-        <p style="font-size: 26px; line-height: 1.25;">Freelancing · Ahmedabad, Bangalore</p>
-        <p class="small" id="ist-time">Based in India (IST).</p>
-      </section>
-    </div>
-  </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} description={description} />
+  </head>
+  <body>
+    <a class="skip" href="#contents">Skip to contents</a>
+    <main>
+      <!-- Pages 0–1: opening -->
+      <section class="sp hero" id="top">
+        <div class="right"></div>
+        <Menu />
 
-  <!-- Band 2: stats + projects | off the clock + collections -->
-  <div class="row row-2-1">
-    <div class="col">
-      <div class="row row-4">
-        <div class="tile t-white"><p class="num">03</p><p class="muted small">Projects</p></div>
-        <div class="tile t-white"><p class="num">02</p><p class="muted small">Collections</p></div>
-        <div class="tile t-white"><p class="num">IST</p><p class="muted small">Ahmedabad · IST</p></div>
-        <div class="tile t-ice"><p class="num" style="font-size: clamp(26px, 2.4vw, 40px);">Approach</p><p class="muted small">Research led</p></div>
-      </div>
-
-      <article class="media" style="min-height: 460px; flex: 1;">
-        <span class="tag tag-lime" style="position: absolute; top: 20px; left: 20px;">{p1.n} / 03</span>
-        <div class="tile t-white" style="position: absolute; left: 20px; bottom: 20px; width: min(480px, calc(100% - 40px)); gap: 8px;">
-          <p class="label muted">{p1.meta}</p>
-          <h2 class="display d-sm">{p1.title}</h2>
-          <p class="link">Case study coming soon</p>
+        <p class="lab">UI/UX and visual designer, open to roles in Bangalore</p>
+        <h1 id="tag" aria-label="Sharply researched, value-based clean design.">
+          <span class="l" aria-hidden="true">Sharply researched,</span>
+          <span class="l" aria-hidden="true">value-based clean</span>
+          <span class="l big" aria-hidden="true">design.</span>
+        </h1>
+        <p class="lead intro">
+          Product and interface design, shaped by a background in publishing, typography and ecology.
+        </p>
+        <p class="act">
+          <a class="btn" href="#work">See selected work</a>
+          <a href={`mailto:${EMAIL}`}>Email me</a>
+        </p>
+        <div class="who">
+          <p class="v hey">Hello,<br />I’m Manasi.</p>
+          <img
+            class="me"
+            src="/web/home/portrait.webp"
+            width="800"
+            height="1017"
+            alt="Manasi, smiling, in an embroidered cotton kurta"
+            fetchpriority="high"
+          />
         </div>
-      </article>
+      </section>
 
-      <div class="row row-1-1">
-        {[p2, p3].map((p, i) => (
-          <article class="tile t-ice" style="min-height: 260px;">
-            <div class="top"><p class="label">{p.meta}</p><span class={i === 0 ? "tag tag-lime" : "tag"}>{p.n}</span></div>
-            <h2 class="display d-sm push">{p.title}</h2>
-            <p class="link">Case study coming soon</p>
+      <!-- Pages 2–3: contents. Pointing at a chapter fills the left page with its first letter. -->
+      <section class="sp fold toc" id="contents">
+        <div class="ini" aria-hidden="true">
+          {["Contents", ...CHAPTERS.map(([name]) => String(name))].map((name, i) => <b class:list={{ on: i === 0 }}>{name[0]}</b>)}
+        </div>
+        <div class="c">
+          <h2>Contents</h2>
+          <ol>
+            {CHAPTERS.map(([name, href, page]) => (
+              <li><a href={String(href)}><span>{name}</span><span>{page}</span></a></li>
+            ))}
+          </ol>
+        </div>
+        <span class="fo a">2</span><span class="fo b">3</span>
+      </section>
+
+      <!-- Pages 4–11: the projects. Each article is one spread; on wide screens the pages turn. -->
+      <section class="work" id="work" aria-label="Selected work">
+        <div class="stage">
+          <article class="spread" id="hotel">
+            <div class="pg l sky">
+              <b class="giant" aria-hidden="true">H</b>
+              <img class="ph ph-1" src="/web/home/hotel-booking.webp" width="741" height="792" alt="Booking form with dates, guests and a Book a room button" />
+              <img class="ph ph-2" src="/web/home/hotel-room.webp" width="741" height="1362" alt="Double Room screen with photos of the room" />
+              <span class="fo a">4</span>
+            </div>
+            <div class="pg r">
+              <div class="txt stack">
+                <p class="lab">Client project, website</p>
+                <h2>Hotel in Virpur</h2>
+                <p class="lead">
+                  A booking site for a hotel in Gujarat. Guests choose a room and dates, and the site writes the WhatsApp
+                  message for them.
+                </p>
+                <dl>
+                  <dt>Role</dt><dd>UI/UX designer</dd>
+                  <dt>Year</dt><dd>2026</dd>
+                  <dt>Languages</dt><dd>English, Hindi, Gujarati</dd>
+                </dl>
+              </div>
+              <span class="fo b">5</span>
+            </div>
           </article>
-        ))}
-      </div>
-    </div>
 
-    <div class="col">
-      <section class="tile t-navy fill">
-        <p class="label">Off the clock</p>
-        <h2 class="display d-sm" style="font-size: 34px;">Who am I when I’m off the clock?</h2>
-        <div class="tags push">
-          <a class="tag tag-lime" href="/poetry">Poetry</a>
-          <a class="tag" href="/quotes">Quotes</a>
-          <a class="tag" href="/bookhouse">Bookhouse</a>
-          <a class="tag" href="/blog">Blog</a>
-          <a class="tag" href="/magazine">Magazine</a>
+          <article class="spread" id="fieldwork">
+            <div class="pg l edge">
+              <b class="giant" aria-hidden="true">F</b>
+              <img class="ponk" src="/web/home/ponk.webp" width="1600" height="953" alt="A bunch of ponk, green sorghum, from the Surat market" />
+              <span class="fo a">6</span>
+            </div>
+            <div class="pg r">
+              <img class="mela" src="/web/home/seondha.webp" width="1600" height="738" alt="Crowds beside the river Sindh at Seondha" />
+              <div class="txt stack fw">
+                <h2>Fieldwork</h2>
+                <div>
+                  <h3><a href="/projects/project-1">Ponk Nagari of Surat</a></h3>
+                  <p>An ethnographic study of a seasonal market in Surat, Gujarat.</p>
+                </div>
+                <div>
+                  <h3><a href="/projects/project-2">Janatotsav, Seondha</a></h3>
+                  <p>
+                    A social affair in Seondha, Madhya Pradesh: the river Sindh, the Sankua waterfall and the legends
+                    around it.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="spread" id="book-app">
+            <div class="pg l yel">
+              <b class="giant" aria-hidden="true">B</b>
+              <span class="fo a">8</span>
+            </div>
+            <div class="pg r">
+              <div class="txt stack">
+                <p class="lab">Concept, mobile app</p>
+                <h2>Book-tracking app</h2>
+                <p class="lead">An app for logging the books you read and writing down what you thought of them.</p>
+                <dl>
+                  <dt>Role</dt><dd>Solo: concept, structure, interface</dd>
+                  <dt>Status</dt><dd>In progress</dd>
+                </dl>
+              </div>
+              <span class="fo b">9</span>
+            </div>
+          </article>
+
+          <!-- The same map sits on both pages, half on each, so it crosses the fold. -->
+          <article class="spread park" id="walk">
+            <div class="pg l teal">
+              <div class="ttl">
+                <p class="lab">Master’s thesis, printed guidebook</p>
+                <h2>A Walk in the Park</h2>
+              </div>
+              <img
+                class="map"
+                src="/web/home/walk-map.webp"
+                width="1112"
+                height="788"
+                alt="An open spread of A Walk in the Park with an illustrated map of Indroda Nature Park"
+              />
+              <span class="fo a">10</span>
+            </div>
+            <div class="pg r teal">
+              <p class="lead ttl">
+                A guidebook for 10 to 14-year-olds visiting an urban forest park in Gandhinagar.
+              </p>
+              <img class="map" src="/web/home/walk-map.webp" width="1112" height="788" alt="" />
+              <dl class="pk">
+                <dt>Role</dt><dd>Research, photography, writing, illustration and layout</dd>
+                <dt>Year</dt><dd>2026</dd>
+              </dl>
+              <span class="fo b">11</span>
+            </div>
+          </article>
         </div>
       </section>
-      <section class="tile t-steel fill">
-        <div class="top"><p class="label">My collection</p><span class="tag">01</span></div>
-        <h2 class="display d-sm">Design Notes</h2>
-        <p class="small">Process, references and sketches.</p>
-        <a class="btn push" href="/design">Explore →</a>
-      </section>
-      <section class="tile t-white fill">
-        <div class="top"><p class="label">My collection</p><span class="tag tag-lime">02</span></div>
-        <h2 class="display d-sm">Source Catalogue</h2>
-        <p class="small">A collected index of design styles.</p>
-        <a class="btn btn-red push" href="/design-source-catalogue">Explore →</a>
-      </section>
-    </div>
-  </div>
 
-  <!-- Band 3: contact | socials -->
-  <div class="row row-2-1">
-    <section class="tile t-navy pad-lg">
-      <p class="label">Come, say hello to me!</p>
-      <a class="email push" href={`mailto:${EMAIL}`}>{EMAIL} →</a>
-    </section>
-    <nav class="tile t-white" aria-label="Elsewhere" style="padding-top: 8px; padding-bottom: 8px;">
-      <ul class="list">
-        <li><a href={INSTAGRAM.url}><span>Instagram</span><span aria-hidden="true">→</span></a></li>
-        <li><a href={`mailto:${EMAIL}`}><span>Email</span><span aria-hidden="true">→</span></a></li>
-        <li><a href="/socials" style="border-bottom: 0;"><span>All links</span><span aria-hidden="true">→</span></a></li>
-      </ul>
-    </nav>
-  </div>
+      <!-- Pages 12–13 -->
+      <section class="sp fold how" id="how">
+        <div class="c">
+          <h2>How I work</h2>
+          <ol>
+            <li><h3 class="it">Read</h3><p>The people, the content and the place, before anything else.</p></li>
+            <li><h3 class="ol">Sketch</h3><p>Structure on paper before pixels on screen.</p></li>
+            <li><h3>Design</h3><p>Flows, systems and type in Figma.</p></li>
+            <li><h3 class="mo">Build</h3><p>A working prototype in code, so I can see it behave.</p></li>
+          </ol>
+        </div>
+        <span class="fo a">12</span><span class="fo b">13</span>
+      </section>
 
-  <script is:inline>
-    // "It's 11:30 am for Manasi (IST) — she's probably deep in a layout."
-    (function () {
-      var el = document.getElementById("ist-time");
-      if (!el) return;
-      function update() {
-        var now = new Date();
-        var time = now.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
-        var hour = Number(now.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }));
-        var doing = hour < 7 ? "probably asleep" : hour < 10 ? "probably sketching over chai" : hour < 19 ? "probably deep in a layout" : hour < 23 ? "probably reading" : "probably asleep";
-        el.textContent = "It’s " + time.toLowerCase() + " for Manasi (IST) — she’s " + doing + ".";
-      }
-      update();
-      setInterval(update, 30000);
-    })();
-  </script>
-</SiteLayout>
+      <!-- Pages 14–15 -->
+      <section class="sp fold two" id="about">
+        <div class="c stack">
+          <h2>About me</h2>
+          <p class="say">
+            I came to UI/UX through publishing: laying out books, typesetting chapters, building glossaries.
+          </p>
+          <p>
+            That work taught me to care about structure, rhythm and how people read, and I bring the same care to
+            interfaces.
+          </p>
+          <p><a href="/about">More about me</a></p>
+        </div>
+        <div class="c stack">
+          <h3>Glossary</h3>
+          <div>
+            <p class="lab">Practice</p>
+            <p class="x">User research, wireframing, prototyping, layout and typesetting, front-end builds</p>
+          </div>
+          <div>
+            <p class="lab">Studied</p>
+            <p class="x">
+              Master’s in Communication Design, Dhirubhai Ambani University. Computer science degree. Google UX Design
+              certificate.
+            </p>
+          </div>
+          <div>
+            <p class="lab">Tools</p>
+            <p class="x">Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</p>
+          </div>
+        </div>
+        <span class="fo a">14</span><span class="fo b">15</span>
+      </section>
+
+      <!-- Pages 16–17 -->
+      <section class="sp fold two" id="outside">
+        <div class="c">
+          <h2>Outside work</h2>
+          <ul class="ix">
+            {OUTSIDE.map(([name, href, kind]) => (
+              <li><a href={href}>{name}</a><i></i><span>{kind}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="c">
+          <blockquote>
+            They know when to shut up and listen<br />They discern the scent of flowers unseen<br />Autumn leaves fight
+            to hit their feet<br />Birds chirping the morning breeze<br />Secretly nod as they leave their seat.
+          </blockquote>
+          <p class="lab">From <a href="/poetry/poetry-3">“Study of People”</a>, a poem of mine</p>
+        </div>
+        <span class="fo a">16</span><span class="fo b">17</span>
+      </section>
+
+      <!-- Ending -->
+      <section class="sp end" id="contact">
+        <h2 class="v" id="bye" aria-label="Come, say hello.">
+          <span aria-hidden="true">Come, say <mark>hello.</mark></span>
+        </h2>
+        <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <p class="v q lead now" id="now">I’m in India (IST).</p>
+        <p class="links">{LINKS.map(([name, href]) => <a href={href}>{name}</a>)}</p>
+        <small>© 2026 Manasi Shrivastava</small>
+      </section>
+    </main>
+
+    <script>
+      import "../scripts/home.js";
+    </script>
+  </body>
+</html>

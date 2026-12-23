@@ -1,0 +1,90 @@
+/* Shared by every page with the portfolio's own look: colours, typefaces, basics and the menu.
+   home.css (homepage) and site.css (all other pages) build on this.
+
+   Sizes: --u is one pixel of the 1440px-wide design, so the pages scale with the window. */
+
+:root {
+  --ink: #090c02;
+  --paper: #fbfaf5;
+  --orange: #e55812; /* buttons, line under the email address, keyboard focus */
+  --yellow: #fecf00; /* opening page, highlights */
+
+  --g: "DM Serif Display", Georgia, serif; /* headings, quotes and poems */
+  --s: "Dosis", "Trebuchet MS", sans-serif; /* reading text */
+  --m: "DM Mono", ui-monospace, monospace; /* small labels */
+  --v: "Bricolage Grotesque", system-ui, sans-serif; /* Manasi's own voice: "Hello", "Come, say hello" */
+
+  --u: calc(100vw / 1440);
+  --mx: calc(40 * var(--u)); /* side margin */
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.55 var(--s);
+  font-synthesis: none;
+}
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+img { display: block; height: auto; }
+p { text-wrap: pretty; }
+ol, ul { list-style: none; padding: 0; }
+h1, h2, h3 { font-family: var(--g); font-weight: 400; line-height: 1; }
+mark { display: inline-block; padding: 0 0.06em 0.05em; background: var(--yellow); color: var(--ink); }
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  left: 12px;
+  top: -80px;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: #fff;
+}
+.skip:focus { top: 12px; }
+.lab, dt, small {
+  font: 400 12px/1.55 var(--m);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* menu (Menu.astro) */
+.brand {
+  position: absolute;
+  z-index: 4;
+  left: var(--mx);
+  top: calc(40 * var(--u));
+  font: 300 20px/1.55 var(--m);
+  text-decoration: none;
+}
+.nav {
+  position: absolute;
+  z-index: 4;
+  right: var(--mx);
+  top: calc(32 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(36 * var(--u));
+  font-size: 17px;
+}
+.nav a { padding: 10px 0; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.nav .cv { padding: 14px 22px; background: var(--ink); color: #fff; font-weight: 500; line-height: 1.2; }
+.menu { display: none; }
+.mail {
+  overflow-wrap: anywhere; /* never cut off on a very narrow screen */
+  border-bottom: 4px solid var(--orange);
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  :root { --u: calc(100vw / 390); --mx: 20px; }
+  .brand { top: 20px; }
+  .nav { display: none; }
+  .menu { display: block; position: absolute; z-index: 4; right: 20px; top: 14px; padding: 10px 0; font-size: 16px; }
+}

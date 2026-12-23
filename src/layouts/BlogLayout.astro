@@ -1,49 +1,32 @@
 ---
-// Blog post (Figma: Page · Blog post — Girls’ trip to Udaipur).
+// Blog post (src/pages/posts/*.md and src/pages/blog/*.md).
 import SiteLayout from "./SiteLayout.astro";
-import Title from "../components/Title.astro";
+import Reading from "../components/Reading.astro";
+import { following, plain } from "../data/site.js";
 
-const { frontmatter, url } = Astro.props;
-const posts = Object.values({
-  ...import.meta.glob("../pages/posts/*.md", { eager: true }),
-  ...import.meta.glob("../pages/blog/*.md", { eager: true }),
-}).sort((a, b) => (a.frontmatter.order ?? 9) - (b.frontmatter.order ?? 9));
-const others = posts.filter((p) => p.frontmatter.title !== frontmatter.title);
-const t = frontmatter.title;
+const { frontmatter: f, url, rawContent } = Astro.props;
+const next = following(
+  {
+    ...import.meta.glob("../pages/posts/*.md", { eager: true }),
+    ...import.meta.glob("../pages/blog/*.md", { eager: true }),
+  },
+  url,
+);
+const src = f.image?.url;
+// A post of a sentence or two is set larger.
+const short = rawContent().split(/\s+/).length < 40;
 ---
 
-<SiteLayout title={t} description={frontmatter.description} section="writing">
-  <section class="tile t-navy pad-lg">
-    <p class="label">Blog · {frontmatter.category}</p>
-    <Title text={/[.!?]$/.test(t) ? t : t + "."} />
-  </section>
-
-  <div class="row row-2-1" style="align-items: start;">
-    <div class="col">
-      {frontmatter.image?.url && (
-        <figure class="media" style="aspect-ratio: 904 / 460;">
-          <img src={frontmatter.image.url} alt="" style={`object-position: ${frontmatter.focus ?? "center"}`} />
-          {frontmatter.caption && <figcaption class="caption-strip">{frontmatter.caption}</figcaption>}
-        </figure>
-      )}
-      <article class="tile t-white pad-lg prose">
-        <slot />
-      </article>
-    </div>
-    <aside class="col">
-      <div class="tile t-steel">
-        <p class="label">About this post</p>
-        <ul class="kv">
-          <li><span>Filed under</span><span>{frontmatter.category}</span></li>
-          {frontmatter.date && <li><span>Written</span><span>{frontmatter.date}</span></li>}
-        </ul>
-      </div>
-      <nav class="tile t-white" aria-label="More posts">
-        <p class="label muted">More posts</p>
-        <ul class="list">
-          {others.map((p) => <li><a href={p.url}><span>{p.frontmatter.title}</span><span aria-hidden="true">→</span></a></li>)}
-        </ul>
-      </nav>
-    </aside>
-  </div>
+<SiteLayout title={plain(f.title)} description={f.description} section="outside">
+  <Reading
+    label="Blog"
+    title={f.title}
+    facts={[["Filed under", f.category], ["Written", f.date]]}
+    image={src && !f.portrait && { src, alt: f.alt, caption: f.caption, focus: f.focus }}
+    textClass={short ? "short" : ""}
+    next={{ label: "Next post", title: next.frontmatter.title, href: next.url }}
+  >
+    <slot />
+    {src && f.portrait && <figure><img src={src} alt={f.alt ?? ""} /></figure>}
+  </Reading>
 </SiteLayout>

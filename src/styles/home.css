@@ -1,0 +1,457 @@
+/* Homepage only ("Letters from an open book"). Colours, typefaces and the menu are in base.css.
+   --k is like --u, but for the turning pages: it also shrinks to fit short windows. */
+@import "./base.css";
+
+:root {
+  --sky: #acd7ec;
+  --teal: #407076;
+  --k: min(100vw / 1440, 100vh / 820);
+  --huge: calc(300 * var(--u));
+  --big: calc(122 * var(--u));
+  --h2: max(44px, calc(70 * var(--u)));
+  --h3: max(28px, calc(35 * var(--u)));
+  --lead: max(20px, calc(26 * var(--u)));
+}
+
+html { scroll-behavior: smooth; }
+main { position: relative; overflow: clip; }
+[tabindex="-1"]:focus { outline: none; }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); line-height: 1.1; }
+dl {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 8px 12px;
+  align-items: baseline;
+}
+dd { margin: 0; }
+
+/* ---------- shared pieces ---------- */
+.lead { font-size: var(--lead); line-height: 1.35; }
+.stack > * + * { margin-top: 22px; }
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  background: var(--orange);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.act { display: flex; align-items: center; gap: 26px; }
+.act a { white-space: nowrap; }
+.v { font-family: var(--v); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.v.q { font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; }
+
+/* one spread of the book: a fold down the middle and page numbers in the corners */
+.sp { position: relative; }
+.c { position: relative; z-index: 1; }
+.fold::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.16;
+}
+.fo { position: absolute; z-index: 2; bottom: 26px; font: 400 12px/1.55 var(--m); letter-spacing: 0.1em; }
+.fo.a { left: var(--mx); }
+.fo.b { right: var(--mx); }
+
+/* ---------- opening ---------- */
+.hero { height: calc(930 * var(--u)); min-height: 600px; }
+.right {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 50%;
+  background: var(--yellow);
+}
+.hero .lab { position: absolute; z-index: 1; left: var(--mx); top: calc(124 * var(--u)); }
+h1 {
+  position: absolute;
+  z-index: 3;
+  left: calc(36 * var(--u));
+  top: calc(162 * var(--u));
+  font-size: var(--big);
+  white-space: nowrap;
+  cursor: default;
+}
+h1 .l { display: block; }
+h1 .big { font-size: var(--huge); line-height: 0.9; }
+.intro {
+  position: absolute;
+  z-index: 1;
+  left: var(--mx);
+  top: calc(712 * var(--u));
+  width: calc(525 * var(--u));
+  font-size: max(17px, calc(26 * var(--u)));
+}
+.hero .act { position: absolute; z-index: 4; left: var(--mx); top: calc(826 * var(--u)); }
+.hey {
+  position: absolute;
+  z-index: 1;
+  left: calc(100% - 358 * var(--u));
+  top: calc(372 * var(--u));
+  font-size: calc(50 * var(--u));
+  line-height: 0.98;
+}
+.me {
+  position: absolute;
+  z-index: 1;
+  right: calc(48 * var(--u));
+  bottom: 0;
+  width: calc(346 * var(--u));
+}
+
+/* on short laptop windows the opening shrinks so the buttons stay in view */
+@media (min-width: 901px) {
+  .hero {
+    --u: min(100vw / 1440, max(100vh, 600px) / 930);
+    --big: calc(122 * var(--u));
+    --huge: calc(300 * var(--u));
+  }
+}
+
+/* letters that come loose (home.js wraps every letter in these) */
+.w { display: inline-block; white-space: nowrap; }
+.w i { display: inline-block; position: relative; font-style: normal; will-change: transform; }
+.w i > * { display: block; font-weight: inherit; transition: translate 0.35s ease-out; }
+.w i:hover > * { translate: 0 -0.08em; } /* the letter under the mouse lifts a little */
+.w i > b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none; /* copying the tagline should not copy every letter twice */
+}
+.w i > b.f2 { font-family: var(--v); font-weight: 800; }
+.f0 { -webkit-text-stroke: 1.5px currentColor; -webkit-text-fill-color: transparent; }
+.f1 { font-family: var(--g); font-style: italic; }
+.f3 { font-family: var(--m); }
+.f4 {
+  font-family: var(--g);
+  font-style: italic;
+  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+.fly i { pointer-events: none; } /* letters in the air never cover a link, or start the motion again */
+
+/* ---------- contents ---------- */
+.toc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: calc(150 * var(--u)) 0;
+  overflow: hidden;
+}
+.toc .c { padding: 0 var(--mx) 0 calc(70 * var(--u)); }
+.toc ol { margin-top: calc(44 * var(--u)); }
+.toc li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: calc(12 * var(--u)) 0;
+  font: 400 var(--h3) / 1.1 var(--g);
+  text-decoration: none;
+}
+.toc li span:last-child { font: 400 16px/1 var(--m); }
+.toc li a > span:first-child,
+.ix a {
+  background: linear-gradient(var(--yellow), var(--yellow)) 0 88% / 0 0.38em no-repeat;
+  transition: background-size 0.3s;
+}
+.toc li a:hover > span:first-child,
+.toc li a:focus-visible > span:first-child,
+.ix a:hover,
+.ix a:focus-visible { background-size: 100% 0.38em; }
+
+.ini { position: relative; min-height: calc(640 * var(--u)); }
+.ini b {
+  position: absolute;
+  left: calc(50 * var(--u));
+  top: 50%;
+  font: 400 calc(820 * var(--u)) / 0.8 var(--g);
+  transform: translateY(-54%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.ini b.on { opacity: 1; }
+
+/* ---------- the projects ---------- */
+.stage { position: relative; overflow: hidden; background: var(--paper); }
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  min-height: calc(700 * var(--k));
+}
+.pg {
+  --h2: calc(70 * var(--k));
+  --h3: calc(30 * var(--k));
+  --lead: calc(26 * var(--k));
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  font-size: max(15px, calc(18 * var(--k)));
+}
+.pg.sky { background: var(--sky); }
+.pg.yel { background: var(--yellow); }
+.pg.teal { background: var(--teal); color: #fff; }
+.pg .giant {
+  position: absolute;
+  top: 50%;
+  font: 400 calc(1040 * var(--k)) / 0.72 var(--g);
+  transform: translateY(-50%);
+}
+.pg .txt {
+  position: absolute;
+  left: calc(76 * var(--k));
+  right: calc(60 * var(--k));
+  top: 50%;
+  transform: translateY(-52%);
+}
+.pg .txt .lead { max-width: 22em; }
+.edge::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.16;
+}
+
+/* Hotel in Virpur */
+.pg.sky .giant { left: calc(-70 * var(--k)); }
+.ph {
+  position: absolute;
+  width: calc(268 * var(--k));
+  border: calc(8 * var(--k)) solid var(--paper);
+  border-radius: calc(28 * var(--k));
+}
+.ph-1 { left: calc(150 * var(--k)); top: calc(50% - 330 * var(--k)); }
+.ph-2 { left: calc(398 * var(--k)); top: calc(50% - 200 * var(--k)); }
+
+/* Fieldwork */
+.pg.edge .giant { left: calc(90 * var(--k)); }
+.ponk {
+  position: absolute;
+  left: calc(-50 * var(--k));
+  top: calc(50% - 90 * var(--k));
+  width: calc(690 * var(--k));
+  transform: scaleX(-1);
+}
+.mela {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 46%;
+  object-fit: cover;
+  object-position: 52% 50%;
+  -webkit-mask-image: linear-gradient(transparent 1%, #000 30%);
+  mask-image: linear-gradient(transparent 1%, #000 30%);
+}
+.pg .fw { top: calc(50% - 350 * var(--k)); transform: none; }
+.fw h2 { margin-bottom: calc(30 * var(--k)); }
+.fw h3 a { text-decoration-thickness: 1px; }
+.fw h3 a:hover { text-decoration-thickness: 3px; }
+.fw p { max-width: 27em; margin-top: 6px; }
+
+/* Book-tracking app */
+.pg.yel .giant { left: calc(20 * var(--k)); }
+
+/* A Walk in the Park */
+.map { position: absolute; top: calc(50% - 205 * var(--k)); width: calc(860 * var(--k)); max-width: none; }
+.l .map { right: calc(-430 * var(--k)); }
+.r .map { left: calc(-430 * var(--k)); }
+.ttl { position: absolute; top: calc(50% - 350 * var(--k)); }
+.ttl h2 { margin-top: 14px; white-space: nowrap; }
+.l .ttl { left: calc(40 * var(--k)); }
+.pg.r .ttl { left: calc(76 * var(--k)); top: calc(50% - 325 * var(--k)); width: calc(500 * var(--k)); }
+.pk {
+  position: absolute;
+  display: block;
+  left: calc(462 * var(--k));
+  top: calc(50% - 180 * var(--k));
+  width: calc(230 * var(--k));
+}
+.pk dd { margin-bottom: 18px; }
+
+/* turning pages: home.js adds .turn on wide screens, unless motion is turned off */
+.turn .stage { position: sticky; top: 0; height: 100vh; }
+.turn .spread { position: absolute; inset: 0; height: auto; min-height: 0; pointer-events: none; }
+.turn .spread .pg { visibility: hidden; }
+.turn .spread .pg.on { visibility: visible; pointer-events: auto; }
+.leaf {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 0;
+  display: none;
+  width: 50%;
+  height: 100%;
+  perspective: calc(2300 * var(--u));
+  perspective-origin: 0 45%;
+  pointer-events: none;
+}
+.leaf.on { display: block; }
+.st { position: absolute; top: 0; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
+.fc {
+  position: absolute;
+  inset: 0 -0.6px 0 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.fc.bk { inset: 0 0 0 -0.6px; transform: rotateY(180deg); }
+.fc > .pg { position: absolute; top: 0; height: 100%; visibility: visible; }
+.fc > u { position: absolute; inset: 0; }
+
+/* ---------- how I work ---------- */
+.how { padding: calc(170 * var(--u)) var(--mx); }
+.how ol { margin-top: calc(-30 * var(--u)); }
+.how li {
+  display: flex;
+  align-items: baseline;
+  gap: calc(34 * var(--u));
+  height: calc(156 * var(--u));
+}
+.how li:nth-child(1) { margin-left: calc(560 * var(--u)); }
+.how li:nth-child(2) { margin-left: calc(400 * var(--u)); }
+.how li:nth-child(3) { margin-left: calc(240 * var(--u)); }
+.how li:nth-child(4) { margin-left: calc(80 * var(--u)); }
+.how h3 { font-size: var(--big); line-height: 1; white-space: nowrap; }
+.how li p { max-width: 15em; }
+.it { font-style: italic; }
+.ol { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.how .mo { font-family: var(--m); font-weight: 300; letter-spacing: -0.06em; }
+
+/* ---------- about, outside work ---------- */
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: calc(130 * var(--u)) 0 calc(190 * var(--u));
+}
+.two > div { padding: 0 calc(76 * var(--u)) 0 var(--mx); }
+.two > div + div { padding: 0 var(--mx) 0 calc(70 * var(--u)); }
+.say { font: 400 var(--h3) / 1.25 var(--g); }
+.x { margin-top: 6px; font: 400 22px/1.3 var(--g); }
+#outside h2 { margin-bottom: calc(44 * var(--u)); }
+.ix li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: calc(18 * var(--u));
+  font: 400 var(--h3) / 1.1 var(--g);
+}
+.ix a { text-decoration: none; }
+.ix i { flex: 1; border-bottom: 2px dotted var(--ink); opacity: 0.4; }
+.ix span { font: 400 12px/1 var(--m); letter-spacing: 0.1em; text-transform: uppercase; }
+blockquote { margin: 0 0 22px; font: italic 400 max(19px, calc(30 * var(--u))) / 1.5 var(--g); }
+
+/* ---------- ending ---------- */
+.end {
+  min-height: calc(700 * var(--u));
+  padding: calc(130 * var(--u)) var(--mx) 90px;
+  background: var(--ink);
+  color: #fff;
+}
+.end h2 {
+  position: relative;
+  z-index: 3;
+  width: max-content;
+  margin-left: calc(-6 * var(--u));
+  font-size: calc(182 * var(--u));
+  white-space: nowrap;
+  cursor: default;
+}
+.end mark i > b { color: var(--yellow); }
+.mail {
+  display: inline-block;
+  margin-top: calc(70 * var(--u));
+  font-size: max(22px, calc(37 * var(--u)));
+}
+.now { margin-top: 26px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: calc(90 * var(--u)); }
+.end small { position: absolute; right: var(--mx); bottom: 26px; }
+
+/* ---------- phones and small tablets: single pages, one after another ---------- */
+@media (max-width: 900px) {
+  :root {
+    --k: 1px;
+    --h2: 46px;
+    --h3: 28px;
+    --big: calc(56 * var(--u));
+    --huge: calc(112 * var(--u));
+  }
+  .fold::before, .edge::after, .fo { display: none; }
+
+  .hero { display: flex; flex-direction: column; height: auto; min-height: 0; padding: 128px 0 0; }
+  .hero .lab, h1, .intro, .hero .act { position: relative; left: auto; top: auto; margin: 0 20px; }
+  .hero .lab { margin-top: -56px; }
+  h1 { margin: 20px 18px 0; line-height: 1.02; white-space: normal; }
+  h1 .big { line-height: 1; }
+  .intro { width: auto; max-width: 330px; margin-top: 26px; font-size: 20px; }
+  .hero .act { margin-top: 26px; }
+  .right { order: 9; position: relative; inset: auto; height: 460px; margin-top: 64px; }
+  .me { right: auto; left: 50%; width: 300px; transform: translateX(-50%); }
+  .hey { left: 20px; top: auto; bottom: 356px; font-size: 44px; }
+
+  .toc { display: block; padding: 90px 0 80px; }
+  .toc .c { padding: 0 20px; }
+  .toc li a { padding: 9px 0; }
+  .ini { display: none; }
+
+  .spread { display: block; height: auto; min-height: 0; }
+  .pg { --h2: 46px; --h3: 28px; --lead: 20px; font-size: 18px; }
+  .pg.l { height: 520px; }
+  .pg.r { display: flex; flex-direction: column-reverse; }
+  .pg .txt { position: relative; left: 0; right: 0; top: 0; padding: 44px 20px 90px; transform: none; }
+  .pg .giant { font-size: 640px; }
+  .pg.yel .giant { left: 0; }
+  .ph-2 { left: auto; right: 20px; top: 60px; width: 216px; }
+  .ph-1 { display: none; }
+  .ponk { left: -90px; top: 200px; width: 430px; }
+  .mela { position: relative; height: 300px; margin-top: -20px; }
+  .pg .fw { padding-bottom: 20px; }
+
+  .park .pg.l { height: auto; padding: 60px 20px 0; }
+  .park .pg.r { display: block; padding: 32px 20px 70px; }
+  .park .pg .ttl { position: relative; left: 0; top: 0; width: auto; }
+  .park .ttl h2 { white-space: normal; }
+  .park .l .map { position: relative; right: auto; top: auto; width: calc(100% + 24px); margin: 36px 0 0 -12px; }
+  .park .r .map { display: none; }
+  .pk { position: relative; display: grid; left: 0; top: 0; width: auto; margin-top: 26px; }
+  .pk dd { margin: 0; }
+
+  .how { padding: 90px 20px 60px; }
+  .how ol { margin-top: 36px; }
+  .how li, .how li:nth-child(n) { display: block; height: auto; margin: 0 0 30px; }
+  .how h3 { font-size: 81px; }
+  .how li p { max-width: none; margin-top: 6px; }
+
+  .two { display: block; padding: 70px 0; }
+  .two > div, .two > div + div { padding: 0 20px; }
+  .two > div + div { margin-top: 56px; }
+  blockquote { font-size: 19px; }
+
+  .end { padding: 80px 20px; }
+  .end h2 { width: auto; font-size: calc(116 * var(--u)); white-space: normal; }
+  .mail { font-size: 23px; }
+  .now { font-size: 20px; }
+  .links { margin-top: 40px; }
+  .end small { right: auto; left: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { transition: none !important; }
+}

@@ -15,6 +15,7 @@ glance:
   - ["Method", "Ethnography"]
 image:
   url: "/web/ponk.jpg"
+alt: "Bundles of fresh green ponk"
 pubDate: "13th Aug'25"
 ---
 
@@ -32,7 +33,7 @@ Upon entering the market, you are welcomed with the enticing smell of Ponk vadas
 
 On the left hand side stand the Ponk dishes shops that sell Ponk vadas, sandwiches, patties and beverages which garner much of the customer attention. These shops are  generally empty during the day, but see a boom of activity after 6 PM as families come out post office hours. The fresh Ponk shops have lesser customers overall but they are consistent in sales throughout the day. People start coming to shop live, green Ponk as early as 9 AM, and mostly buy it in varying quantities under one kilogram. When you first approach a shop, the person at the counter (galla) offers you a handful of the Ponk seeds to taste test (We had almost half a kilo of Ponk seeds by the end of our first day on the field). There is little to no attempts at bargaining for the price as the neither the owner nor the potential customer has the time to squabble over trivial matter. They may just move onto the next shop. The owner also doesn’t try to retain a purchase. Live, green Ponk is sold at a price of six hundred rupees per kilograms making it a premium commodity.
 
-<img src="/images/ponk1.png" height="300"/>
+<img src="/images/ponk1.png" width="637" height="425" alt="A field of green jowar under a tree" />
 
 The market is a quiet affair till late afternoon, after which it starts to fill up with people of all demographics. The vada stores get easily filled up to brim, and people wait in lines to place their order and get seated. The Ponk shops see a similar traction but the lines are bigger here, as it takes time for buyers to first taste, ask prices, decide the quantity of the produce they want to buy and for the seller to weigh the seeds, put them in respective envelopes, collect the cash, and place the entry into their books. Some customers, however, have not come just for the purchase. They venture inside the shop tent, or walk around it to find the workers hard at work in the process of extracting the Ponk seeds. They try to ask questions about the process, interact with the workers and video-graph the happenings around them. The workers are instructed not to talk as well as do not seem to care to answer mundane questions from outsiders.
 Just as those customers, my fieldwork partner Diksha and I were fascinated by the music infused Ponk extraction process we had seen before on the internet and decided to visit and look into the intricacies of the market. The following report looks, in detail, at the Ponk shop that was studied and the labourers who work at there. The entire extraction process is also discussed along with the spatial mapping. My observations and notes also make their way into the analysis of my experience.

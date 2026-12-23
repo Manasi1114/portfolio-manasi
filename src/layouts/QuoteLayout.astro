@@ -1,21 +1,22 @@
 ---
-// Single quote page, in the Quotes page style.
+// One quote (src/pages/quotes/*.md).
 import SiteLayout from "./SiteLayout.astro";
+import Reading from "../components/Reading.astro";
+import { curly, following } from "../data/site.js";
 
-const { frontmatter: f } = Astro.props;
+const { frontmatter: f, url } = Astro.props;
+const next = following(import.meta.glob("../pages/quotes/*.md", { eager: true }), url);
 ---
 
-<SiteLayout title={`${f.title} — ${f.author}`} description={f.quote} section="writing">
-  <div class="row row-2-1">
-    <blockquote class="tile t-white pad-lg" style="gap: 18px;">
-      <p class="label muted">Quotes · {f.title}</p>
-      <p class="hand" style="font-size: clamp(24px, 2.6vw, 36px); line-height: 1.3;">“{f.quote}”</p>
-      <p class="label muted">— {f.author}{f.bibliography ? `, ${f.bibliography}` : ""}</p>
-    </blockquote>
-    <section class="tile t-navy">
-      <p class="label">Why it stays with me</p>
-      <p style="font-size: 18px;">{f.thoughts}</p>
-      <a class="btn btn-lime push" href="/quotes">← All quotes</a>
-    </section>
-  </div>
+<SiteLayout title={`${f.title}, ${f.author}`} description={f.quote} section="outside">
+  <Reading
+    label="Quote"
+    title={f.title}
+    facts={[["Said by", f.author], ["From", f.bibliography]]}
+    next={{ label: "Next quote", title: next.frontmatter.title, href: next.url, note: next.frontmatter.author }}
+  >
+    <blockquote>“{curly(f.quote)}”</blockquote>
+    <h2>Why it stays with me</h2>
+    <p>{curly(f.thoughts)}</p>
+  </Reading>
 </SiteLayout>

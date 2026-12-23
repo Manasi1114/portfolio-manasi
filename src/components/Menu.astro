@@ -1,0 +1,12 @@
+---
+// The menu at the top of every page. "section" underlines the part of the site you are in.
+import { CV_URL, NAV } from "../data/site.js";
+const { section } = Astro.props;
+---
+
+<a class="brand" href="/">Manasi Shrivastava</a>
+<nav class="nav" aria-label="Main">
+  {NAV.map((l) => <a href={l.href} aria-current={section === l.section ? "true" : undefined}>{l.label}</a>)}
+  <a class="cv" href={CV_URL}>Download CV</a>
+</nav>
+<a class="menu" href="/#contents">Menu</a>

@@ -1,26 +1,54 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: "A Midsummer Night's Dream"
-date: "04-07-2025"
-description: "“My dear Theseus, what these lovers are describing is strange.” — Hippolyta"
+date: "4 Jul 2025"
+description: "Hippolyta: “’Tis strange, my Theseus, that these lovers speak of.”"
 category: "Reading"
 caption: "A Midsummer Night’s Dream, William Shakespeare"
 order: 4
 ---
 
-# Midsummer Night's Dream
+**HIPPOLYTA**\
+’Tis strange, my Theseus, that these lovers speak of.
 
-HIPPOLYTA
-My dear Theseus, what these lovers are describing is strange.
+**THESEUS**\
+More strange than true: I never may believe\
+These antique fables, nor these fairy toys.\
+Lovers and madmen have such seething brains,\
+Such shaping fantasies, that apprehend\
+More than cool reason ever comprehends.\
+The lunatic, the lover and the poet\
+Are of imagination all compact:\
+One sees more devils than vast hell can hold,\
+That is, the madman: the lover, all as frantic,\
+Sees Helen’s beauty in a brow of Egypt:\
+The poet’s eye, in a fine frenzy rolling,\
+Doth glance from heaven to earth, from earth to heaven;\
+And as imagination bodies forth\
+The forms of things unknown, the poet’s pen\
+Turns them to shapes and gives to airy nothing\
+A local habitation and a name.\
+Such tricks hath strong imagination,\
+That if it would but apprehend some joy,\
+It comprehends some bringer of that joy;\
+Or in the night, imagining some fear,\
+How easy is a bush supposed a bear!
 
-THESEUS
-I think the story is more strange than it is true. I don't believe any of these ancient stories or fairy tales. Lovers and madmen have so much going on in their heads, such active imaginations, that they see and hear things that cool, calm, rational people can't understand. Madmen, lovers, and poets all are all controlled by their imaginations: The ones who see devils and monsters all over the place—those are the madmen. _Lovers_, who are just as wild, see a gypsy's face and think it is as beautiful as Helen of Troy's. Poets, who are always glancing around as if they are overcome by passion, make constant connections between things that are earthly and things that are heavenly. And they take the unreal things that tumble out of their imagination and write about them as if they were actual places or things. When people who have such strong imaginations feel some kind of joy, they imagine that it must be some entity or power that brings or creates that joy. Or if, in the night, they feel some fear, they see a bush and imagine it’s a bear!
-
-THESEUS
-The kinder we, to give them thanks for nothing.
-Our sport shall be to take what they mistake,
-And what poor duty cannot do, noble respect
-Takes it in might, not merit.
-Where I have come, great clerks have purposèd To greet me with premeditated welcomes,
-Where I have seen them shiver and look pale,
-Make periods in the midst of sentences, Throttle their practiced accent in their fears, And in conclusion dumbly have broke off, 105 Not paying me a welcome. Trust me, sweet, Out of this silence yet I picked a welcome, And in the modesty of fearful duty I read as much as from the rattling tongue Of saucy and audacious eloquence. Love, therefore, and tongue-tied simplicity In least speak most, to my capacity.
+**THESEUS**\
+The kinder we, to give them thanks for nothing.\
+Our sport shall be to take what they mistake:\
+And what poor duty cannot do, noble respect\
+Takes it in might, not merit.\
+Where I have come, great clerks have purposed\
+To greet me with premeditated welcomes;\
+Where I have seen them shiver and look pale,\
+Make periods in the midst of sentences,\
+Throttle their practised accent in their fears\
+And in conclusion dumbly have broke off,\
+Not paying me a welcome. Trust me, sweet,\
+Out of this silence yet I pick’d a welcome;\
+And in the modesty of fearful duty\
+I read as much as from the rattling tongue\
+Of saucy and audacious eloquence.\
+Love, therefore, and tongue-tied simplicity\
+In least speak most, to my capacity.

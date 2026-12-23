@@ -15,6 +15,7 @@ glance:
   - ["Method", "Field visit"]
 image:
   url: "/web/mela.jpg"
+alt: "Crowds beside the river Sindh at Seondha"
 pubDate: "13th Aug'25"
 ---
 A prominent and historical part of Bundelkhand, Seondha is located forty kilometers north of district Datia in the state of Madhya Pradesh. The shores of the river Sindh occupy the small town’s perimeter and lend it natural wonders not easily found elsewhere in the region. The powerful flow of the river has divided most of the fertile land in 400 by 400 ft. deep moors that make it unsuitable for agricultural purposes. A large fissure has also divided Seondha in two parts. However, it were these dangerous moors and contested terrain that protected Seondha from enemies up until the eighteenth century.
@@ -25,7 +26,7 @@ The story of the Sanat-kumars goes as follows- The second chapter of Padma Puran
 “The river by the name of Sindh was flowing from Chandpur to the north when the young sages called her. As a result, the river changed her path and came to fill up the wells dug by the sages with a deafening thunder.”
 
 
-<img src="/images/sankua.png" height="300"/>
+<img src="/images/sankua.png" width="668" height="500" alt="Four idols of the Sanat-kumars draped in orange, their names painted above them in Hindi" />
 
 It is said that the Sindh water extinguished the fire within the sages’ consciousness. The place where the water falls is called Sanat-koop or Sankua or the well of Sanat-kumars. It is further said that the various flora getting mixed with the river water turns it into the elixir of immortality. Padma Puran also mentions that bathing in the river water bestows a sun-like glow to the body. Even a disease like leprosy can be cured. There are many more beliefs surrounding the mythical legend of the medicinal qualities of the water. The royal family of Datia used to get its water transported to the fort for this very reason.
 

@@ -1,0 +1,27 @@
+---
+// A page to browse, laid out like an open book: the title stays on the left page
+// while the list scrolls on the right. Used by Blog, Bookhouse, Poetry and Quotes.
+import { OUTSIDE } from "../data/site.js";
+const { title, lead } = Astro.props;
+const others = OUTSIDE.filter(([name]) => name !== title);
+---
+
+<div class="spread">
+  <div class="side">
+    <div>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <slot name="side" />
+      <nav class="also" aria-label="Also outside work">
+        <p class="lab">Also outside work</p>
+        <ul>{others.map(([name, href]) => <li><a class="hl" href={href}>{name}</a></li>)}</ul>
+      </nav>
+    </div>
+  </div>
+  <slot />
+  <!-- phones: the same links, after the list -->
+  <nav class="also end" aria-label="Also outside work">
+    <p class="lab">Also outside work</p>
+    <ul>{others.map(([name, href]) => <li><a class="hl" href={href}>{name}</a></li>)}</ul>
+  </nav>
+</div>

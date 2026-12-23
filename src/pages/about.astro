@@ -1,76 +1,59 @@
 ---
-// About (Figma: Page · About).
+// About.
 import SiteLayout from "../layouts/SiteLayout.astro";
-import Title from "../components/Title.astro";
-import { CV_URL, EMAIL } from "../data/site.js";
+
+const facts = [
+  ["Based in", "Ahmedabad, relocating to Bangalore"],
+  ["Status", "Freelancing, available for work"],
+  ["Studied", "Master’s in Communication Design, Dhirubhai Ambani University, 2026"],
+  ["Approach", "Research led"],
+];
+const glossary = [
+  ["Practice", "User research, wireframing, prototyping, layout and typesetting, front-end builds"],
+  ["Studied", "Master’s in Communication Design, Dhirubhai Ambani University. Computer science degree. Google UX Design certificate."],
+  ["Tools", "Figma, InDesign, Illustrator, Photoshop, Procreate, VS Code, Claude"],
+];
 ---
 
 <SiteLayout title="About" section="about">
-  <div class="row row-2-1">
-    <section class="tile t-navy pad-lg" style="gap: 18px;">
-      <p class="label">About</p>
-      <Title text="About me." />
-      <p class="lede">
-        I design websites, digital products and books, starting from field research. Freelancing now · M.Des.
-        Communication Design, Dhirubhai Ambani University, 2026.
+  <article class="about">
+    <div class="open">
+      <h1>About me</h1>
+      <p class="lead">
+        I came to UI/UX through publishing: laying out books, typesetting chapters, building glossaries.
       </p>
-      <div class="btns">
-        <a class="btn btn-lime" href={CV_URL}>Download CV</a>
-        <a class="btn" href={`mailto:${EMAIL}`}>Say hello →</a>
-      </div>
-    </section>
-    <figure class="media" style="background: var(--paper); min-height: 300px;">
-      <img src="/web/flower1.png" alt="Botanical illustration of a flowering branch with a butterfly" style="object-fit: cover;" />
-    </figure>
-  </div>
-
-  <div class="row row-2-1">
-    <blockquote class="tile t-white pad-lg" style="gap: 16px;">
-      <p class="hand" style="font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3;">
-        “I think the story is more strange than it is true. I don’t believe any of these ancient stories or fairy
-        tales. Lovers and madmen have so much going on in their heads, such active imaginations, that they see and hear
-        things that cool, calm, rational people can’t understand.”
-      </p>
-      <p class="label muted">— William Shakespeare, A Midsummer Night’s Dream</p>
-    </blockquote>
-    <section class="tile t-steel">
-      <p class="label">Why this quote</p>
-      <p style="font-size: 17px;">
-        I think these words were written for me. Shakespeare likely had a vision that a girl in the far corners of the
-        world six hundred years in the future would hold them to her heart and try to live her life that way. I am
-        always on the lookout of documenting everything that I relate; this website is a time capsule for my diaries.
-      </p>
-    </section>
-  </div>
-
-  <div class="row row-4">
-    {[
-      ["Based in", "Ahmedabad", "Relocating to Bangalore", "t-white"],
-      ["Status", "Freelancing", "Available for work", "t-white"],
-      ["Studied", "M.Des", "Communication Design, DAU · 2026", "t-white"],
-      ["Approach", "Research led", "Value-based, clean design", "t-ice"],
-    ].map(([k, v, s, c]) => (
-      <div class={`tile ${c}`}>
-        <p class="label muted">{k}</p>
-        <p class="display d-md" style="font-size: clamp(24px, 2.2vw, 32px);">{v}</p>
-        <p class="muted small">{s}</p>
-      </div>
-    ))}
-  </div>
-
-  <div class="row row-2-1">
-    <div class="tile t-white">
-      <p class="label muted">Skills</p>
-      <p class="display d-xs">Field research &amp; ethnography · Digital experience design · Communication design</p>
+      <img
+        class="me"
+        src="/web/home/portrait.webp"
+        width="800"
+        height="1017"
+        alt="Manasi, smiling, in an embroidered cotton kurta"
+      />
     </div>
-    <div class="tile t-white">
-      <p class="label muted">Tools</p>
-      <p class="display d-xs">Figma · Astro</p>
+    <div class="read">
+      <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div class="txt">
+        <p>
+          That work taught me to care about structure, rhythm and how people read, and I bring the same care to
+          interfaces. I design websites, digital products and books, starting from field research.
+        </p>
+        <blockquote>
+          <span>“More strange than true: I never may believe</span>
+          <span>These antique fables, nor these fairy toys.</span>
+          <span>Lovers and madmen have such seething brains,</span>
+          <span>Such shaping fantasies, that apprehend</span>
+          <span>More than cool reason ever comprehends.”</span>
+        </blockquote>
+        <p class="lab">William Shakespeare, <a href="/blog/my-first-post">A Midsummer Night’s Dream</a></p>
+        <h2>Why this quote</h2>
+        <p>
+          I think these words were written for me. Shakespeare likely had a vision that a girl in the far corners of the
+          world six hundred years in the future would hold them to her heart and try to live her life that way. I am
+          always on the lookout of documenting everything that I relate; this website is a time capsule for my diaries.
+        </p>
+        <h2>Glossary</h2>
+        {glossary.map(([k, v]) => <div class="gloss"><p class="lab">{k}</p><p>{v}</p></div>)}
+      </div>
     </div>
-  </div>
-
-  <section class="tile t-navy pad-lg">
-    <p class="label">Come, say hello to me!</p>
-    <a class="email" href={`mailto:${EMAIL}`}>{EMAIL} →</a>
-  </section>
+  </article>
 </SiteLayout>
