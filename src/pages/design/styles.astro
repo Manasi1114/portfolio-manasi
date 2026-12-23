@@ -3,16 +3,18 @@
 // Style names and traits: UX Planet (credited on the page). Specimens are drawn in code for this page.
 import MainLayout from "../../layouts/MainLayout.astro";
 import { STYLES, GROUPS, SOURCE } from "../../data/design-styles.js";
-import { IMAGES, tileSrc } from "../../data/design-style-images.js";
+import { IMAGES as IMAGE_DATA, tileSrc } from "../../data/design-style-images.js";
 
-const nameOf = Object.fromEntries(STYLES.map((s) => [s.id, s.name]));
+type Example = { src: string; w?: number; h?: number; page: string; title: string; by: string; date: string; lic: string; licUrl: string; see: string; vs: string[] };
+const IMAGES: Record<string, Example> = IMAGE_DATA;
 
-const groupName = Object.fromEntries(GROUPS.map((g) => [g.id, g.name]));
+const nameOf: Record<string, string> = Object.fromEntries(STYLES.map((s) => [s.id, s.name]));
+
+const groupName: Record<string, string> = Object.fromEntries(GROUPS.map((g) => [g.id, g.name]));
 const byGroup = GROUPS.map((g) => ({ ...g, items: STYLES.filter((s) => s.group === g.id).sort((a, b) => a.n - b.n) }));
-const az = [...STYLES].sort((a, b) => a.name.localeCompare(b.name));
 // Each style's name is set in a face that evokes it (tile labels and plate titles).
-const NAME_FONT = {"neoclassical": ["Cinzel", 500, "normal", 1], "baroque": ["Playfair Display", 900, "italic", 1], "aurora": ["Comfortaa", 500, "normal", 0.95], "ethereal": ["Cormorant Garamond", 300, "italic", 1.15], "filigree": ["Pinyon Script", 400, "normal", 1.25], "acanthus": ["Della Respira", 400, "normal", 1], "anthropomorphic": ["Chewy", 400, "normal", 1.05], "pixelart": ["Press Start 2P", 400, "normal", 0.62], "sketch": ["Caveat", 500, "normal", 1.3], "luxurytype": ["Bodoni Moda", 500, "normal", 1.05], "japandi": ["Shippori Mincho", 500, "normal", 1], "memphis": ["Rubik Mono One", 400, "normal", 0.78], "bohemian": ["Amatic SC", 700, "normal", 1.35], "shabbychic": ["Parisienne", 400, "normal", 1.15], "cottagecore": ["Fraunces", 600, "normal", 0.95], "victorian": ["IM Fell English", 400, "normal", 1.05], "artdeco": ["Poiret One", 400, "normal", 1.05], "artnouveau": ["Federant", 400, "normal", 1.05], "mysticalwestern": ["Smokum", 400, "normal", 1.15], "kitsch": ["Lobster", 400, "normal", 1.05], "y2k": ["Audiowide", 400, "normal", 0.9], "bauhaus": ["Jost", 500, "normal", 1], "brutalism": ["Archivo Black", 400, "normal", 0.9], "cybercore": ["Share Tech Mono", 400, "normal", 1], "synthwave": ["Monoton", 400, "normal", 0.82], "vaporwave": ["Major Mono Display", 400, "normal", 0.78], "popart": ["Bangers", 400, "normal", 1.2], "bento": ["Space Grotesk", 600, "normal", 0.95], "graffiti": ["Sedgwick Ave Display", 400, "normal", 1.2], "tenebrism": ["Old Standard TT", 400, "italic", 1], "gothic": ["UnifrakturMaguntia", 400, "normal", 1.1], "pointillism": ["Codystar", 400, "normal", 1], "mixedmedia": ["Permanent Marker", 400, "normal", 0.95], "steampunk": ["Special Elite", 400, "normal", 1], "kawaii": ["Fredoka", 600, "normal", 1], "coquette": ["Petit Formal Script", 400, "normal", 0.92], "surrealism": ["Syne", 800, "normal", 0.92], "utilitarian": ["Space Mono", 400, "normal", 0.88], "midcentury": ["Righteous", 400, "normal", 1], "scrapbook": ["Gochi Hand", 400, "normal", 1.15], "frutigeraero": ["Nunito", 600, "normal", 0.95], "darkacademia": ["EB Garamond", 400, "italic", 1.08], "lightacademia": ["Libre Baskerville", 400, "italic", 0.92], "wabisabi": ["Zen Old Mincho", 700, "normal", 0.95], "wildwest": ["Rye", 400, "normal", 0.95], "nautical": ["Allerta Stencil", 400, "normal", 0.95], "rebus": ["Fredericka the Great", 400, "normal", 1.05], "glassmorphism": ["Outfit", 300, "normal", 1.05], "modulartype": ["Bungee", 400, "normal", 0.85], "neobrutalism": ["Bricolage Grotesque", 800, "normal", 0.92]};
-const nameStyle = (id) => { const f = NAME_FONT[id]; return f ? `font-family:'${f[0]}',var(--display);font-weight:${f[1]};font-style:${f[2]};--nfz:${f[3]}` : ""; };
+const NAME_FONT: Record<string, [string, number, string, number]> = {"neoclassical": ["Cinzel", 500, "normal", 1], "baroque": ["Playfair Display", 900, "italic", 1], "aurora": ["Comfortaa", 500, "normal", 0.95], "ethereal": ["Cormorant Garamond", 300, "italic", 1.15], "filigree": ["Pinyon Script", 400, "normal", 1.25], "acanthus": ["Della Respira", 400, "normal", 1], "anthropomorphic": ["Chewy", 400, "normal", 1.05], "pixelart": ["Press Start 2P", 400, "normal", 0.62], "sketch": ["Caveat", 500, "normal", 1.3], "luxurytype": ["Bodoni Moda", 500, "normal", 1.05], "japandi": ["Shippori Mincho", 500, "normal", 1], "memphis": ["Rubik Mono One", 400, "normal", 0.78], "bohemian": ["Amatic SC", 700, "normal", 1.35], "shabbychic": ["Parisienne", 400, "normal", 1.15], "cottagecore": ["Fraunces", 600, "normal", 0.95], "victorian": ["IM Fell English", 400, "normal", 1.05], "artdeco": ["Poiret One", 400, "normal", 1.05], "artnouveau": ["Federant", 400, "normal", 1.05], "mysticalwestern": ["Smokum", 400, "normal", 1.15], "kitsch": ["Lobster", 400, "normal", 1.05], "y2k": ["Audiowide", 400, "normal", 0.9], "bauhaus": ["Jost", 500, "normal", 1], "brutalism": ["Archivo Black", 400, "normal", 0.9], "cybercore": ["Share Tech Mono", 400, "normal", 1], "synthwave": ["Monoton", 400, "normal", 0.82], "vaporwave": ["Major Mono Display", 400, "normal", 0.78], "popart": ["Bangers", 400, "normal", 1.2], "bento": ["Space Grotesk", 600, "normal", 0.95], "graffiti": ["Sedgwick Ave Display", 400, "normal", 1.2], "tenebrism": ["Old Standard TT", 400, "italic", 1], "gothic": ["UnifrakturMaguntia", 400, "normal", 1.1], "pointillism": ["Codystar", 400, "normal", 1], "mixedmedia": ["Permanent Marker", 400, "normal", 0.95], "steampunk": ["Special Elite", 400, "normal", 1], "kawaii": ["Fredoka", 600, "normal", 1], "coquette": ["Petit Formal Script", 400, "normal", 0.92], "surrealism": ["Syne", 800, "normal", 0.92], "utilitarian": ["Space Mono", 400, "normal", 0.88], "midcentury": ["Righteous", 400, "normal", 1], "scrapbook": ["Gochi Hand", 400, "normal", 1.15], "frutigeraero": ["Nunito", 600, "normal", 0.95], "darkacademia": ["EB Garamond", 400, "italic", 1.08], "lightacademia": ["Libre Baskerville", 400, "italic", 0.92], "wabisabi": ["Zen Old Mincho", 700, "normal", 0.95], "wildwest": ["Rye", 400, "normal", 0.95], "nautical": ["Allerta Stencil", 400, "normal", 0.95], "rebus": ["Fredericka the Great", 400, "normal", 1.05], "glassmorphism": ["Outfit", 300, "normal", 1.05], "modulartype": ["Bungee", 400, "normal", 0.85], "neobrutalism": ["Bricolage Grotesque", 800, "normal", 0.92]};
+const nameStyle = (id: string) => { const f = NAME_FONT[id]; return f ? `font-family:'${f[0]}',var(--display);font-weight:${f[1]};font-style:${f[2]};--nfz:${f[3]}` : ""; };
 // Only the letters used in the style names are downloaded for these faces.
 const nameFonts = "family=Amatic+SC:wght@700&family=Audiowide:wght@400&family=Bangers:wght@400&family=Bricolage+Grotesque:wght@800&family=Chewy:wght@400&family=Codystar:wght@400&family=Comfortaa:wght@500&family=Della+Respira:wght@400&family=EB+Garamond:ital,wght@1,400&family=Federant:wght@400&family=Fraunces:wght@600&family=Fredericka+the+Great:wght@400&family=Gochi+Hand:wght@400&family=Jost:wght@500&family=Libre+Baskerville:ital,wght@1,400&family=Lobster:wght@400&family=Major+Mono+Display:wght@400&family=Nunito:wght@600&family=Old+Standard+TT:ital,wght@1,400&family=Outfit:wght@300&family=Parisienne:wght@400&family=Permanent+Marker:wght@400&family=Petit+Formal+Script:wght@400&family=Playfair+Display:ital,wght@1,900&family=Righteous:wght@400&family=Rubik+Mono+One:wght@400&family=Share+Tech+Mono:wght@400&family=Shippori+Mincho:wght@500&family=Smokum:wght@400&family=Space+Grotesk:wght@600&family=Special+Elite:wght@400&family=Syne:wght@800&family=Zen+Old+Mincho:wght@700&text=%20%26%2C-/2ABCDEFGJKLMNPRSTUVWYabcdefghiklmnopqrstuvwxy&display=swap";
 const fonts =
@@ -140,7 +142,7 @@ const fonts =
                   <div class="fg-refs">
                     <span>See real examples</span>
                     <ul>
-                      {s.refs.map((r) => (
+                      {s.refs.map((r: { url: string; site: string; note: string }) => (
                         <li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.site} ↗</a> {r.note}</li>
                       ))}
                     </ul>
@@ -178,122 +180,122 @@ const fonts =
   </div>
 
   <script>
-    const tiles = [...document.querySelectorAll(".fg-tile")];
-    const sections = [...document.querySelectorAll("[data-group-section]")];
-    const q = document.getElementById("fg-q");
-    const count = document.getElementById("fg-count");
-    const empty = document.getElementById("fg-empty");
+    const tiles = [...document.querySelectorAll<HTMLElement>(".fg-tile")];
+    const sections = [...document.querySelectorAll<HTMLElement>("[data-group-section]")];
+    const q = document.getElementById("fg-q") as HTMLInputElement;
+    const count = document.getElementById("fg-count")!;
+    const empty = document.getElementById("fg-empty")!;
     const state = { q: "", group: "all", order: "n" };
 
     function apply() {
       const term = state.q.trim().toLowerCase();
       let shown = 0;
       tiles.forEach((t) => {
-        const ok = (state.group === "all" || t.dataset.group === state.group) && (!term || t.dataset.text.includes(term));
+        const ok = (state.group === "all" || t.dataset.group === state.group) && (!term || t.dataset.text!.includes(term));
         t.hidden = !ok;
         if (ok) shown++;
       });
       sections.forEach((s) => {
-        const grid = s.querySelector(".fg-grid");
-        const items = [...grid.children];
-        items.sort((a, b) => (state.order === "az" ? a.dataset.name.localeCompare(b.dataset.name) : a.dataset.n - b.dataset.n));
+        const grid = s.querySelector(".fg-grid")!;
+        const items = [...grid.children] as HTMLElement[];
+        items.sort((a, b) => (state.order === "az" ? a.dataset.name!.localeCompare(b.dataset.name!) : Number(a.dataset.n) - Number(b.dataset.n)));
         items.forEach((i) => grid.appendChild(i));
         s.hidden = !items.some((i) => !i.hidden);
       });
       count.textContent = `${shown} of ${tiles.length} styles`;
       empty.hidden = shown > 0;
-      document.querySelectorAll("button[data-group]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.group === state.group)));
-      document.querySelectorAll("button[data-order]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.order === state.order)));
+      document.querySelectorAll<HTMLElement>("button[data-group]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.group === state.group)));
+      document.querySelectorAll<HTMLElement>("button[data-order]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.order === state.order)));
     }
     const clearFilters = () => { if (state.q || state.group !== "all") { state.q = ""; state.group = "all"; q.value = ""; apply(); } };
 
     q.addEventListener("input", () => { state.q = q.value; apply(); });
-    document.querySelectorAll("button[data-group]").forEach((b) => b.addEventListener("click", () => { state.group = b.dataset.group; apply(); }));
-    document.querySelectorAll("button[data-order]").forEach((b) => b.addEventListener("click", () => { state.order = b.dataset.order; apply(); }));
+    document.querySelectorAll<HTMLElement>("button[data-group]").forEach((b) => b.addEventListener("click", () => { state.group = b.dataset.group!; apply(); }));
+    document.querySelectorAll<HTMLElement>("button[data-order]").forEach((b) => b.addEventListener("click", () => { state.order = b.dataset.order!; apply(); }));
     // Family rows in the header behave like the catalogue's style box: opening one only reveals its styles
     // (one family open at a time); the grid below stays as it is.
-    const famBtns = [...document.querySelectorAll(".fg-fam-btn")];
+    const famBtns = [...document.querySelectorAll<HTMLElement>(".fg-fam-btn")];
     famBtns.forEach((b) => b.addEventListener("click", () => {
       const opening = b.getAttribute("aria-expanded") !== "true";
-      famBtns.forEach((o) => { o.setAttribute("aria-expanded", "false"); document.getElementById(`fam-${o.dataset.fam}`).classList.remove("is-open"); });
+      famBtns.forEach((o) => { o.setAttribute("aria-expanded", "false"); document.getElementById(`fam-${o.dataset.fam}`)!.classList.remove("is-open"); });
       if (opening) {
-        const list = document.getElementById(`fam-${b.dataset.fam}`);
+        const list = document.getElementById(`fam-${b.dataset.fam}`)!;
         list.style.setProperty("--fly-top", `${b.offsetTop - 10}px`);
         b.setAttribute("aria-expanded", "true"); list.classList.add("is-open");
       }
     }));
 
     // ---- plate view ----
-    const view = document.querySelector(".fg-view");
-    const vSpec = view.querySelector(".fg-view-spec");
-    const vInfo = view.querySelector(".fg-view-info");
-    const vPos = view.querySelector(".fg-view-pos");
-    let current = null, opener = null;
+    const view = document.querySelector<HTMLDialogElement>(".fg-view")!;
+    const vSpec = view.querySelector<HTMLElement>(".fg-view-spec")!;
+    const vInfo = view.querySelector<HTMLElement>(".fg-view-info")!;
+    const vPos = view.querySelector<HTMLElement>(".fg-view-pos")!;
+    let current: HTMLElement | null = null, opener: HTMLElement | null = null;
 
     const visible = () => tiles.filter((t) => !t.hidden).sort((a, b) =>
       (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
 
-    function show(tile) {
+    function show(tile: HTMLElement) {
       current = tile;
-      const spec = tile.querySelector(".fg-spec").cloneNode(true);
+      const spec = tile.querySelector(".fg-spec")!.cloneNode(true) as HTMLElement;
       spec.setAttribute("role", "img");
       spec.setAttribute("aria-label", `Specimen of ${tile.dataset.name} as a layout, drawn for this guide`);
       spec.removeAttribute("aria-hidden");
-      const frag = tile.querySelector(".fg-tpl").content.cloneNode(true);
+      const frag = tile.querySelector<HTMLTemplateElement>(".fg-tpl")!.content.cloneNode(true) as DocumentFragment;
       const ex = frag.querySelector(".fg-ex");
-      const mini = frag.querySelector(".fg-mini");
+      const mini = frag.querySelector<HTMLElement>(".fg-mini")!;
       if (ex) {
         // Real example on the left; the drawn specimen becomes a small "as a layout" sketch.
-        mini.querySelector(".fg-mini-slot").append(spec);
+        mini.querySelector(".fg-mini-slot")!.append(spec);
         vSpec.replaceChildren(ex, mini);
-        const img = ex.querySelector("img");
+        const img = ex.querySelector("img")!;
         img.addEventListener("error", () => { vSpec.replaceChildren(spec.cloneNode(true)); mini.hidden = true; }, { once: true });
       } else {
         vSpec.replaceChildren(spec);
         mini.remove();
       }
       vInfo.replaceChildren(frag);
-      const title = vInfo.querySelector(".fg-d-name");
+      const title = vInfo.querySelector<HTMLElement>(".fg-d-name")!;
       title.id = "fg-view-title"; title.tabIndex = -1;
-      vInfo.querySelectorAll(".fg-vs-link").forEach((b) => b.addEventListener("click", () => {
+      vInfo.querySelectorAll<HTMLElement>(".fg-vs-link").forEach((b) => b.addEventListener("click", () => {
         const t = document.getElementById(`style-${b.dataset.goto}`);
-        if (t) { clearFilters(); show(t); vInfo.querySelector(".fg-d-name").focus({ preventScroll: true }); }
+        if (t) { clearFilters(); show(t); vInfo.querySelector<HTMLElement>(".fg-d-name")!.focus({ preventScroll: true }); }
       }));
       const list = visible(), i = list.indexOf(tile);
       vPos.textContent = `${i + 1} of ${list.length}`;
-      view.querySelectorAll(".fg-view-nav").forEach((b) => (b.disabled = list.length < 2));
-      vInfo.scrollTop = 0; vSpec.scrollTop = 0; view.querySelector(".fg-view-body").scrollTop = 0;
+      view.querySelectorAll<HTMLButtonElement>(".fg-view-nav").forEach((b) => (b.disabled = list.length < 2));
+      vInfo.scrollTop = 0; vSpec.scrollTop = 0; view.querySelector(".fg-view-body")!.scrollTop = 0;
       try { history.replaceState(null, "", `#style-${tile.dataset.id}`); } catch {}
     }
-    function open(tile, from) {
+    function open(tile: HTMLElement, from?: HTMLElement) {
       opener = from || null;
       show(tile);
       if (!view.open) view.showModal();
     }
-    function step(d) {
+    function step(d: number) {
       const list = visible(); if (!list.length) return;
-      const i = list.indexOf(current);
+      const i = list.indexOf(current!);
       show(list[(i + d + list.length) % list.length]);
     }
 
-    document.querySelectorAll(".fg-tile-hit").forEach((b) => b.addEventListener("click", () => open(b.closest(".fg-tile"), b)));
-    view.querySelectorAll(".fg-view-nav").forEach((b) => b.addEventListener("click", () => step(+b.dataset.step)));
-    view.querySelector("[data-close]").addEventListener("click", () => view.close());
+    document.querySelectorAll<HTMLElement>(".fg-tile-hit").forEach((b) => b.addEventListener("click", () => open(b.closest<HTMLElement>(".fg-tile")!, b)));
+    view.querySelectorAll<HTMLElement>(".fg-view-nav").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
+    view.querySelector("[data-close]")!.addEventListener("click", () => view.close());
     view.addEventListener("click", (e) => { if (e.target === view) view.close(); });
     view.addEventListener("keydown", (e) => {
-      if (e.target.closest("input, textarea")) return;
+      if ((e.target as Element).closest("input, textarea")) return;
       if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
     });
     view.addEventListener("close", () => {
       try { history.replaceState(null, "", location.pathname + location.search); } catch {}
-      const back = current && current.querySelector(".fg-tile-hit");
+      const back = current && current.querySelector<HTMLElement>(".fg-tile-hit");
       (back || opener)?.focus();
     });
 
     // Style buttons in the header box: pressing one selects it (as in the catalogue) and opens its plate;
     // pressing the selected one again clears it.
-    const styleBtns = [...document.querySelectorAll(".fg-az-link")];
+    const styleBtns = [...document.querySelectorAll<HTMLElement>(".fg-az-link")];
     styleBtns.forEach((b) => b.addEventListener("click", () => {
       const on = b.getAttribute("aria-pressed") === "true";
       styleBtns.forEach((o) => o.setAttribute("aria-pressed", "false"));
@@ -305,20 +307,20 @@ const fonts =
 
     // Copy prompt (inside the plate view)
     view.addEventListener("click", async (e) => {
-      const btn = e.target.closest(".fg-copy"); if (!btn) return;
-      const textEl = vInfo.querySelector(".fg-prompt-text");
-      const done = (msg) => { btn.textContent = msg; setTimeout(() => (btn.textContent = "Copy prompt"), 1800); };
-      try { await navigator.clipboard.writeText(textEl.textContent.trim()); done("Copied"); }
+      const btn = (e.target as Element).closest(".fg-copy"); if (!btn) return;
+      const textEl = vInfo.querySelector(".fg-prompt-text")!;
+      const done = (msg: string) => { btn.textContent = msg; setTimeout(() => (btn.textContent = "Copy prompt"), 1800); };
+      try { await navigator.clipboard.writeText(textEl.textContent!.trim()); done("Copied"); }
       catch {
         const r = document.createRange(); r.selectNodeContents(textEl);
-        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        const sel = getSelection()!; sel.removeAllRanges(); sel.addRange(r);
         done("Selected: press Ctrl/⌘ C");
       }
     });
 
     // Open a plate from a shared link like /design/styles#style-bauhaus
     const openFromHash = () => {
-      const t = location.hash && document.getElementById(location.hash.slice(1));
+      const t = location.hash ? document.getElementById(location.hash.slice(1)) : null;
       if (t && t.classList.contains("fg-tile")) { clearFilters(); open(t); }
     };
     openFromHash();
