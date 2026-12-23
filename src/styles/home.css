@@ -239,6 +239,23 @@ h1 .big { font-size: var(--huge); line-height: 0.9; }
 .ph-1 { left: calc(150 * var(--k)); top: calc(50% - 330 * var(--k)); }
 .ph-2 { left: calc(398 * var(--k)); top: calc(50% - 200 * var(--k)); }
 
+/* The Digital Reboot: a folder with three of the characters in it */
+#digital-reboot .giant { left: calc(-60 * var(--k)); }
+.file {
+  position: absolute;
+  left: calc(170 * var(--k));
+  top: calc(50% + 40 * var(--k));
+  width: calc(480 * var(--k));
+  height: calc(300 * var(--k));
+}
+.file > * { position: absolute; }
+.file .back { inset: 0; background: #e3b700; clip-path: polygon(0 0, 38% 0, 46% 13%, 100% 13%, 100% 100%, 0 100%); }
+.file .front { inset: 30% 0 0; background: var(--yellow); }
+.file img { bottom: calc(150 * var(--k)); width: auto; }
+.file img:nth-of-type(1) { left: calc(8 * var(--k)); height: calc(215 * var(--k)); transform: rotate(-7deg); }
+.file img:nth-of-type(2) { left: calc(306 * var(--k)); height: calc(225 * var(--k)); transform: rotate(7deg); }
+.file img:nth-of-type(3) { left: calc(140 * var(--k)); height: calc(262 * var(--k)); transform: rotate(-2deg); }
+
 /* Fieldwork */
 .pg.edge .giant { left: calc(90 * var(--k)); }
 .ponk {
@@ -419,6 +436,8 @@ blockquote { margin: 0 0 22px; font: italic 400 max(19px, calc(30 * var(--u))) /
   .pg.yel .giant { left: 0; }
   .ph-2 { left: auto; right: 20px; top: 60px; width: 216px; }
   .ph-1 { display: none; }
+  #digital-reboot .giant { left: -60px; }
+  .file { left: clamp(53px, 14vw, 130px); top: 270px; --k: min(0.66px, 100vw / 590); }
   .ponk { left: -90px; top: 200px; width: 430px; }
   .mela { position: relative; height: 300px; margin-top: -20px; }
   .pg .fw { padding-bottom: 20px; }

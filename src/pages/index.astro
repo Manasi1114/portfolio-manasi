@@ -14,12 +14,13 @@ const description =
 // The contents page: [name, link, page number].
 const CHAPTERS = [
   ["Hotel in Virpur", "#hotel", 4],
-  ["Fieldwork", "#fieldwork", 6],
-  ["Book-tracking app", "#book-app", 8],
-  ["A Walk in the Park", "#walk", 10],
-  ["How I work", "#how", 12],
-  ["About me", "#about", 14],
-  ["Outside work", "#outside", 16],
+  ["The Digital Reboot", "#digital-reboot", 6],
+  ["Fieldwork", "#fieldwork", 8],
+  ["Book-tracking app", "#book-app", 10],
+  ["A Walk in the Park", "#walk", 12],
+  ["How I work", "#how", 14],
+  ["About me", "#about", 16],
+  ["Outside work", "#outside", 18],
 ];
 ---
 
@@ -78,7 +79,7 @@ const CHAPTERS = [
         <span class="fo a">2</span><span class="fo b">3</span>
       </section>
 
-      <!-- Pages 4–11: the projects. Each article is one spread; on wide screens the pages turn. -->
+      <!-- Pages 4–13: the projects. Each article is one spread; on wide screens the pages turn. -->
       <section class="work" id="work" aria-label="Selected work">
         <div class="stage">
           <article class="spread" id="hotel">
@@ -106,11 +107,38 @@ const CHAPTERS = [
             </div>
           </article>
 
+          <article class="spread" id="digital-reboot">
+            <div class="pg l edge">
+              <b class="giant" aria-hidden="true">D</b>
+              <div class="file" aria-hidden="true">
+                <i class="back"></i>
+                <img src="/web/digital-reboot/pile/camera.webp" width="441" height="520" alt="" />
+                <img src="/web/digital-reboot/pile/box.webp" width="380" height="520" alt="" />
+                <img src="/web/digital-reboot/pile/guess.webp" width="432" height="520" alt="" />
+                <i class="front"></i>
+              </div>
+              <span class="fo a">6</span>
+            </div>
+            <div class="pg r">
+              <div class="txt stack">
+                <p class="lab">Master’s project, physical and digital</p>
+                <h2>The Digital Reboot</h2>
+                <p class="lead">Four short games about the clutter on our phones.</p>
+                <dl>
+                  <dt>Role</dt><dd>Idea and concept, the physical games, the digital game’s prototype</dd>
+                  <dt>Year</dt><dd>2025</dd>
+                </dl>
+                <p><a href="/projects/digital-reboot">Read the case study</a></p>
+              </div>
+              <span class="fo b">7</span>
+            </div>
+          </article>
+
           <article class="spread" id="fieldwork">
             <div class="pg l edge">
               <b class="giant" aria-hidden="true">F</b>
               <img class="ponk" src="/web/home/ponk.webp" width="1600" height="953" alt="A bunch of ponk, green sorghum, from the Surat market" />
-              <span class="fo a">6</span>
+              <span class="fo a">8</span>
             </div>
             <div class="pg r">
               <img class="mela" src="/web/home/seondha.webp" width="1600" height="738" alt="Crowds beside the river Sindh at Seondha" />
@@ -134,7 +162,7 @@ const CHAPTERS = [
           <article class="spread" id="book-app">
             <div class="pg l yel">
               <b class="giant" aria-hidden="true">B</b>
-              <span class="fo a">8</span>
+              <span class="fo a">10</span>
             </div>
             <div class="pg r">
               <div class="txt stack">
@@ -146,7 +174,7 @@ const CHAPTERS = [
                   <dt>Status</dt><dd>In progress</dd>
                 </dl>
               </div>
-              <span class="fo b">9</span>
+              <span class="fo b">11</span>
             </div>
           </article>
 
@@ -164,7 +192,7 @@ const CHAPTERS = [
                 height="788"
                 alt="An open spread of A Walk in the Park with an illustrated map of Indroda Nature Park"
               />
-              <span class="fo a">10</span>
+              <span class="fo a">12</span>
             </div>
             <div class="pg r teal">
               <p class="lead ttl">
@@ -175,13 +203,13 @@ const CHAPTERS = [
                 <dt>Role</dt><dd>Research, photography, writing, illustration and layout</dd>
                 <dt>Year</dt><dd>2026</dd>
               </dl>
-              <span class="fo b">11</span>
+              <span class="fo b">13</span>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- Pages 12–13 -->
+      <!-- Pages 14–15 -->
       <section class="sp fold how" id="how">
         <div class="c">
           <h2>How I work</h2>
@@ -192,10 +220,10 @@ const CHAPTERS = [
             <li><h3 class="mo">Build</h3><p>A working prototype in code, so I can see it behave.</p></li>
           </ol>
         </div>
-        <span class="fo a">12</span><span class="fo b">13</span>
+        <span class="fo a">14</span><span class="fo b">15</span>
       </section>
 
-      <!-- Pages 14–15 -->
+      <!-- Pages 16–17 -->
       <section class="sp fold two" id="about">
         <div class="c stack">
           <h2>About me</h2>
@@ -226,10 +254,10 @@ const CHAPTERS = [
             <p class="x">Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</p>
           </div>
         </div>
-        <span class="fo a">14</span><span class="fo b">15</span>
+        <span class="fo a">16</span><span class="fo b">17</span>
       </section>
 
-      <!-- Pages 16–17 -->
+      <!-- Pages 18–19 -->
       <section class="sp fold two" id="outside">
         <div class="c">
           <h2>Outside work</h2>
@@ -246,7 +274,7 @@ const CHAPTERS = [
           </blockquote>
           <p class="lab">From <a href="/poetry/poetry-3">“Study of People”</a>, a poem of mine</p>
         </div>
-        <span class="fo a">16</span><span class="fo b">17</span>
+        <span class="fo a">18</span><span class="fo b">19</span>
       </section>
 
       <!-- Ending -->
