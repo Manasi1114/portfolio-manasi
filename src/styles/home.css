@@ -159,8 +159,6 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .ini svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.3s; }
 .ini svg.on { opacity: 1; }
 .ini text { font: var(--strong) 830px var(--g); text-anchor: middle; }
-.ini .drawn { fill: var(--paper); stroke: var(--ink); stroke-width: 6; paint-order: stroke; }
-.ini .guides { stroke: var(--ink); stroke-opacity: 0.35; }
 
 /* ---------- the projects ---------- */
 .stage { position: relative; overflow: hidden; background: var(--paper); }
@@ -217,8 +215,9 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .ph-1 { left: calc(150 * var(--k)); top: calc(50% - 330 * var(--k)); }
 .ph-2 { left: calc(398 * var(--k)); top: calc(50% - 200 * var(--k)); }
 
-/* The Digital Reboot: a folder with three of the characters in it */
-#digital-reboot .giant { left: calc(-60 * var(--k)); }
+/* The Digital Reboot: a folder with three of the characters in it.
+   Style project pages by class, not #id: a turning page is a copy, and the copy has no id. */
+.pg.edge.dig .giant { left: calc(-60 * var(--k)); }
 .file {
   position: absolute;
   left: calc(170 * var(--k));
@@ -295,18 +294,19 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
   height: 100%;
   perspective: calc(2300 * var(--u));
   perspective-origin: 0 45%;
+  --lap: 1.5px; /* strips overlap, so no thin lines show between them */
   pointer-events: none;
 }
 .leaf.on { display: block; }
 .st { position: absolute; top: 0; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
 .fc {
   position: absolute;
-  inset: 0 -0.6px 0 0;
+  inset: 0 calc(-1 * var(--lap)) 0 0;
   overflow: hidden;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
-.fc.bk { inset: 0 0 0 -0.6px; transform: rotateY(180deg); }
+.fc.bk { inset: 0 0 0 calc(-1 * var(--lap)); transform: rotateY(180deg); }
 .fc > .pg { position: absolute; top: 0; height: 100%; visibility: visible; }
 .fc > u { position: absolute; inset: 0; }
 
@@ -418,7 +418,7 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
   .pg.yel .giant { left: 0; }
   .ph-2 { left: auto; right: 20px; top: 60px; width: 216px; }
   .ph-1 { display: none; }
-  #digital-reboot .giant { left: -60px; }
+  .pg.edge.dig .giant { left: -60px; }
   .file { left: clamp(53px, 14vw, 130px); top: 270px; --k: min(0.66px, 100vw / 590); }
   .ponk { left: -90px; top: 200px; width: 430px; }
   .mela { position: relative; height: 300px; margin-top: -20px; }

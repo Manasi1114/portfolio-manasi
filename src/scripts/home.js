@@ -60,7 +60,8 @@ function makeLeaf(front, back) {
       const face = document.createElement("div");
       face.className = side ? "fc bk" : "fc";
       const page = source.cloneNode(true);
-      page.style.cssText = `width:${STRIPS * 100}%;left:${-(side ? STRIPS - 1 - i : i) * 100}%`;
+      /* each face is a little wider than its strip (--lap in home.css), so take that off again: the copy must match the real page exactly */
+      page.style.cssText = `width:calc(${STRIPS} * (100% - var(--lap)));left:calc(${side ? STRIPS - 1 - i : i} * (var(--lap) - 100%))`;
       face.append(page, document.createElement("u"));
       strip.append(face);
       return face.lastChild;

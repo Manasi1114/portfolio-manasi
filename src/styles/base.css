@@ -74,8 +74,8 @@ mark { display: inline-block; padding: 0 0.06em 0.05em; background: var(--yellow
   position: absolute;
   z-index: 4;
   left: var(--mx);
-  top: calc(40 * var(--u));
-  font: 300 20px/1.55 var(--m);
+  top: calc(40 * var(--u) + 4px);
+  font: 400 17px/1.55 var(--m); /* same size as the menu */
   text-decoration: none;
 }
 .nav {
@@ -102,8 +102,8 @@ mark { display: inline-block; padding: 0 0.06em 0.05em; background: var(--yellow
 }
 
 @media (max-width: 900px) {
-  :root { --u: calc(100vw / 390); --mx: 20px; }
-  .brand { top: 20px; }
+  :root { --u: calc(100vw / 390); --mx: 20px; --s1: 20px; --s2: 25px; --s3: 32px; --s4: 40px; }
+  .brand { top: 25px; font-size: 16px; }
   .nav { display: none; }
   .menu { display: block; position: absolute; z-index: 4; right: 20px; top: 14px; padding: 10px 0; font-size: 16px; }
 }

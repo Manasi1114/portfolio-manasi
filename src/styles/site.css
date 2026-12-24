@@ -188,6 +188,7 @@ strong { font-weight: 500; }
 
   .me { position: static; width: 260px; margin: 40px auto 0; }
   .about .open { min-height: 0; }
+  .txt blockquote { width: max-content; max-width: calc(100vw - 40px); } /* verse keeps its own lines wherever they fit */
   .txt blockquote span { white-space: normal; }
 }
 
