@@ -184,14 +184,15 @@ addEventListener("load", () => {
 /* ---------- letters that come loose ----------
    Every letter gets a second drawing of itself in another typeface. The letters glide
    apart, drift for a moment in their other drawing, and glide home. It plays once on
-   opening, and again when a mouse enters the phrase or a finger taps it. */
+   opening, and again when a mouse enters the phrase or a finger taps it.
+   split() cuts a phrase into letters; looks(n) names the .f0 to .f5 drawings the nth letter gets. */
 const LOOKS = [0, 1, 0, 2, 4, 3, 0, 2]; // which of the .f0 to .f4 styles each letter wears
 const GLIDE = "cubic-bezier(.6, 0, .3, 1)";
 const between = (a, b) => a + Math.random() * (b - a);
 /* evenly spread numbers, so letters never land on the same spot */
 const evenly = (i, base, f = 1 / base) => (i ? f * (i % base) + evenly(Math.floor(i / base), base, f / base) : 0);
 
-function loosen(el, area) {
+function split(el, looks) {
   const make = (tag, className, ...inside) => {
     const node = Object.assign(document.createElement(tag), { className });
     node.append(...inside);
@@ -206,14 +207,18 @@ function loosen(el, area) {
     const word = (chars) =>
       make("span", "w", ...[...chars].map((ch) => {
         const plain = make("span", "", ch);
-        const other = make("b", "f" + LOOKS[letters.length % LOOKS.length], ch);
-        const node = make("i", "", plain, other);
-        letters.push({ node, plain, other });
+        const others = looks(letters.length).map((k) => Object.assign(make("b", "f" + k, ch), { ariaHidden: "true" }));
+        const node = make("i", "", plain, ...others);
+        letters.push({ node, plain, others });
         return node;
       }));
     text.replaceWith(...parts.map((p) => (p.trim() ? word(p) : " ")));
   }
+  return letters;
+}
 
+function loosen(el, area) {
+  const letters = split(el, (n) => [LOOKS[n % LOOKS.length]]);
   let playing = false;
   async function play(from) {
     if (playing) return;
@@ -274,7 +279,7 @@ function loosen(el, area) {
         { opacity: a, offset: 1 },
       ];
       l.plain.animate(seen(1, 0), timing);
-      l.other.animate(seen(0, 1), timing);
+      l.others[0].animate(seen(0, 1), timing);
     });
 
     await Promise.allSettled(letters.map((l) => l.node.getAnimations()[0]?.finished));
@@ -291,7 +296,30 @@ function loosen(el, area) {
   return play;
 }
 
+/* ---------- "Hello, I'm Manasi." ----------
+   Once the photo has risen (home.css), each letter flashes through three typefaces and settles.
+   Again when a mouse enters the yellow page or a finger taps it. */
+function flicker(el, area) {
+  const STEP = 85; // how long a letter wears each typeface
+  const letters = split(el, () => [5, 1, 3]);
+  let busy = 0;
+  const play = (wait = 0) => {
+    if (performance.now() < busy) return;
+    busy = performance.now() + wait + letters.length * 45 + 3 * STEP;
+    letters.forEach(({ plain, others }, n) => {
+      const delay = wait + ((n * 7) % letters.length) * 45; // a scattered order, the same every time
+      plain.animate({ opacity: [0, 0] }, { duration: 3 * STEP, delay, fill: wait ? "backwards" : "none" });
+      others.forEach((b, k) => b.animate({ opacity: [1, 1] }, { duration: STEP, delay: delay + ((k + n) % 3) * STEP }));
+    });
+  };
+  const waiting = el.getAnimations()[0]; // home.css hides the words until the photo is up
+  if (waiting) play(waiting.effect.getComputedTiming().endTime - waiting.currentTime);
+  area.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && play());
+  area.addEventListener("click", () => play());
+}
+
 if (!still) {
+  flicker($(".hey"), $(".who"));
   /* the letters are measured, so wait for the typefaces (but never longer than 2.5s) */
   const tag = $("#tag");
   tag.style.opacity = "0";

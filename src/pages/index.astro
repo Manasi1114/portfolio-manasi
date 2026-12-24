@@ -29,10 +29,11 @@ const PARTS = [
 
 // The big first letter of each chapter, in the same order, starting with "Contents" itself.
 // pic: [file, left, top, width, height] of the picture inside the letter, on a page 720 wide and 900 tall.
+// extra: the same, for a drawing that sits on top of the letter.
 const LETTERS = [
   { page: "--paper", pic: ["letters/trees", -200, 60, 1330, 800] },
   { page: "--paper", pic: ["letters/lights", -50, 140, 821, 620] },
-  { page: "--yellow", pic: ["letters/cards", 20, 0, 680, 910] },
+  { page: "--sky", pic: ["letters/folders", 45, 110, 630, 660], extra: ["digital-reboot/pile/storage", 262, 545, 262, 215] },
   { page: "--paper", pic: ["letters/ponk", -190, 60, 1330, 800] },
   { page: "--yellow", ruled: true },
   { page: "--teal", pic: ["walk-map", -90, 90, 1010, 716] },
@@ -89,7 +90,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
       <!-- Pages 2–3: contents. Pointing at a chapter changes the big letter on the left page. -->
       <section class="sp toc" id="contents">
         <div class="ini" aria-hidden="true">
-          {LETTERS.map(({ page, pic, ruled, letter, id }, i) => (
+          {LETTERS.map(({ page, pic, extra, ruled, letter, id }, i) => (
             <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice" class:list={{ on: i === 0 }} style={`background: var(${page})`}>
               <clipPath id={id}><text x="360" y="741">{letter}</text></clipPath>
               <g clip-path={`url(#${id})`}>
@@ -97,6 +98,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
                 {pic && <image data-src={`/web/home/${pic[0]}.webp`} x={pic[1]} y={pic[2]} width={pic[3]} height={pic[4]} preserveAspectRatio="xMidYMid slice" />}
                 {ruled && Array.from({ length: 24 }, (_, n) => <path d={`M0 ${152 + n * 26}H720`} stroke="var(--yellow)" stroke-width="2" />)}
               </g>
+              {extra && <image data-src={`/web/${extra[0]}.webp`} x={extra[1]} y={extra[2]} width={extra[3]} height={extra[4]} />}
             </svg>
           ))}
         </div>

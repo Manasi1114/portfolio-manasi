@@ -62,14 +62,14 @@ dd { margin: 0; }
 .fo.b { right: var(--mx); }
 
 /* ---------- opening ---------- */
-.hero { height: calc(860 * var(--u)); min-height: 600px; }
+.hero { height: calc(720 * var(--u)); min-height: 600px; }
 .right {
   position: absolute;
   z-index: 0;
   inset: 0 0 0 50%;
   background: var(--yellow);
 }
-.front { position: absolute; left: var(--mx); bottom: calc(76 * var(--u)); }
+.front { position: absolute; left: var(--mx); bottom: calc(64 * var(--u)); }
 h1 {
   position: relative;
   z-index: 3;
@@ -84,25 +84,33 @@ h1 .l { display: block; }
 h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-spacing: -0.03em; }
 .intro { width: calc(500 * var(--u)); min-width: 290px; margin-top: calc(38 * var(--u)); }
 .hero .act { position: relative; z-index: 4; margin-top: calc(34 * var(--u)); }
+.who { position: absolute; z-index: 1; inset: 0 0 0 50%; overflow: clip; }
 .hey {
   position: absolute;
   z-index: 1;
-  left: calc(100% - 358 * var(--u));
-  bottom: calc(442 * var(--u));
+  left: calc(100% - 398 * var(--u));
+  bottom: calc(488 * var(--u));
   font-size: calc(43 * var(--u));
 }
 .me {
   position: absolute;
-  z-index: 1;
   right: calc(48 * var(--u));
   bottom: 0;
-  width: calc(330 * var(--u));
+  width: calc(370 * var(--u));
 }
+
+/* the photo rises while the tagline's letters fly home, then the words flicker on (home.js) */
+@media (prefers-reduced-motion: no-preference) {
+  .me { animation: rise 0.9s 2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .hey { cursor: default; animation: wait 2.65s; }
+}
+@keyframes rise { from { translate: 0 102%; } }
+@keyframes wait { from, to { opacity: 0; } }
 
 /* on short laptop windows the opening shrinks so the buttons stay in view */
 @media (min-width: 901px) {
   .hero {
-    --u: min(100vw / 1440, max(100vh, 600px) / 860);
+    --u: min(100vw / 1440, max(100vh, 600px) / 720);
     --line: calc(64 * var(--u));
     --big: calc(127 * var(--u));
   }
@@ -125,6 +133,7 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
   user-select: none; /* copying the tagline should not copy every letter twice */
 }
 .w i > b.f2 { font-weight: var(--light); }
+.w i > b.f5 { font-family: var(--g); font-weight: var(--strong); }
 .f0 { -webkit-text-stroke: 1.5px currentColor; -webkit-text-fill-color: transparent; }
 .f1 { font-family: var(--g); font-style: italic; }
 .f3 { font-family: var(--m); }
@@ -392,12 +401,13 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
   }
   .fold::before, .edge::after, .fo { display: none; }
 
-  .hero { display: flex; flex-direction: column; height: auto; min-height: 0; padding: 128px 0 0; }
+  .hero { display: flex; flex-direction: column; height: auto; min-height: 0; padding: 96px 0 0; }
   .front { position: relative; left: 0; bottom: 0; margin: 0 20px; }
   h1 { margin: 16px 0 0 -2px; }
   .intro { width: auto; max-width: 330px; margin-top: 24px; }
   .hero .act { margin-top: 26px; }
-  .right { order: 9; position: relative; inset: auto; height: 460px; margin-top: 64px; }
+  .right { order: 9; position: relative; inset: auto; height: 460px; margin-top: 48px; }
+  .who { inset: auto 0 0; height: 460px; }
   .me { right: auto; left: 50%; width: 300px; transform: translateX(-50%); }
   .hey { left: 20px; bottom: 356px; font-size: 40px; }
 
