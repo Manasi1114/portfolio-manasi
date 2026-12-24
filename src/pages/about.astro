@@ -1,59 +1,32 @@
 ---
-// About.
+// About: portrait on the left, words on the right.
 import SiteLayout from "../layouts/SiteLayout.astro";
-
-const facts = [
-  ["Based in", "Ahmedabad, relocating to Bangalore"],
-  ["Status", "Freelancing, available for work"],
-  ["Studied", "Master’s in Communication Design, Dhirubhai Ambani University, 2026"],
-  ["Approach", "Research led"],
-];
-const glossary = [
-  ["Practice", "User research, wireframing, prototyping, layout and typesetting, front-end builds"],
-  ["Studied", "Master’s in Communication Design, Dhirubhai Ambani University. Computer science degree. Google UX Design certificate."],
-  ["Tools", "Figma, InDesign, Illustrator, Photoshop, Procreate, VS Code, Claude"],
-];
+import { CV_URL, EMAIL, SKILLS } from "../data/site.js";
 ---
 
-<SiteLayout title="About" section="about">
+<SiteLayout
+  title="About"
+  section="about"
+  description="Manasi Shrivastava is a UI/UX designer with a background in code, research and storytelling. Based in Ahmedabad, moving to Bangalore."
+>
   <article class="about">
-    <div class="open">
-      <h1>About me</h1>
-      <p class="lead">
-        I came to UI/UX through publishing: laying out books, typesetting chapters, building glossaries.
-      </p>
-      <img
-        class="me"
-        src="/web/home/portrait.webp"
-        width="800"
-        height="1017"
-        alt="Manasi, smiling, in an embroidered cotton kurta"
-      />
+    <div class="me">
+      <img src="/web/home/portrait.webp" width="800" height="1017" alt="Manasi, smiling, in an embroidered cotton kurta" />
     </div>
-    <div class="read">
-      <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <div class="txt">
-        <p>
-          That work taught me to care about structure, rhythm and how people read, and I bring the same care to
-          interfaces. I design websites, digital products and books, starting from field research.
-        </p>
-        <blockquote>
-          <span>“More strange than true: I never may believe</span>
-          <span>These antique fables, nor these fairy toys.</span>
-          <span>Lovers and madmen have such seething brains,</span>
-          <span>Such shaping fantasies, that apprehend</span>
-          <span>More than cool reason ever comprehends.”</span>
-        </blockquote>
-        <p class="lab">William Shakespeare, <a href="/blog/my-first-post">A Midsummer Night’s Dream</a></p>
-        <h2>Why this quote</h2>
-        <p>
-          I think these words were written for me. Shakespeare likely had a vision that a girl in the far corners of the
-          world six hundred years in the future would hold them to her heart and try to live her life that way. I am
-          always on the lookout of documenting everything that I relate; this website is a time capsule for my diaries.
-        </p>
-        <h2>Glossary</h2>
-        {glossary.map(([k, v]) => <div class="gloss"><p class="lab">{k}</p><p>{v}</p></div>)}
-      </div>
+    <div class="bio">
+      <h1>UI/UX designer with a background in code, research and storytelling.</h1>
+      <p>
+        I started in computer science, writing front-end and back-end code. A Master’s in Communication Design and the
+        Google UX Design Certificate brought me to UX. Now I design websites, visual identities and interactions for
+        clients.
+      </p>
+      <p>
+        Both fields taught me to look for the story first: who someone is, what they need to do, and where they get
+        stuck. From there I map the structure, prototype it, test it with people and refine what doesn’t work.
+      </p>
+      <dl>{SKILLS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="now">I’m based in Ahmedabad, moving to Bangalore, and open to UI/UX roles and freelance projects.</p>
+      <p class="act"><a class="btn" href={CV_URL}>Download CV</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     </div>
   </article>
 </SiteLayout>

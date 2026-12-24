@@ -5,7 +5,7 @@
 import "../styles/home.css";
 import Head from "../components/Head.astro";
 import Menu from "../components/Menu.astro";
-import { CV_URL, EMAIL, LINKS, OUTSIDE } from "../data/site.js";
+import { CV_URL, EMAIL, LINKS, OUTSIDE, SKILLS } from "../data/site.js";
 
 const title = "Manasi Shrivastava · UI/UX and visual designer";
 const description =
@@ -19,7 +19,7 @@ const CHAPTERS = [
   ["Book-tracking app", "#book-app", 10, "App concept"],
   ["A Walk in the Park", "#walk", 12, "Printed guidebook"],
   ["How I work", "#how", 14],
-  ["About me", "#about", 16],
+  ["What I bring", "#skills", 16],
   ["Outside work", "#outside", 18],
 ];
 const PARTS = [
@@ -29,7 +29,7 @@ const PARTS = [
 
 // The big first letter of each chapter, in the same order, starting with "Contents" itself.
 // pic: [file, left, top, width, height] of the picture inside the letter, on a page 720 wide and 900 tall.
-// extra: the same, for a drawing that sits on top of the letter.
+// extra: the same, for a drawing that sits on top of the letter. size: for a letter too wide for the page.
 const LETTERS = [
   { page: "--paper", pic: ["letters/trees", -200, 60, 1330, 800] },
   { page: "--paper", pic: ["letters/lights", -50, 140, 821, 620] },
@@ -38,9 +38,15 @@ const LETTERS = [
   { page: "--yellow", ruled: true },
   { page: "--teal", pic: ["walk-map", -90, 90, 1010, 716] },
   { page: "--teal", pic: ["letters/tiger", 45, 110, 630, 660] },
-  { page: "--sky", pic: ["letters/me", 45, 110, 630, 660] },
+  { page: "--sky", pic: ["letters/me", 10, 140, 702, 735], size: 670 },
   { page: "--paper", pic: ["letters/dancers", 45, 110, 630, 660] },
 ].map((look, i) => ({ ...look, letter: ["Contents", ...CHAPTERS.map(([name]) => String(name).replace("The ", ""))][i][0], id: `ini-${i}` }));
+
+// The skills written in circles, from the inside out: [which of the SKILLS, how many times it fits around].
+const RINGS = [[1, 2], [0, 2], [2, 3], [3, 3], [4, 3]].map(([which, times], i) => {
+  const [kind, skills] = SKILLS[which];
+  return { kind, words: skills.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()), r: 218 + i * 39, times };
+});
 
 // "Outside work", grouped by kind.
 const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.filter((o) => o[2] === kind)] as const);
@@ -90,9 +96,9 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
       <!-- Pages 2–3: contents. Pointing at a chapter changes the big letter on the left page. -->
       <section class="sp toc" id="contents">
         <div class="ini" aria-hidden="true">
-          {LETTERS.map(({ page, pic, extra, ruled, letter, id }, i) => (
+          {LETTERS.map(({ page, pic, extra, ruled, size = 830, letter, id }, i) => (
             <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice" class:list={{ on: i === 0 }} style={`background: var(${page})`}>
-              <clipPath id={id}><text x="360" y="741">{letter}</text></clipPath>
+              <clipPath id={id}><text x="360" y={450 + 0.35 * size} style={`font-size: ${size}px`}>{letter}</text></clipPath>
               <g clip-path={`url(#${id})`}>
                 <rect width="720" height="900" fill={ruled ? "var(--ink)" : "#f3ead9"} />
                 {pic && <image data-src={`/web/home/${pic[0]}.webp`} x={pic[1]} y={pic[2]} width={pic[3]} height={pic[4]} preserveAspectRatio="xMidYMid slice" />}
@@ -264,33 +270,30 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
         <span class="fo a">14</span><span class="fo b">15</span>
       </section>
 
-      <!-- Pages 16–17 -->
-      <section class="sp fold two" id="about">
-        <div class="c stack about">
-          <h2>About me</h2>
-          <p class="say">
-            I came to UI/UX through publishing: laying out books, typesetting chapters, building glossaries.
-          </p>
-          <p>
-            That work taught me to care about structure, rhythm and how people read, and I bring the same care to
-            interfaces.
-          </p>
+      <!-- Pages 16–17: the skills as a list, and again as rings of words turning around the photo (home.js) -->
+      <section class="sp fold rings" id="skills">
+        <div class="c">
+          <h2>What I bring</h2>
+          <p class="lead">Skills from computer science, communication design and fieldwork.</p>
+          <dl>{SKILLS.map(([kind, skills]) => <div data-kind={kind}><dt>{kind}</dt><dd>{skills}</dd></div>)}</dl>
           <p><a href="/about">More about me</a></p>
         </div>
-        <div class="c gl">
-          <h3>Glossary</h3>
-          <dl>
-            <div><dt>Practice</dt><dd>User research, wireframing, prototyping, layout and typesetting, front-end builds</dd></div>
-            <div>
-              <dt>Studied</dt>
-              <dd>
-                Master’s in Communication Design, Dhirubhai Ambani University. Computer science degree. Google UX Design
-                certificate.
-              </dd>
-            </div>
-            <div><dt>Tools</dt><dd>Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</dd></div>
-          </dl>
-        </div>
+        <svg viewBox="0 0 800 800" aria-hidden="true">
+          <circle cx="400" cy="400" r="196" fill="var(--yellow)"></circle>
+          {RINGS.map(({ kind, words, r, times }, i) => (
+            <path id={`ring-${i}`} fill="none" d={`M400 ${400 - r}a${r} ${r} 0 1 1 -.01 0`} />
+            <g data-kind={kind} style={`rotate: ${i * 70}deg; animation-duration: ${80 + i * 16}s`}>
+              <text>
+                {Array.from({ length: times }, (_, n) => (
+                  <textPath href={`#ring-${i}`} startOffset={`${(n * 100) / times}%`}><tspan>{kind}</tspan>&ensp;{words}</textPath>
+                ))}
+              </text>
+            </g>
+          ))}
+          <clipPath id="bust"><path d="M150 0H650V400H596A196 196 0 0 1 204 400H150Z"></path></clipPath>
+          <g class="pic" clip-path="url(#bust)"><image href="/web/home/portrait.webp" x="231" y="196" width="338" height="430"></image></g>
+        </svg>
+        <button class="stop" type="button" hidden>Pause</button>
         <span class="fo a">16</span><span class="fo b">17</span>
       </section>
 

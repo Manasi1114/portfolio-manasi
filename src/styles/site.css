@@ -112,7 +112,6 @@ strong { font-weight: 500; }
 .txt figure { max-width: calc(420 * var(--u)); }
 .txt figure img { margin: 0; }
 .txt blockquote { font: italic var(--light) var(--s2) / 1.4 var(--g); }
-.txt blockquote span { display: block; padding-left: 1.2em; text-indent: -1.2em; white-space: nowrap; } /* a line of verse */
 .txt.short { font-size: var(--t4); line-height: 1.45; }
 .txt.poem { max-width: none; font: italic var(--light) var(--s1) / 1.65 var(--g); }
 .txt.poem p { white-space: pre-line; }
@@ -134,10 +133,36 @@ strong { font-weight: 500; }
 .roll figure { flex: var(--r) 1 0; min-width: 0; }
 
 /* ---------- About ---------- */
-.me { position: absolute; right: calc(90 * var(--u)); bottom: 0; width: calc(330 * var(--u)); }
-.about .open { min-height: calc(560 * var(--u)); border-bottom: 1px solid rgb(9 12 2 / 0.16); }
-.about .open .lead { max-width: 20em; }
-.gloss p + p { margin-top: 4px; }
+.about {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  min-height: 100vh;
+  margin-top: calc(-1 * max(92px, 124 * var(--u))); /* the blue runs up behind the menu */
+}
+.me { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #acd7ec; }
+.me img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  height: min(calc(636 * var(--u)), 84%);
+  transform: translateX(-50%);
+}
+.bio { align-self: center; padding: max(100px, 112 * var(--u)) var(--mx) calc(40 * var(--u)) calc(80 * var(--u)); }
+.bio h1 { font-size: var(--t2); line-height: 1.08; }
+.bio p { max-width: 34em; margin-top: calc(18 * var(--u)); font-size: var(--t5); line-height: 1.6; }
+.bio dl { margin-top: calc(26 * var(--u)); border-bottom: 1px solid rgb(9 12 2 / 0.18); }
+.bio dl div {
+  display: grid;
+  grid-template-columns: calc(150 * var(--u)) 1fr;
+  gap: 20px;
+  padding: 10px 0 11px;
+  border-top: 1px solid rgb(9 12 2 / 0.18);
+}
+.bio dt { font: 500 18px/1.55 var(--s); letter-spacing: 0; text-transform: none; }
+.bio .now, .bio .act { max-width: none; font-size: 18px; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.btn { padding: 14px 22px; background: var(--orange); font-weight: 500; line-height: 1.2; text-decoration: none; }
 
 /* ---------- phones and small tablets ---------- */
 @media (max-width: 900px) {
@@ -186,10 +211,14 @@ strong { font-weight: 500; }
   .roll { gap: 44px; padding: 44px 20px 90px; }
   .roll > div { display: grid; gap: 44px; }
 
-  .me { position: static; width: 260px; margin: 40px auto 0; }
-  .about .open { min-height: 0; }
-  .txt blockquote { width: max-content; max-width: calc(100vw - 40px); } /* verse keeps its own lines wherever they fit */
-  .txt blockquote span { white-space: normal; }
+  .about { display: block; min-height: 0; margin-top: 0; }
+  .me { position: relative; height: 340px; }
+  .me img { top: 0; bottom: auto; width: 270px; height: auto; }
+  .bio { max-width: 640px; padding: 36px 20px 64px; }
+  .bio h1 { font-size: var(--t3); line-height: 1.12; }
+  .bio p { margin-top: 16px; }
+  .bio dl { margin-top: 28px; }
+  .bio dl div { grid-template-columns: 112px 1fr; gap: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

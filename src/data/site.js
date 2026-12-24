@@ -9,6 +9,15 @@ export const BEHANCE_URL = "https://www.behance.net/manasi_shrivastava";
 // The public CV, without the phone number. To update it, replace public/Manasi_Shrivastava_CV.pdf.
 export const CV_URL = "/Manasi_Shrivastava_CV.pdf";
 
+// What Manasi can do, for the homepage rings and the About page: [kind, skills].
+export const SKILLS = [
+  ["Research", "Interviews, surveys, ethnography, usability testing, consumer psychology"],
+  ["Structure", "Site maps, user flows, wireframes, information design"],
+  ["Language", "UX writing, editing, applied linguistics"],
+  ["Visual design", "Interfaces, prototypes, typography, layout, illustration"],
+  ["Technology", "Front-end builds, machine learning research in Python"],
+];
+
 // Links in the ending of every page. LinkedIn and Behance show up once their addresses are filled in above.
 export const LINKS = [
   ["LinkedIn", LINKEDIN_URL],

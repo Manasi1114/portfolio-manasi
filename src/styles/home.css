@@ -338,7 +338,54 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .ol { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
 .how .mo { font-family: var(--m); font-weight: 300; letter-spacing: -0.06em; }
 
-/* ---------- about, outside work ---------- */
+/* ---------- what I bring ---------- */
+.rings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: calc(860 * var(--u));
+  padding: max(72px, calc(70 * var(--u))) 0;
+  background: var(--sky);
+}
+.rings .c { padding: 0 calc(76 * var(--u)) 0 var(--mx); }
+.rings .lead { max-width: 15em; margin: 18px 0 calc(40 * var(--u)); }
+.rings dl { display: block; margin-bottom: 24px; border-bottom: 1px solid rgb(9 12 2 / 0.25); }
+.rings dl div {
+  display: grid;
+  grid-template-columns: max(132px, calc(170 * var(--u))) 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: calc(13 * var(--u)) 0;
+  border-top: 1px solid rgb(9 12 2 / 0.25);
+}
+.rings dt { font: var(--strong) var(--s1) / 1.2 var(--g); letter-spacing: -0.01em; text-transform: none; }
+.rings dl .hot { background: var(--yellow); }
+.rings svg { position: relative; justify-self: center; width: calc(712 * var(--u)); }
+.rings text { font: 500 23.6px var(--s); transition: opacity 0.25s; } /* any bigger and the words of a ring run into each other */
+.rings tspan { font: var(--strong) 23.6px var(--g); }
+.rings:has(.hot) g:not(.hot) text { opacity: 0.28; }
+.rings [style] { transform-origin: 400px 400px; animation: spin linear infinite; }
+.rings g:nth-of-type(even) { animation-direction: reverse; }
+.held [style] { animation-play-state: paused; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.stop {
+  position: absolute;
+  z-index: 2;
+  right: calc(50% + 20px);
+  bottom: 16px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.stop:focus-visible { outline: 3px solid var(--orange); }
+
+/* ---------- outside work ---------- */
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -346,11 +393,8 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 }
 .two > div { padding: 0 calc(76 * var(--u)) 0 var(--mx); }
 .two > div + div { padding: 0 var(--mx) 0 calc(70 * var(--u)); }
-.say { margin-top: calc(38 * var(--u)); font: var(--light) var(--s2) / 1.32 var(--g); text-wrap: pretty; }
-.about p:not(.say) { max-width: 32em; }
-/* entries under a thin line: the glossary, and the lists of pages */
-.gl h3 { margin: calc(22 * var(--u)) 0 18px; font: 500 var(--s1) / 1.2 var(--s); letter-spacing: 0; }
-.gl div, .ix > li {
+/* the lists of pages, each under a thin line */
+.ix > li {
   display: grid;
   grid-template-columns: calc(150 * var(--u)) 1fr;
   gap: 16px;
@@ -358,8 +402,6 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
   padding: 18px 0 20px;
   border-top: 1px solid rgb(9 12 2 / 0.18);
 }
-.gl dl { display: block; }
-.gl dt { font: italic 400 var(--s1) / 1.2 var(--g); letter-spacing: 0; text-transform: none; }
 .ix { margin-top: calc(48 * var(--u)); }
 .ix li li { padding: 3px 0; }
 .ix a { font: 500 var(--s1) / 1.3 var(--s); text-decoration: none; }
@@ -451,10 +493,17 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
   .how h3 { font-size: 64px; }
   .how li p { max-width: none; margin-top: 6px; }
 
+  .rings { display: block; min-height: 0; padding: 70px 0 64px; }
+  .rings .c { padding: 0 20px; }
+  .rings .lead { margin-bottom: 28px; }
+  .rings dl div { gap: 12px; padding: 11px 0; grid-template-columns: 132px 1fr; }
+  .rings svg { display: block; width: min(100vw, 640px); margin: 32px auto 0; }
+  .stop { right: 8px; }
+
   .two { display: block; padding: 70px 0; }
   .two > div, .two > div + div { padding: 0 20px; }
   .two > div + div { margin-top: 56px; }
-  .gl div, .ix > li { grid-template-columns: 92px 1fr; }
+  .ix > li { grid-template-columns: 92px 1fr; }
   blockquote { font-size: 20px; }
 
   .end { padding: 80px 20px; }
@@ -468,4 +517,5 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before { transition: none !important; }
+  .rings [style] { animation: none; }
 }

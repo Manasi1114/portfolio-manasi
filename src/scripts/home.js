@@ -181,6 +181,18 @@ addEventListener("load", () => {
   settle();
 });
 
+/* ---------- what I bring ----------
+   Pointing at a kind of skill, in the list or on a ring, lights it up in both. The rings can be paused. */
+const rings = $(".rings");
+const light = (kind) => $$(".rings [data-kind]").forEach((el) => el.classList.toggle("hot", el.dataset.kind === kind));
+rings.addEventListener("pointerover", (e) => light(e.target.closest("[data-kind]")?.dataset.kind));
+rings.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && light());
+const stop = $(".stop");
+stop.hidden = still;
+stop.addEventListener("click", () => {
+  stop.textContent = rings.classList.toggle("held") ? "Play" : "Pause";
+});
+
 /* ---------- letters that come loose ----------
    Every letter gets a second drawing of itself in another typeface. The letters glide
    apart, drift for a moment in their other drawing, and glide home. It plays once on
