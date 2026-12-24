@@ -43,15 +43,17 @@ ol, ul { list-style: none; padding: 0; }
 h1, h2, h3 { font-family: var(--g); font-weight: var(--strong); line-height: 1; letter-spacing: -0.015em; }
 mark { display: inline-block; padding: 0 0.06em 0.05em; background: var(--yellow); color: var(--ink); }
 
-/* the yellow highlighter, as tall as the word: when a link is pointed at */
+/* the yellow highlighter: when a link is pointed at. --band is measured up from the bottom of the line and stops
+   just above the tallest letters, so on a wrapped sentence it never covers the line above */
 .hl {
-  background: linear-gradient(var(--yellow), var(--yellow)) 0 50% / 0 100% no-repeat;
+  --band: 1.14em;
+  background: linear-gradient(var(--yellow), var(--yellow)) 0 100% / 0 var(--band) no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   text-decoration: none;
   transition: background-size 0.3s ease-out;
 }
-.hl:hover, .hl:focus-visible, a:hover > .hl, a:focus-visible > .hl { background-size: 100% 100%; }
+.hl:hover, .hl:focus-visible, a:hover > .hl, a:focus-visible > .hl { background-size: 100% var(--band); }
 
 .skip {
   position: absolute;
@@ -103,6 +105,7 @@ mark { display: inline-block; padding: 0 0.06em 0.05em; background: var(--yellow
 
 @media (max-width: 900px) {
   :root { --u: calc(100vw / 390); --mx: 20px; --s1: 20px; --s2: 25px; --s3: 32px; --s4: 40px; }
+  mark { margin-top: 0.1em; } /* "hello." sits under "say" here: keep clear of its y */
   .brand { top: 25px; font-size: 16px; }
   .nav { display: none; }
   .menu { display: block; position: absolute; z-index: 4; right: 20px; top: 14px; padding: 10px 0; font-size: 16px; }

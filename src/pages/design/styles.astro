@@ -18,7 +18,8 @@ const nameStyle = (id: string) => { const f = NAME_FONT[id]; return f ? `font-fa
 // Only the letters used in the style names are downloaded for these faces.
 const nameFonts = "family=Amatic+SC:wght@700&family=Audiowide:wght@400&family=Bangers:wght@400&family=Bricolage+Grotesque:wght@800&family=Chewy:wght@400&family=Codystar:wght@400&family=Comfortaa:wght@500&family=Della+Respira:wght@400&family=EB+Garamond:ital,wght@1,400&family=Federant:wght@400&family=Fraunces:wght@600&family=Fredericka+the+Great:wght@400&family=Gochi+Hand:wght@400&family=Jost:wght@500&family=Libre+Baskerville:ital,wght@1,400&family=Lobster:wght@400&family=Major+Mono+Display:wght@400&family=Nunito:wght@600&family=Old+Standard+TT:ital,wght@1,400&family=Outfit:wght@300&family=Parisienne:wght@400&family=Permanent+Marker:wght@400&family=Petit+Formal+Script:wght@400&family=Playfair+Display:ital,wght@1,900&family=Righteous:wght@400&family=Rubik+Mono+One:wght@400&family=Share+Tech+Mono:wght@400&family=Shippori+Mincho:wght@500&family=Smokum:wght@400&family=Space+Grotesk:wght@600&family=Special+Elite:wght@400&family=Syne:wght@800&family=Zen+Old+Mincho:wght@700&text=%20%26%2C-/2ABCDEFGJKLMNPRSTUVWYabcdefghiklmnopqrstuvwxy&display=swap";
 const fonts =
-  "family=Gloock&family=League+Gothic&family=Josefin+Sans:wght@300;400;600&family=Courier+Prime:wght@400;700" +
+  "family=DM+Mono:wght@400&family=Dosis:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..400" +
+  "&family=Josefin+Sans:wght@300;400;600&family=Courier+Prime:wght@400;700" +
   "&family=Cinzel:wght@500;700&family=Bodoni+Moda:opsz,wght@6..96,500&family=Poiret+One&family=UnifrakturMaguntia" +
   "&family=Press+Start+2P&family=VT323&family=Rye&family=Fredoka:wght@600&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,500" +
   "&family=IM+Fell+English:ital@0;1&family=Allerta+Stencil&family=Sedgwick+Ave+Display&family=Archivo+Black&family=Space+Mono" +
@@ -331,24 +332,27 @@ const fonts =
 
 <style is:global>
   /* FIELD GUIDE · tokens
-     Layout: a naturalist's field guide. A cool white cover with a red League Gothic title, a sticky key,
+     Layout: a naturalist's field guide. A yellow cover, a sticky search,
      then plates grouped like families, each with a drawn specimen above its field notes. */
   .fg {
-    /* palette 3B, from the "Inner Weather" spread: lilac-grey page, white cover, signal red */
-    --warm: #f1a7ab;       /* pale red: active chips, key underlines */
-    --warm-deep: #151515;  /* eyebrow, prompt rule */
-    --page: #dcdbe3;       /* lilac-grey page */
-    --plate: #f3f2f2;      /* cool white: cover, tiles, plate view */
-    --ink: #151515;
-    --muted: #57565e;
-    --maroon: #d92c36;     /* signal red: title, group labels, links and focus */
-    --rule: #c9c7d2;
-    --display: "Gloock", Georgia, serif;
-    --body: "Archivo", "Helvetica Neue", Arial, sans-serif;  /* same body face as the catalogue */
-    --blue: #0a6b60;       /* deep teal: second accent and subtitle, the complement of the signal red */
-    --mono: "Courier Prime", "Courier New", monospace;
+    /* the portfolio's colours and typefaces */
+    --page: #fbfaf5;
+    --plate: #fbfaf5;
+    --ink: #090c02;
+    --muted: #55594f;
+    --rule: rgb(9 12 2 / .2);
+    --yellow: #fecf00;
+    --sky: #acd7ec;
+    --teal: #407076;
+    --orange: #e55812;
+    --warm-deep: var(--ink);
+    --maroon: var(--ink);
+    --blue: var(--teal);
+    --display: "Literata", Georgia, serif;
+    --body: "Dosis", "Trebuchet MS", sans-serif;
+    --mono: "DM Mono", ui-monospace, monospace;
   }
-  html body:has(.fg) { background: #dcdbe3; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+  html body:has(.fg) { background: #fbfaf5; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
   /* on this page the site links sit at the bottom instead of over the cover */
   html body:has(.fg) .main-content { order: 1; width: 100%; }
   html body:has(.fg) .archive-nav { order: 2; position: static; top: auto; right: auto; padding: 28px max(16px, 4vw) 44px; border-top: 1px solid #c9c7d2; }
@@ -376,9 +380,8 @@ const fonts =
   .fg .fg-xlink a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
   .fg-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px 48px; padding: 26px 30px 28px clamp(22px, 3.4vw, 56px); min-width: 0; }
   .fg-tblock { display: inline-block; min-width: 0; }
-  .fg-cover h1 { position: relative; isolation: isolate; font-family: "League Gothic", "Archivo", sans-serif; text-transform: uppercase; font-size: clamp(72px, 9.6vw, 152px); line-height: 0.84; letter-spacing: 0.004em; color: var(--maroon); }
+  .fg-cover h1 { position: relative; isolation: isolate; font-family: var(--display); font-size: clamp(72px, 9.6vw, 152px); line-height: 0.84; letter-spacing: 0.004em; color: var(--maroon); }
   .fg-cover h1 span { display: block; white-space: nowrap; }
-  .fg-cover h1::before { content: ""; position: absolute; z-index: -1; width: .92em; height: .92em; border-radius: 50%; background: var(--blue); left: 1.35em; top: .3em; }
   .fg-sub { width: 0; min-width: max(66.6%, 340px); margin: 16px 0 0; font-family: "Josefin Sans", "Gill Sans", sans-serif; font-size: 17.5px; line-height: 1.45; color: var(--blue); }
   .fg-azbox { position: relative; flex: 0 0 300px; align-self: flex-start; margin-top: 4px; border: 1px solid rgba(226,38,46,.45); background: rgba(255,255,255,.35); padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 8px; color: var(--ink); }
   .fg-azbox-h { font: 400 19px/1.1 var(--display); padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); }
@@ -809,4 +812,69 @@ const fonts =
     .fg-group { scroll-margin-top: 16px; }
   }
   @media (prefers-reduced-motion: reduce) { .fg * { transition: none !important; animation: none !important; } }
+
+  /* the portfolio's colours and typefaces, over the layout above */
+  .fg{font-size:18px}
+  /* the specimens keep the lettering they are examples of */
+  .fg-spec{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-size:16px}
+  .fg h1,.fg h2{font-weight:600;letter-spacing:-.02em}
+  .fg :focus-visible{outline-color:var(--orange)}
+  .fg a:hover{color:var(--ink);background:var(--sky)}
+  /* cover */
+  .fg-cover{background:var(--yellow);border-color:transparent}
+  .fg-side{border-right-color:rgb(9 12 2/.22);font:400 17px/1.4 var(--body);color:var(--ink)}
+  .fg-side b{margin-bottom:2px;font:400 12px/1.55 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .fg .fg-back{font:400 16px/1.4 var(--mono)}
+  .fg .fg-back:hover{color:var(--ink);background:none;text-decoration:underline;text-underline-offset:.25em}
+  .fg .fg-xlink a{color:var(--ink);font-weight:500}.fg .fg-xlink a:hover{color:var(--ink);background:var(--sky)}
+  .fg-cover h1{font-family:var(--display);text-transform:none;font-size:clamp(66px,8.7vw,136px);line-height:.98;letter-spacing:-.03em;color:var(--ink)}
+  .fg-sub{color:var(--ink);font:300 clamp(20px,1.65vw,24px)/1.4 var(--display);margin-top:22px}
+  .fg-azbox{background:var(--page);border-color:transparent}
+  .fg-azbox-h{font:600 20px/1.2 var(--display);letter-spacing:-.01em;border-bottom-width:1px}
+  .fg .fg-fam-btn{font:400 18px/1.4 var(--body)}
+  /* highlights are blue here, on the yellow page; the Source Catalogue, the blue page, has them in yellow */
+  .fg .fg-fam-btn[aria-expanded="true"]{font-weight:500;background:var(--sky);box-shadow:-10px 0 var(--sky),10px 0 var(--sky)}
+  .fg .fg-fam-btn[aria-expanded="true"] .n,.fg .fg-fam-btn[aria-expanded="true"]::after{color:var(--ink)}
+  .fg .fg-fam-btn .n{font:400 13px/1 var(--mono)}
+  .fg .fg-az-link{background:var(--page);border-color:rgb(9 12 2/.3);font:400 17px/1.35 var(--body)}
+  .fg .fg-az-link:hover{background:var(--sky)}
+  .fg .fg-az-link[aria-pressed="true"]{background:var(--sky);color:var(--ink);border-color:var(--ink);font-weight:500}
+  @media (min-width:1241px){.fg-fam-list{background:var(--page);border-color:rgb(9 12 2/.22);box-shadow:0 14px 30px -18px rgb(9 12 2/.45)}.fg-fam-list::after{background:var(--page);border-color:rgb(9 12 2/.22)}}
+  /* search */
+  .fg-search input{border-color:var(--ink);font-size:18px}.fg-search input::placeholder{color:var(--muted);opacity:1}
+  .fg-search input:focus-visible{outline-color:var(--orange)}
+  /* families and tiles */
+  .fg-group-head{border-bottom-width:1px}
+  .fg-group-head h2{font-size:clamp(32px,2.8vw,40px)}
+  .fg-group-count{font-size:13px;letter-spacing:.04em;color:var(--ink)}
+  .fg-tile{border-color:var(--rule)}
+  .fg-tile:hover{box-shadow:0 10px 22px rgb(9 12 2/.14)}
+  .fg-tile:hover .fg-tile-label{background:var(--sky)}
+  .fg-tile:focus-within{outline-color:var(--orange)}
+  /* the open plate */
+  .fg-view{box-shadow:0 30px 80px rgb(9 12 2/.4)}
+  .fg-view::backdrop{background:rgb(9 12 2/.72)}
+  .fg-view-bar button{font:400 14px/1.4 var(--mono);border-color:rgb(255 255 255/.5);border-radius:0}
+  .fg-view-bar button:hover{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+  .fg-view-pos{color:var(--sky);font-size:14px}
+  .fg-ex-img{background:#1d1f17}
+  .fg-ex figcaption{font-size:16px}.fg-ex figcaption b{font-weight:500}.fg-credit{font:400 15px/1.45 var(--body)}
+  .fg-plate,.fg-see span,.fg-vs>span,.fg-mini>span,.fg-traits span,.fg-use span,.fg-refs>span,.fg-prompt-head span{font:400 12px/1.55 var(--mono);letter-spacing:.1em}
+  .fg-plate{color:var(--teal)}
+  .fg-see,.fg-vs p,.fg-traits,.fg-use{font-size:18px;line-height:1.45}
+  .fg-vs{border-left:0;padding:12px 14px;background:var(--sky)}.fg-vs>span{color:var(--ink)}
+  .fg-vs-link{font-weight:600;font-size:22px;color:var(--ink)}
+  .fg-prompt{border-left:1px solid var(--rule)}
+  .fg-prompt-text{font:400 15px/1.55 var(--mono)}
+  .fg-copy{font:500 16px/1.3 var(--body);background:var(--orange);color:var(--ink);padding:8px 14px}.fg-copy:hover{background:var(--ink);color:#fff}
+  .fg-refs ul{font-size:17px}.fg-refs a{font-weight:500}
+  .fg-foot{font-size:16px}
+  .fg .fg-top{font:400 14px/1.4 var(--mono)}.fg .fg-top:hover{background:var(--sky);color:var(--ink)!important}
+  /* the site links at the bottom */
+  html body:has(.fg) .archive-nav{border-top-color:rgb(9 12 2/.2)}
+  html body:has(.fg) .archive-box,html body:has(.fg) .nav-toggle{border:1px solid #090c02;border-radius:0;font:400 17px/1.3 "Dosis",sans-serif;color:#090c02;background:none}
+  html body:has(.fg) .archive-box:hover{background:#acd7ec;color:#090c02;border-color:#090c02}
+  @media (max-width:600px){.fg-cover h1{font-size:clamp(50px,16.5vw,92px)}.fg-sub{font-size:19px;min-width:100%}}
+  @media (min-width:1241px){.fg-cover{min-height:max(462px,25.6vw)}}
+  .fg .fg-vs-link{font:600 22px/1.2 var(--display);letter-spacing:-.01em}
 </style>

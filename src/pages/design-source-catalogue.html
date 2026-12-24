@@ -6,18 +6,19 @@
 <title>Design Source Catalogue</title>
 <meta name="description" content="A curated catalogue of websites, archives, publishers, image libraries and tools for studying and sourcing design, filterable by project, need, usage rights and design style.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=League+Gothic&family=Josefin+Sans:wght@400;600&family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Dosis:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..400&display=swap">
 <style>
-:root{--edge:max(16px,3vw);--guide:rgba(226,38,46,.45);--red:#e2262e;
-  --paper:#ece8ed;--ink:#0d1a33;--grey:#5a6070;--steel:#4c6c9c;--magenta:#d6366f;--ice:#c9dbec;--line:#d3d3cc;
-  --use:#2f7d4f;--lic:#d6366f;--ref:#4c6c9c;--tool:#0d1a33}
+:root{--edge:max(16px,3vw);--paper:#fbfaf5;--ink:#090c02;--grey:#55594f;--steel:#090c02;--magenta:#407076;--red:#090c02;--ice:rgb(9 12 2/.18);--line:rgb(9 12 2/.22);--guide:rgb(9 12 2/.22);
+  --use:#407076;--lic:#e55812;--ref:#acd7ec;--tool:#090c02;
+  --sky:#acd7ec;--teal:#407076;--yellow:#fecf00;--orange:#e55812;
+  --g:"Literata",Georgia,serif;--s:"Dosis","Trebuchet MS",sans-serif;--m:"DM Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",Arial,sans-serif;font-size:16px;line-height:1.45;overflow-x:hidden}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
-/* header from the ruled-index mockup: label column, red construction lines, condensed title over a magenta disc */
+/* header from the ruled-index mockup: label column, red construction lines */
 .cover{display:grid;grid-template-columns:240px minmax(0,1fr);margin:0 var(--edge);border:1px solid var(--guide);border-top:0}
 .cover>.side{display:flex;flex-direction:column;gap:18px;padding:22px 18px 18px 14px;font-size:14px;line-height:1.3;border-right:1px solid var(--guide)}
 .back{font-weight:600;color:var(--ink);text-decoration:none;align-self:flex-start}
@@ -27,7 +28,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .cover>.main{padding:8px 14px 28px 22px;min-width:0;overflow:hidden}
 .cover h1{position:relative;isolation:isolate;margin:0;padding-top:.08em;font-weight:820;font-variation-settings:"wdth" 62;font-stretch:62%;text-transform:uppercase;font-size:clamp(76px,15vw,236px);line-height:.8;letter-spacing:-.01em;color:var(--steel)}
 .cover h1 span{display:block}
-.cover h1::before{content:"";position:absolute;z-index:-1;width:.98em;height:.98em;border-radius:50%;background:var(--magenta);left:2.05em;top:.34em}
 .cover .lede{margin:22px 0 0;max-width:52ch;font-size:18px;line-height:1.4}
 @media (max-width:860px){.cover{grid-template-columns:1fr}.cover>.side{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;border-right:0;padding:14px 12px 0}.hmeta b{display:inline;margin-right:6px}.cover>.main{padding:10px 12px 22px}}
 .wrap{padding:0 var(--edge) 64px}
@@ -188,13 +188,11 @@ footer{margin-top:36px}
   font-size:clamp(66px,10.6vw,164px);line-height:.8;letter-spacing:-.008em;color:var(--steel);padding-top:0}
 .cover h1 span{display:block;transform:scaleY(1.24);transform-origin:0 0;margin-bottom:.2em}
 .cover h1 span:last-child{margin-bottom:.19em}
-.cover h1::before{width:.98em;height:.98em;left:2.05em;top:.36em;transform:none}
 .cover .lede{width:0;min-width:100%;margin:12px 0 0;text-align:center;font-size:17px;line-height:1.4}
 @media (max-width:860px){.cover{grid-template-columns:1fr}.cover>.main{padding:14px 12px 22px}.cover .lede{font-size:16px}}
 /* round 6: page colour sampled from the Electro spread's paper; taller title; subtitle left aligned to two thirds of it; quieter footer */
 .cover h1 span{transform:scaleY(1.55);margin-bottom:.45em}
 .cover h1 span:last-child{margin-bottom:.44em}
-.cover h1::before{width:1.12em;height:1.12em;left:2.0em;top:.5em}
 .cover .lede{min-width:66.6%;text-align:left;margin-top:10px;font-size:16.5px}
 footer{margin:44px 0 0 auto;max-width:46ch;text-align:right;font-size:12px;line-height:1.55;color:#77747a}
 @media (max-width:600px){.cover .lede{font-size:13px;line-height:1.4}}
@@ -205,7 +203,6 @@ footer{margin:44px 0 0 auto;max-width:46ch;text-align:right;font-size:12px;line-
   font-size:clamp(72px,9.6vw,152px);line-height:.84;letter-spacing:.004em;text-transform:uppercase}
 .cover h1 span{transform:none;margin-bottom:0}
 .cover h1 span:last-child{margin-bottom:0}
-.cover h1::before{width:.92em;height:.92em;left:1.55em;top:.34em}
 .cover .lede{margin-top:16px;font-size:16.5px;line-height:1.45}
 .stylebox{position:relative;flex:0 0 300px;align-self:flex-start;margin-top:4px;border:1px solid var(--guide);background:rgba(255,255,255,.35);padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px}
 .sb-h{font-family:"Gloock",serif;font-size:19px;line-height:1.1;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
@@ -239,6 +236,71 @@ footer{margin:40px 0 0 auto;max-width:34ch;text-align:justify;hyphens:auto;-webk
 .xlink a:hover{color:var(--ink)}
 @media (max-width:1240px){.cover>.main{flex-direction:column;gap:22px}.stylebox{flex-basis:auto;align-self:stretch;max-width:420px}}
 @media (max-width:600px){.cover>.main{padding:16px 12px 22px}.cover h1{font-size:clamp(56px,19vw,96px)}.cover .lede{font-size:14px;line-height:1.45;margin-top:14px}.stylebox{max-width:none}}
+/* the portfolio's colours and typefaces (Literata, Dosis, DM Mono), over the layout above */
+body{font:400 18px/1.5 var(--s);font-synthesis:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline-color:var(--orange)}
+/* cover */
+.cover{background:var(--sky);border-color:transparent}
+.cover>.side{border-right-color:rgb(9 12 2/.22);font-size:17px}
+.back{font:400 16px/1.4 var(--m)}.back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.25em}
+.hmeta{color:var(--ink)}
+.hmeta b,.credit{font-family:var(--s)}
+.hmeta b{margin-bottom:2px;font:400 12px/1.55 var(--m);letter-spacing:.1em;text-transform:uppercase}
+.xlink a{color:var(--ink);font-weight:500}.xlink a:hover{background:var(--yellow)}
+.cover h1{font-family:var(--g);font-weight:600;text-transform:none;font-size:clamp(66px,8.7vw,136px);line-height:.98;letter-spacing:-.03em;color:var(--ink)}
+.cover .lede{color:var(--ink);font:300 clamp(20px,1.65vw,24px)/1.4 var(--g);margin-top:22px;max-width:none}
+/* the design-style box */
+.stylebox{background:var(--paper);border-color:transparent}
+.sb-h,.blk-h{font:600 20px/1.2 var(--g);letter-spacing:-.01em;border-bottom-width:1px}
+.stylebox button.fam{font:400 18px/1.4 var(--s)}
+/* highlights are yellow here, on the blue page; Design Styles, the yellow page, has them in blue */
+.stylebox button.fam[aria-expanded="true"]{font-weight:500;background:var(--yellow);box-shadow:-10px 0 var(--yellow),10px 0 var(--yellow)}
+.stylebox button.fam[aria-expanded="true"] .n,.stylebox button.fam[aria-expanded="true"]::after{color:var(--ink)}
+.stylebox .fam .n,.checks button .n,.jump a span{font:400 13px/1 var(--m);color:var(--grey)}
+.stylebox .stylechips button{border-color:rgb(9 12 2/.3);background:var(--paper);font:400 17px/1.35 var(--s)}
+.stylebox .stylechips button:hover{background:var(--yellow)}
+.stylebox .stylechips button[aria-pressed="true"]{background:var(--yellow);color:var(--ink);border-color:var(--ink);font-weight:500}
+/* filters */
+.jump a{font-size:18px;padding:2px 0}.jump a:hover{color:var(--ink);background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/100% 1.3em no-repeat}
+.search{font-size:18px}.search::placeholder{color:var(--grey);opacity:1}.search:focus-visible{border-bottom-color:var(--orange)}
+.stack button{font:500 18px/1.35 var(--s);border-left:0}
+.stack button:hover{background:rgb(9 12 2/.06)}
+.stack button[aria-pressed="true"]{background:var(--yellow)}
+.checks button,.keys button{padding:3px 10px;font-size:18px;line-height:1.4}
+.checks button[aria-pressed="true"],.keys button[aria-pressed="true"]{background:var(--yellow);font-weight:500;text-decoration:none}
+.checks button[aria-pressed="true"] .n{color:var(--ink)}
+.checks button::before{border-width:1.5px}
+.checks button[aria-pressed="true"]::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
+.keys button:nth-child(4)::before{border-color:var(--ink)}
+.rail-toggle{font:600 22px/1.2 var(--g)}.rail-toggle::after{font-family:var(--s)}
+/* results */
+.status{font-size:17px;color:var(--ink)}
+.brief{background:var(--sky)}
+.brief b,.stylepanel b{font:600 26px/1.15 var(--g);letter-spacing:-.01em}
+.stylepanel{border-left:0;padding:18px 22px;background:var(--yellow);max-width:none}
+.stylepanel .fam-name{color:var(--ink);font:400 12px/1.55 var(--m);letter-spacing:.1em;text-transform:uppercase}
+.stylepanel button{color:var(--ink)}
+.grp-h{font:600 clamp(40px,3.75vw,60px)/1.05 var(--g);letter-spacing:-.02em;text-transform:none;font-stretch:normal;font-variation-settings:normal;margin-top:10px}
+.grp-h span{font:400 13px/1.5 var(--m);letter-spacing:.04em;color:var(--ink)}
+.card{border-bottom:1px solid var(--line)}
+.rights{padding:3px 8px;font:400 12px/1.4 var(--m);letter-spacing:.06em;text-transform:uppercase}
+.r-ref,.r-lic{color:var(--ink)}
+.card h3{font:600 clamp(25px,2.1vw,30px)/1.12 var(--g);letter-spacing:-.015em}
+.card h3 a{background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/0 1.14em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .3s ease-out}
+.card h3 a:hover,.card h3 a:focus-visible{color:var(--ink);background-size:100% 1.14em}
+.card p,.start,.forstyle{font-size:18px;line-height:1.45}
+.start a{font-weight:500;text-decoration-color:var(--orange)}
+.tag.on{color:var(--ink);font-weight:500;background:var(--yellow);padding:0 6px}.tags{font-size:16px}
+.card .credit{font-size:15px;color:var(--grey)}
+.forstyle{border-left:0;padding:10px 14px;background:rgb(254 207 0/.28)}.forstyle .lbl{font-weight:500}.forstyle a{color:var(--ink)}
+.empty{font:300 26px/1.4 var(--g)}
+.fp{background:#e9e6dc;border-color:#fff;box-shadow:0 8px 18px -10px rgb(9 12 2/.55)}
+footer{max-width:42ch;font-size:15px;color:var(--grey);text-align:left;hyphens:manual;-webkit-hyphens:manual}
+@media (min-width:1241px){.stylebox #stylechips{background:var(--paper);border-color:rgb(9 12 2/.22);box-shadow:0 14px 30px -18px rgb(9 12 2/.45)}.stylebox #stylechips::after{background:var(--paper);border-color:rgb(9 12 2/.22)}}
+@media (max-width:860px){.hmeta b{margin-right:8px}}
+@media (max-width:600px){.cover h1{font-size:clamp(50px,16.5vw,92px)}.cover .lede{font-size:19px;min-width:100%}}
+@media (max-width:560px){.card h3{font-size:24px}.card p,.start{font-size:17px}}
+.jump a{align-items:center}.jump a span{line-height:1.2}
 </style>
 </head>
 <body>

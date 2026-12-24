@@ -159,7 +159,7 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 }
 .toc small { font: 400 18px/1.3 var(--s); letter-spacing: 0; text-align: right; text-transform: none; }
 .toc a > :last-child { font: 400 16px/1 var(--m); text-align: right; }
-.toc .hl { margin-left: -0.14em; padding: 0.02em 0.14em 0.06em; font: var(--strong) var(--s2) / 1.2 var(--g); }
+.toc .hl { margin-left: -0.14em; padding: 0 0.14em; font: var(--strong) var(--s2) / 1.2 var(--g); }
 .toc .more a { padding: calc(6 * var(--u)) 0; }
 .toc .more .hl { font: 500 var(--s1) / 1.25 var(--s); }
 
@@ -405,7 +405,7 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .ix { margin-top: calc(48 * var(--u)); }
 .ix li li { padding: 3px 0; }
 .ix a { font: 500 var(--s1) / 1.3 var(--s); text-decoration: none; }
-.ix .hl { margin-left: -0.14em; padding: 0.02em 0.14em 0.06em; }
+.ix .hl { margin-left: -0.14em; padding: 0 0.14em; }
 blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--s2) / 1.5 var(--g); }
 
 /* ---------- ending ---------- */
