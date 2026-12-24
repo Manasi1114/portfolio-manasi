@@ -1,0 +1,187 @@
+/* Hotel in Virpur case study only: a hotel's guest register. Builds on base.css and site.css.
+   Two typefaces (Bricolage Grotesque, Dosis), paper, ink and one accent, saffron: the margin line, and the tick and frame on the chosen idea.
+   Only five text sizes: the title, headings (--h2), the guest's message, small headings and the line under the title (--t4),
+   and one size for everything else (--t5). Don't add in-between sizes. */
+.reg {
+  --saffron: #c2571a;
+  --rule: rgb(9 12 2 / 0.75);
+  --faint: rgb(9 12 2 / 0.2);
+  --a: calc(130 * var(--u)); /* where the margin line stands */
+  --pad: calc(34 * var(--u)); /* margin line to text */
+  --n: calc(330 * var(--u)); /* side notes column */
+  --h2: max(34px, calc(50 * var(--u)));
+  --under: calc(26 * var(--u)); /* heading to text, text to picture */
+  --gap: calc(60 * var(--u)); /* text to a group of pictures */
+  --col: calc(44 * var(--u)); /* between pictures */
+  position: relative;
+  overflow-x: clip;
+  padding-bottom: var(--gap);
+}
+.reg h1, .reg h2, .reg h3 { font-family: var(--v); font-weight: 700; letter-spacing: -0.03em; }
+.reg p, .reg dt, .reg dd, .reg figcaption { margin: 0; font: 400 var(--t5) / 1.6 var(--s); letter-spacing: 0; text-transform: none; }
+.reg p { text-wrap: pretty; }
+.reg dd { text-wrap: balance; } /* no single word left alone on a line */
+.reg dt { font-weight: 500; }
+.reg img { border: 1px solid var(--faint); }
+
+/* the saffron margin line, top to bottom */
+.reg::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: var(--a);
+  top: 0;
+  bottom: 0;
+  width: calc(7 * var(--u));
+  min-width: 5px;
+  border: solid var(--saffron);
+  border-width: 0 2px;
+  transform-origin: 50% 0;
+  animation: down 1.6s cubic-bezier(0.5, 0, 0.1, 1) both;
+}
+
+/* ---------- opening ---------- */
+.reg .top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--n);
+  padding: calc(34 * var(--u)) 0 calc(96 * var(--u)) calc(var(--a) + var(--pad));
+}
+.reg h1 { grid-column: 1 / -1; margin: 0 0 0 calc(-12 * var(--u)); font-size: calc(220 * var(--u)); font-weight: 800; letter-spacing: -0.05em; line-height: 0.92; }
+.reg .lead { grid-column: 1 / -1; max-width: 24em; margin: var(--under) 0 calc(48 * var(--u)); font-size: var(--t4); line-height: 1.35; }
+.reg dl {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.1fr 1.5fr 0.5fr 0.8fr 1fr;
+  margin-left: calc(-1 * (var(--a) + var(--pad)));
+  padding-left: calc(var(--a) + var(--pad));
+}
+.reg dl::before, .reg dl::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--rule); transform-origin: 0 50%; animation: across 1.1s 0.35s cubic-bezier(0.5, 0, 0.1, 1) both; }
+.reg dl::before { top: 0; }
+.reg dl::after { bottom: 0; animation-delay: 0.6s; }
+.reg dl div { padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) 0; }
+.reg dl div + div { padding-left: calc(20 * var(--u)); border-left: 1px solid var(--faint); }
+.reg .first { margin-top: var(--gap); }
+.reg .top .note { align-self: end; border: 0; } /* the picture's own edge is the line here */
+
+/* ---------- one entry in the register ---------- */
+.reg .row {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--a) + var(--pad)) minmax(0, 1fr) var(--n);
+  align-items: start;
+  padding: calc(30 * var(--u)) 0 calc(96 * var(--u));
+  border-top: 1px solid var(--rule);
+}
+.reg .no { padding-left: var(--mx); font: 700 var(--h2) / 1.05 var(--v); letter-spacing: -0.03em; }
+.reg h2 { max-width: 13em; font-size: var(--h2); line-height: 1.05; }
+.reg .in > p { max-width: 29em; margin-top: var(--under); }
+.reg .row:not(.book) .in { display: contents; } /* so a side note starts level with the text, below the heading */
+.reg .row:not(.book) h2 { grid-column: 2 / -1; }
+.reg .row:not(.book) .in > p { grid-column: 2; }
+.reg .note { padding: 0 var(--mx) 0 calc(24 * var(--u)); border-left: 1px solid var(--faint); }
+.reg .row > .note { grid-column: 3; align-self: stretch; margin-top: var(--under); }
+
+/* 3: three ways to book */
+.reg .ways {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1.32fr 1fr;
+  gap: 0 var(--col);
+  align-items: start;
+  margin-top: var(--gap);
+  padding-right: var(--mx);
+}
+.reg .ways li { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.reg h3 { font-size: var(--t4); line-height: 1.2; }
+.reg .ways p { margin: 8px 0 var(--under); padding-right: 1em; }
+.reg .won img { border: 3px solid var(--saffron); }
+.reg .won h3::after { /* the tick beside the chosen idea */
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  height: 1.3em;
+  margin: -0.5em 0 -0.1em 0.35em;
+  background: var(--saffron);
+  -webkit-mask: var(--tick) 0 100% / contain no-repeat;
+  mask: var(--tick) 0 100% / contain no-repeat;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 40'%3E%3Cpath d='M3 24c4 3 7 7 10 13C19 24 28 12 43 3' fill='none' stroke='%23000' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.reg .chose { grid-column: 2; max-width: 29em; margin-top: var(--gap); }
+
+/* 4: how booking works */
+.reg .book { grid-template-columns: calc(var(--a) + var(--pad)) minmax(0, 1fr) calc(420 * var(--u)); }
+.reg .book .in { padding-right: calc(70 * var(--u)); }
+.reg .form { width: calc(100% - var(--mx)); }
+.reg blockquote { --l: calc(54 * var(--u)); margin: var(--under) 0 calc(36 * var(--u)); }
+.reg blockquote p {
+  font: 500 calc(33 * var(--u)) / var(--l) var(--v);
+  letter-spacing: -0.02em;
+  background: repeating-linear-gradient(transparent 0 calc(var(--l) - 1px), var(--faint) calc(var(--l) - 1px) var(--l)); /* ruled lines under the message */
+}
+.reg .bar { display: grid; grid-template-columns: calc(280 * var(--u)) minmax(0, 17em); gap: var(--col); align-items: end; margin-top: var(--gap); }
+
+/* 5: rooms and the town */
+.reg .town {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: calc(300 * var(--u)) minmax(0, 1fr) calc(250 * var(--u));
+  gap: var(--col);
+  align-items: start;
+  margin-top: var(--gap);
+  padding-right: var(--mx);
+}
+.reg .town p { margin-bottom: var(--under); }
+
+/* 6: before and after */
+.reg .two { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--col); align-items: start; margin-top: var(--gap); padding-right: var(--mx); }
+.reg .cap { margin-top: 12px; }
+
+@keyframes down { from { transform: scaleY(0); } }
+@keyframes across { from { transform: scaleX(0); } }
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width: 900px) {
+  .reg { --a: 46px; --pad: 18px; --h2: 32px; --under: 16px; --gap: 40px; padding-bottom: 20px; }
+  .reg::before { width: 6px; }
+  .reg .top { display: block; padding: 18px 0 56px calc(var(--a) + var(--pad)); }
+  .reg h1 { margin-left: -3px; padding-right: 10px; font-size: calc(80 * var(--u)); }
+  .reg .lead { margin: 20px 20px 34px 0; }
+  .reg .first { width: calc(100% - 20px); }
+  .reg dl { display: block; padding-top: 12px; padding-bottom: 12px; }
+  .reg dl div, .reg dl div + div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 3px 20px 3px 0; border: 0; }
+  .reg .row, .reg .book { grid-template-columns: calc(var(--a) + var(--pad)) minmax(0, 1fr); padding: 22px 0 56px; }
+  .reg .no { padding-left: 14px; }
+  .reg .in > p, .reg .chose, .reg .town p { max-width: 27em; }
+  .reg .row:not(.book) h2, .reg .row:not(.book) .in > p, .reg .chose { margin-right: 20px; }
+  .reg .book .in { padding-right: 20px; }
+  .reg .top .note, .reg .row > .note { grid-column: 2; max-width: 27em; margin: var(--under) 20px 0 0; padding: 0; border: 0; } /* a side note becomes the next paragraph */
+
+  .reg .ways { grid-column: 2; display: block; padding-right: 20px; }
+  .reg .ways li { display: block; }
+  .reg .ways li + li { margin-top: var(--gap); }
+  .reg .ways p { padding: 0; }
+  .reg .ways img { width: 200px; }
+  .reg .ways .won img { width: 100%; }
+  .reg .won img, .reg .form { max-width: 380px; }
+
+  .reg blockquote { --l: 38px; margin-bottom: 24px; }
+  .reg blockquote p { font-size: 23px; }
+  .reg .bar { display: block; }
+  .reg .bar img { width: 220px; margin-bottom: var(--under); }
+  .reg .form { grid-column: 2; width: calc(100% - 20px); margin-top: var(--gap); }
+
+  .reg .town { grid-column: 2; display: block; padding-right: 20px; }
+  .reg .town p { margin: var(--gap) 0 var(--under); }
+  .reg .t1, .reg .t3 { width: 220px; }
+  .reg .t3 { margin-top: var(--gap); }
+  .reg .t2, .reg .two figure { max-width: 620px; }
+
+  .reg .two { grid-column: 2; display: block; padding-right: 20px; }
+  .reg .two figure + figure { margin-top: var(--gap); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reg *, .reg::before, .reg *::before, .reg *::after { animation: none !important; }
+}

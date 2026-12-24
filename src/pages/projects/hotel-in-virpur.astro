@@ -1,0 +1,117 @@
+---
+// Case study: Hotel in Virpur. The hotel's name is confidential: never add it to this page, its images or file names.
+// Styles: src/styles/hotel-in-virpur.css. Images: public/web/hotel-in-virpur/.
+// The one motion: the register's lines draw in at the top (CSS only).
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import "../../styles/hotel-in-virpur.css";
+
+const IMG = "/web/hotel-in-virpur";
+
+const FACTS = [
+  ["Kind", "Client project, website"],
+  ["My role", "UI/UX design. I also built the site, with Claude’s help"],
+  ["When", "2026"],
+  ["Where", "Virpur, Gujarat"],
+  ["Made with", "Figma, Claude Code"],
+];
+---
+
+<SiteLayout
+  title="Hotel in Virpur"
+  description="Giving a small hotel in Virpur, Gujarat, control of its own bookings again. A website case study by Manasi Shrivastava."
+  section="work"
+>
+  <article class="reg">
+    <header class="top">
+      <h1>Hotel in Virpur</h1>
+      <p class="lead">Giving a small hotel in Virpur, Gujarat, control of its own bookings again.</p>
+      <dl>
+        {FACTS.map(([name, fact]) => <div><dt>{name}</dt><dd>{fact}</dd></div>)}
+      </dl>
+      <img class="first" src={`${IMG}/first-screen.webp`} width="2000" height="1250" fetchpriority="high" alt="The hotel website’s first screen: a building covered in lights, with a booking form below" />
+      <p class="note">The hotel’s name is hidden to maintain confidentiality.</p>
+    </header>
+
+    <section class="row">
+      <span class="no" aria-hidden="true">1</span>
+      <div class="in"><h2>Why the hotel wanted a website</h2>
+        <p>This is a small hotel, minutes on foot from the Jalaram Bapa temple. Its bookings came mainly from the contact details on Google, and from booking sites like Booking.com and Agoda. The booking sites cost the hotel more than they were worth to a business this size.</p></div>
+      <p class="note">The hotel wanted a booking system it could control fully.</p>
+    </section>
+
+    <section class="row">
+      <span class="no" aria-hidden="true">2</span>
+      <div class="in"><h2>Who I spoke to</h2>
+        <p>I had detailed talks with the owner and the manager.</p></div>
+      <p class="note">I didn’t interview guests. I read the feedback guests had left for similar hotels instead.</p>
+    </section>
+
+    <section class="row">
+      <span class="no" aria-hidden="true">3</span>
+      <div class="in"><h2>Three ways to book</h2>
+        <p>I drew three versions of the booking page. All three end in a WhatsApp chat with the hotel.</p></div>
+      <ol class="ways">
+        <li><h3>Just chat.</h3><p>One button opens WhatsApp, and the guest asks for a room.</p>
+          <img src={`${IMG}/idea-1.webp`} width="640" height="1149" loading="lazy" alt="Wireframe 1, a button that opens a WhatsApp chat" /></li>
+        <li class="won"><h3>A message written for you.</h3><p>The guest picks a room, dates and number of people, and the page writes the message.</p>
+          <img src={`${IMG}/idea-2.webp`} width="640" height="1567" loading="lazy" alt="Wireframe 2, a form that writes the message" /></li>
+        <li><h3>Trust first.</h3><p>The page shows the hotel’s only booking number and a list of things the hotel will never do, before the guest starts a chat.</p>
+          <img src={`${IMG}/idea-3.webp`} width="640" height="1403" loading="lazy" alt="Wireframe 3, the hotel’s only booking number and a “We will never” list" /></li>
+      </ol>
+      <p class="chose">I chose the second. It skips the usual questions back and forth, because the first message already says what the guest needs.</p>
+    </section>
+
+    <section class="row book">
+      <span class="no" aria-hidden="true">4</span>
+      <div class="in"><h2>How booking works</h2>
+        <p>The guest fills in the form and this message appears below it:</p>
+        <blockquote><p>“Jai Jalaram. I would like to book the Three-bed Room at the hotel from Fri, 15 Jan to Sun, 17 Jan (2 nights) for 4 guests, with an extra mattress for the 4th guest, and breakfast for everyone. Is it available, and what is the price?”</p></blockquote>
+        <p>The guest can change it in WhatsApp before pressing send. It goes straight to the hotel manager. Nothing is booked or paid on the website.</p>
+        <div class="bar">
+          <img src={`${IMG}/phone-first.webp`} width="780" height="1688" loading="lazy" alt="The first screen on a phone, with the booking button at the bottom" />
+          <p>On phones, a “Book a room” button stays at the bottom of the screen, next to a WhatsApp button.</p>
+        </div>
+      </div>
+      <img class="form" src={`${IMG}/booking.webp`} width="780" height="3110" loading="lazy" alt="The booking page on a phone, filled in, with the finished message below the form" />
+    </section>
+
+    <section class="row">
+      <span class="no" aria-hidden="true">5</span>
+      <div class="in"><h2>Choosing a room</h2>
+        <p>There are four kinds of room, for two, three, four and six people. With extra mattresses, the largest takes ten.</p></div>
+      <p class="note">The Rooms page has a list that starts with the number of people and tells you which room to pick.</p>
+      <div class="town">
+        <img class="t1" src={`${IMG}/which-room.webp`} width="780" height="1920" loading="lazy" alt="“Which room for your group?”, a list from 2 people to more than 10" />
+        <div>
+          <p>The site also has a page on Jalaram Bapa’s life, plans for one, two or three nights, and places to see nearby.</p>
+          <img class="t2" src={`${IMG}/town.webp`} width="1600" height="1359" loading="lazy" alt="The page about Jalaram Bapa" />
+        </div>
+        <img class="t3" src={`${IMG}/plan.webp`} width="780" height="2752" loading="lazy" alt="Plan your visit, with a one-night plan and places nearby" />
+      </div>
+    </section>
+
+    <section class="row">
+      <span class="no" aria-hidden="true">6</span>
+      <div class="in"><h2>From maroon to teal</h2>
+        <p>The first version was maroon, cream and navy, with textile patterns behind the text. I changed it to teal, with a little saffron. Teal gave the site a cool, eclectic feel, in contrast to the warm, religious one.</p></div>
+      <p class="note">I also swapped the textile patterns for a small paisley mark and added more space.</p>
+      <div class="two">
+        <figure><img src={`${IMG}/maroon.webp`} width="1400" height="1364" loading="lazy" alt="Two sections of the first version, in maroon with textile patterns" /><figcaption class="cap">The first version</figcaption></figure>
+        <figure><img src={`${IMG}/teal.webp`} width="1400" height="1724" loading="lazy" alt="The same two sections now, in teal" /><figcaption class="cap">The same sections now</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="row">
+      <span class="no" aria-hidden="true">7</span>
+      <div class="in"><h2>Since it went live</h2>
+        <p>The hotel has moved its online booking from the big booking sites to its own website. It has been getting better leads and bookings since.</p></div>
+    </section>
+
+    <section class="row">
+      <span class="no" aria-hidden="true">8</span>
+      <div class="in"><h2>What is still to come</h2>
+        <p>The site is only in English for now. Hindi and Gujarati drafts are ready for the hotel to check.</p></div>
+      <p class="note">I also designed a section for Google reviews. It stays hidden until there are real reviews to show.</p>
+    </section>
+  </article>
+</SiteLayout>
