@@ -19,13 +19,18 @@ function clock() {
 clock();
 setInterval(clock, 30000);
 
-/* ---------- contents: the chapter's first letter fills the left page ---------- */
-const initials = $$(".ini b");
+/* ---------- contents: the chapter's first letter on the left page ---------- */
+const initials = $$(".ini svg");
 const showInitial = (n) => initials.forEach((b, i) => b.classList.toggle("on", i === n));
 $$(".toc a").forEach((a, i) => {
   for (const type of ["pointerenter", "focus"]) a.addEventListener(type, () => showInitial(i + 1));
-  for (const type of ["pointerleave", "blur"]) a.addEventListener(type, () => showInitial(0));
 });
+$(".toc .c").addEventListener("pointerleave", () => showInitial(0));
+/* phones don't show the letters, so they don't download the pictures inside them either */
+const wide = matchMedia("(min-width: 901px)");
+const pictures = () => wide.matches && $$(".ini image").forEach((p) => p.setAttribute("href", p.dataset.src));
+pictures();
+wide.addEventListener("change", pictures);
 
 /* ---------- pages that turn ----------
    The projects stick to the screen while you scroll past them. Scrolling far enough
@@ -289,7 +294,7 @@ if (!still) {
   /* the letters are measured, so wait for the typefaces (but never longer than 2.5s) */
   const tag = $("#tag");
   tag.style.opacity = "0";
-  const fonts = ["80px 'DM Serif Display'", "italic 80px 'DM Serif Display'", "800 80px 'Bricolage Grotesque'", "80px 'DM Mono'"];
+  const fonts = ["600 80px 'Literata'", "italic 400 80px 'Literata'", "300 80px 'Literata'", "800 80px 'Bricolage Grotesque'", "80px 'DM Mono'"];
   Promise.race([
     Promise.allSettled(fonts.map((f) => document.fonts.load(f))),
     new Promise((done) => setTimeout(done, 2500)),

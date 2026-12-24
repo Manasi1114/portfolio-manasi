@@ -1,6 +1,6 @@
 /* The Digital Reboot case study only. Builds on base.css and site.css.
-   Two typefaces (DM Serif Display, Dosis), paper, ink and folder yellow, plus the homepage's sky and teal for two boxed sections. */
-.case { --sky: #acd7ec; --teal: #407076; --p: calc(0.86 * var(--u)); --th: max(26px, calc(36 * var(--u))); /* the step between --t4 and --t3, same ratio */ overflow-x: clip; }
+   Two typefaces (Literata, Dosis), paper, ink and folder yellow, plus the homepage's sky and teal for two boxed sections. */
+.case { --sky: #acd7ec; --teal: #407076; --p: calc(0.86 * var(--u)); --th: var(--s2); overflow-x: clip; }
 .case dt { font: 500 17px/1.4 var(--s); letter-spacing: 0; text-transform: none; }
 .case .read dd { font-size: 17px; line-height: 1.4; }
 .case h2 { max-width: 12em; }
@@ -49,7 +49,7 @@
   padding: calc(18 * var(--u)) calc(20 * var(--u));
   background: var(--yellow);
 }
-.fr b { font: 400 var(--th) / 1 var(--g); }
+.fr b { font: var(--strong) var(--th) / 1 var(--g); }
 .fold:hover b, .fold:focus-visible b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
 
 /* ---------- lists of findings and changes, each in its own box ---------- */
@@ -68,7 +68,7 @@
 
 /* ---------- the story ---------- */
 .eve { padding-bottom: calc(150 * var(--u)); }
-.story { max-width: 19em; margin: 0 var(--mx) 0 calc(var(--in) + var(--mx)); font: 400 var(--t3) / 1.16 var(--g); }
+.story { max-width: 19em; margin: 0 var(--mx) 0 calc(var(--in) + var(--mx)); font: var(--light) var(--t3) / 1.3 var(--g); }
 .bleed { margin: calc(90 * var(--u)) 0 0 calc(var(--in) + var(--mx)); }
 .bleed .cap { max-width: 32em; }
 
@@ -126,7 +126,7 @@
 .chart path { fill: none; stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
 .chart .no { stroke-dasharray: 2 5; opacity: 0.75; }
 .chart .top { stroke: var(--yellow); stroke-width: 9; }
-.chart .n { font: 400 34px var(--g); fill: var(--ink); }
+.chart .n { font: var(--strong) 30px var(--g); fill: var(--ink); }
 .plot .cap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; padding-left: 10%; }
 .plot .cap i { display: inline-block; width: 34px; margin-right: 10px; vertical-align: middle; border-top: 1.5px solid var(--ink); }
 .plot .cap .s2 { border-top: 2px dotted var(--ink); }
@@ -136,13 +136,13 @@
 .said { display: grid; grid-template-columns: minmax(0, 1fr) calc(520 * var(--u)); column-gap: calc(60 * var(--u)); grid-template-rows: auto 1fr; margin-top: calc(150 * var(--u)); padding-left: calc(var(--in) + var(--mx)); }
 .said img { grid-column: 2; grid-row: 1 / 3; }
 .qs { margin-top: calc(40 * var(--u)); }
-.qs blockquote { text-wrap: balance; font: italic 400 var(--t3) / 1.12 var(--g); }
+.qs blockquote { text-wrap: balance; font: italic var(--light) var(--t3) / 1.25 var(--g); }
 .qs blockquote + blockquote { margin-top: calc(56 * var(--u)); }
 .qs blockquote:nth-child(2) { margin-left: calc(-150 * var(--u)); }
 
 /* ---------- phones ---------- */
 @media (max-width: 900px) {
-  .case { --p: calc(0.47 * var(--u)); --th: 26px; }
+  .case { --p: calc(0.47 * var(--u)); }
   .top { padding-bottom: 24px; }
   .intro { width: auto; padding: 24px 20px 0; }
   .intro .lead { margin-top: 22px; }
@@ -187,7 +187,7 @@
   .plot { margin: 44px 10px 0; }
   .plot .cap { padding-left: 10px; font-size: 16px; }
   .chart { height: auto; }
-  .chart .n { font-size: 42px; }
+  .chart .n { font-size: 40px; }
   .chart .top { stroke-width: 6; }
   .after { display: block; margin-top: 64px; }
   .after img { width: calc(100% - 40px); height: 340px; }

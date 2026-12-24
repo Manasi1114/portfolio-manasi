@@ -9,13 +9,22 @@
   --orange: #e55812; /* buttons, line under the email address, keyboard focus */
   --yellow: #fecf00; /* opening page, highlights */
 
-  --g: "DM Serif Display", Georgia, serif; /* headings, quotes and poems */
+  --g: "Literata", Georgia, serif; /* headings, quotes and poems */
+  --strong: 600; /* headings */
+  --light: 300; /* introductions, quotes and poems */
   --s: "Dosis", "Trebuchet MS", sans-serif; /* reading text */
   --m: "DM Mono", ui-monospace, monospace; /* small labels */
-  --v: "Bricolage Grotesque", system-ui, sans-serif; /* Manasi's own voice: "Hello", "Come, say hello" */
+  --v: "Bricolage Grotesque", system-ui, sans-serif; /* only for lines where Manasi speaks to the visitor: "Hello", "Come, say hello" */
 
   --u: calc(100vw / 1440);
   --mx: calc(40 * var(--u)); /* side margin */
+
+  /* text sizes: each step is a third larger than the last. Reading text is 18, labels are 12. */
+  --s1: max(20px, calc(23 * var(--u))); /* introductions, names in a list */
+  --s2: max(25px, calc(30 * var(--u))); /* small headings, quotes */
+  --s3: max(32px, calc(40 * var(--u)));
+  --s4: max(40px, calc(54 * var(--u))); /* page headings */
+  --s5: calc(96 * var(--u)); /* titles of the pages you read */
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -31,8 +40,18 @@ a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 img { display: block; height: auto; }
 p { text-wrap: pretty; }
 ol, ul { list-style: none; padding: 0; }
-h1, h2, h3 { font-family: var(--g); font-weight: 400; line-height: 1; }
+h1, h2, h3 { font-family: var(--g); font-weight: var(--strong); line-height: 1; letter-spacing: -0.015em; }
 mark { display: inline-block; padding: 0 0.06em 0.05em; background: var(--yellow); color: var(--ink); }
+
+/* the yellow highlighter, as tall as the word: when a link is pointed at */
+.hl {
+  background: linear-gradient(var(--yellow), var(--yellow)) 0 50% / 0 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration: none;
+  transition: background-size 0.3s ease-out;
+}
+.hl:hover, .hl:focus-visible, a:hover > .hl, a:focus-visible > .hl { background-size: 100% 100%; }
 
 .skip {
   position: absolute;

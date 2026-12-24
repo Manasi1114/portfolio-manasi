@@ -11,17 +11,38 @@ const title = "Manasi Shrivastava · UI/UX and visual designer";
 const description =
   "Sharply researched, value-based clean design. Product and interface design by Manasi Shrivastava, shaped by a background in publishing, typography and ecology.";
 
-// The contents page: [name, link, page number].
+// The contents page: [name, link, page number, short note], work first and then the designer.
 const CHAPTERS = [
-  ["Hotel in Virpur", "#hotel", 4],
-  ["The Digital Reboot", "#digital-reboot", 6],
-  ["Fieldwork", "#fieldwork", 8],
-  ["Book-tracking app", "#book-app", 10],
-  ["A Walk in the Park", "#walk", 12],
+  ["Hotel in Virpur", "#hotel", 4, "Client website"],
+  ["The Digital Reboot", "#digital-reboot", 6, "Master’s project"],
+  ["Fieldwork", "#fieldwork", 8, "Two field studies"],
+  ["Book-tracking app", "#book-app", 10, "App concept"],
+  ["A Walk in the Park", "#walk", 12, "Printed guidebook"],
   ["How I work", "#how", 14],
   ["About me", "#about", 16],
   ["Outside work", "#outside", 18],
 ];
+const PARTS = [
+  ["Selected work", "main", CHAPTERS.slice(0, 5)],
+  ["The designer", "more", CHAPTERS.slice(5)],
+] as const;
+
+// The big first letter of each chapter, in the same order, starting with "Contents" itself.
+// pic: [file, left, top, width, height] of the picture inside the letter, on a page 720 wide and 900 tall.
+const LETTERS = [
+  { page: "--paper", pic: ["letters/trees", -200, 60, 1330, 800] },
+  { page: "--paper", pic: ["letters/lights", -50, 140, 821, 620] },
+  { page: "--yellow", pic: ["letters/cards", 20, 0, 680, 910] },
+  { page: "--paper", pic: ["letters/ponk", -190, 60, 1330, 800] },
+  { page: "--yellow", ruled: true },
+  { page: "--teal", pic: ["walk-map", -90, 90, 1010, 716] },
+  { page: "--paper", drawn: true },
+  { page: "--sky", pic: ["portrait", -265, -640, 1250, 1590] },
+  { page: "--paper", pic: ["letters/window", -85, 105, 1000, 667] },
+].map((look, i) => ({ ...look, letter: ["Contents", ...CHAPTERS.map(([name]) => String(name).replace("The ", ""))][i][0], id: `ini-${i}` }));
+
+// "Outside work", grouped by kind.
+const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.filter((o) => o[2] === kind)] as const);
 ---
 
 <!doctype html>
@@ -37,19 +58,21 @@ const CHAPTERS = [
         <div class="right"></div>
         <Menu />
 
-        <p class="lab">UI/UX and visual designer, open to roles in Bangalore</p>
-        <h1 id="tag" aria-label="Sharply researched, value-based clean design.">
-          <span class="l" aria-hidden="true">Sharply researched,</span>
-          <span class="l" aria-hidden="true">value-based clean</span>
-          <span class="l big" aria-hidden="true">design.</span>
-        </h1>
-        <p class="lead intro">
-          Product and interface design, shaped by a background in publishing, typography and ecology.
-        </p>
-        <p class="act">
-          <a class="btn" href="#work">See selected work</a>
-          <a href={`mailto:${EMAIL}`}>Email me</a>
-        </p>
+        <div class="front">
+          <p class="lab">UI/UX and visual designer, open to roles in Bangalore</p>
+          <h1 id="tag" aria-label="Sharply researched, value-based clean design.">
+            <span class="l" aria-hidden="true">Sharply researched,</span>
+            <span class="l" aria-hidden="true">value-based clean</span>
+            <span class="l big" aria-hidden="true">design.</span>
+          </h1>
+          <p class="lead intro">
+            Product and interface design, shaped by a background in publishing, typography and ecology.
+          </p>
+          <p class="act">
+            <a class="btn" href="#work">See selected work</a>
+            <a href={`mailto:${EMAIL}`}>Email me</a>
+          </p>
+        </div>
         <div class="who">
           <p class="v hey">Hello,<br />I’m Manasi.</p>
           <img
@@ -63,20 +86,37 @@ const CHAPTERS = [
         </div>
       </section>
 
-      <!-- Pages 2–3: contents. Pointing at a chapter fills the left page with its first letter. -->
-      <section class="sp fold toc" id="contents">
+      <!-- Pages 2–3: contents. Pointing at a chapter changes the big letter on the left page. -->
+      <section class="sp toc" id="contents">
         <div class="ini" aria-hidden="true">
-          {["Contents", ...CHAPTERS.map(([name]) => String(name))].map((name, i) => <b class:list={{ on: i === 0 }}>{name[0]}</b>)}
+          {LETTERS.map(({ page, pic, ruled, drawn, letter, id }, i) => (
+            <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice" class:list={{ on: i === 0 }} style={`background: var(${page})`}>
+              {drawn ? (
+                <text class="drawn" x="360" y="741">{letter}</text>
+                <path class="guides" d="M0 159H720M0 450H720M0 741H720M70 0V900M650 0V900M70 159L650 741M650 159L70 741" />
+              ) : (
+                <clipPath id={id}><text x="360" y="741">{letter}</text></clipPath>
+                <g clip-path={`url(#${id})`}>
+                  <rect width="720" height="900" fill={ruled ? "var(--ink)" : "#f3ead9"} />
+                  {pic && <image data-src={`/web/home/${pic[0]}.webp`} x={pic[1]} y={pic[2]} width={pic[3]} height={pic[4]} preserveAspectRatio="xMidYMid slice" />}
+                  {ruled && Array.from({ length: 24 }, (_, n) => <path d={`M0 ${152 + n * 26}H720`} stroke="var(--yellow)" stroke-width="2" />)}
+                </g>
+              )}
+            </svg>
+          ))}
         </div>
         <div class="c">
           <h2>Contents</h2>
-          <ol>
-            {CHAPTERS.map(([name, href, page]) => (
-              <li><a href={String(href)}><span>{name}</span><span>{page}</span></a></li>
-            ))}
-          </ol>
+          {PARTS.map(([part, look, chapters]) => (
+            <p class="lab">{part}</p>
+            <ol class={look}>
+              {chapters.map(([name, href, page, note]) => (
+                <li><a href={String(href)}><span class="hl">{name}</span><small>{note}</small><span>{page}</span></a></li>
+              ))}
+            </ol>
+          ))}
         </div>
-        <span class="fo a">2</span><span class="fo b">3</span>
+        <span class="fo b">3</span>
       </section>
 
       <!-- Pages 4–13: the projects. Each article is one spread; on wide screens the pages turn. -->
@@ -226,7 +266,7 @@ const CHAPTERS = [
 
       <!-- Pages 16–17 -->
       <section class="sp fold two" id="about">
-        <div class="c stack">
+        <div class="c stack about">
           <h2>About me</h2>
           <p class="say">
             I came to UI/UX through publishing: laying out books, typesetting chapters, building glossaries.
@@ -237,23 +277,19 @@ const CHAPTERS = [
           </p>
           <p><a href="/about">More about me</a></p>
         </div>
-        <div class="c stack">
+        <div class="c gl">
           <h3>Glossary</h3>
-          <div>
-            <p class="lab">Practice</p>
-            <p class="x">User research, wireframing, prototyping, layout and typesetting, front-end builds</p>
-          </div>
-          <div>
-            <p class="lab">Studied</p>
-            <p class="x">
-              Master’s in Communication Design, Dhirubhai Ambani University. Computer science degree. Google UX Design
-              certificate.
-            </p>
-          </div>
-          <div>
-            <p class="lab">Tools</p>
-            <p class="x">Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</p>
-          </div>
+          <dl>
+            <div><dt>Practice</dt><dd>User research, wireframing, prototyping, layout and typesetting, front-end builds</dd></div>
+            <div>
+              <dt>Studied</dt>
+              <dd>
+                Master’s in Communication Design, Dhirubhai Ambani University. Computer science degree. Google UX Design
+                certificate.
+              </dd>
+            </div>
+            <div><dt>Tools</dt><dd>Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</dd></div>
+          </dl>
         </div>
         <span class="fo a">16</span><span class="fo b">17</span>
       </section>
@@ -263,8 +299,11 @@ const CHAPTERS = [
         <div class="c">
           <h2>Outside work</h2>
           <ul class="ix">
-            {OUTSIDE.map(([name, href, kind]) => (
-              <li><a href={href}>{name}</a><i></i><span>{kind}</span></li>
+            {KINDS.map(([kind, pages]) => (
+              <li>
+                <p class="lab">{kind}</p>
+                <ul>{pages.map(([name, href]) => <li><a href={href}><span class="hl">{name}</span></a></li>)}</ul>
+              </li>
             ))}
           </ul>
         </div>
