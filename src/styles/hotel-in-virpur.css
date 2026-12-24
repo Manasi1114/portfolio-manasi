@@ -81,7 +81,6 @@
 .reg .row:not(.book) .in > p { grid-column: 2; }
 .reg .note { padding: 0 var(--mx) 0 calc(24 * var(--u)); border-left: 1px solid var(--faint); }
 .reg .row > .note { grid-column: 3; align-self: stretch; margin-top: var(--under); }
-.reg .row:last-child > .note { grid-row: 2 / span 2; align-self: start; } /* two paragraphs here: the note starts beside the first */
 
 /* 3: three ways to book */
 .reg .ways {
@@ -156,7 +155,6 @@
   .reg .row:not(.book) h2, .reg .row:not(.book) .in > p, .reg .chose { margin-right: 20px; }
   .reg .book .in { padding-right: 20px; }
   .reg .top .note, .reg .row > .note { grid-column: 2; max-width: 27em; margin: var(--under) 20px 0 0; padding: 0; border: 0; } /* a side note becomes the next paragraph */
-  .reg .row:last-child > .note { grid-row: auto; }
 
   .reg .ways { grid-column: 2; display: block; padding-right: 20px; }
   .reg .ways li { display: block; }
