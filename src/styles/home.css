@@ -281,11 +281,11 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .pg.r .ttl { left: calc(76 * var(--k)); top: calc(50% - 325 * var(--k)); width: calc(500 * var(--k)); }
 .pk {
   position: absolute;
-  display: block;
   left: calc(462 * var(--k));
   top: calc(50% - 180 * var(--k));
   width: calc(230 * var(--k));
 }
+.pk dl { display: block; }
 .pk dd { margin-bottom: 18px; }
 
 /* turning pages: home.js adds .turn on wide screens, unless motion is turned off */
@@ -440,8 +440,10 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
   .park .ttl h2 { white-space: normal; }
   .park .l .map { position: relative; right: auto; top: auto; width: calc(100% + 24px); margin: 36px 0 0 -12px; }
   .park .r .map { display: none; }
-  .pk { position: relative; display: grid; left: 0; top: 0; width: auto; margin-top: 26px; }
+  .pk { position: relative; left: 0; top: 0; width: auto; margin-top: 26px; }
+  .pk dl { display: grid; }
   .pk dd { margin: 0; }
+  .pk p { margin-top: 22px; }
 
   .how { padding: 90px 20px 60px; }
   .how ol { margin-top: 36px; }

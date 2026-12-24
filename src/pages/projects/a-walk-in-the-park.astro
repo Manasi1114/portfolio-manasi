@@ -1,0 +1,205 @@
+---
+// Case study: A Walk in the Park, a printed guidebook to the trees of Indroda Nature Park.
+// Styles: src/styles/a-walk-in-the-park.css. Book: src/scripts/a-walk-in-the-park.js. Images: public/web/a-walk-in-the-park/ (the book's own pages are in book/).
+// The one motion: the guidebook turns its pages as you read. The first section goes with the first spread in the script, and so on: keep them in step.
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import "../../styles/a-walk-in-the-park.css";
+
+const IMG = "/web/a-walk-in-the-park";
+
+const FACTS = [
+  ["Kind", "Master’s thesis, printed guidebook"],
+  ["My role", "Research, photography, writing, illustration and layout"],
+  ["When", "2026"],
+  ["Where", "Indroda Nature Park, Gandhinagar"],
+  ["Size", "15 × 21 cm, 108 pages"],
+  ["Made with", "InDesign, Photoshop, Illustrator, Procreate"],
+];
+---
+
+<SiteLayout
+  title="A Walk in the Park"
+  description="A printed guidebook that helps children aged 10 to 14 notice the trees they walk past. A case study by Manasi Shrivastava."
+  section="work"
+>
+  <article class="reading">
+    <div class="stage" role="img" aria-label="The guidebook. It opens at the pages each part describes.">
+      <div class="book" aria-hidden="true">
+        <canvas></canvas>
+        <button type="button" tabindex="-1"></button>
+        <button type="button" tabindex="-1"></button>
+        <noscript><img src={`${IMG}/book/front.webp`} alt="" /></noscript>
+      </div>
+    </div>
+
+    <div class="words">
+      <section>
+        <div class="wood">
+          <img class="art trees" src={`${IMG}/title-forest-back.webp`} width="2048" height="769" alt="" />
+          <h1>A Walk<br />in the Park</h1>
+          <img class="art shrubs" src={`${IMG}/title-forest-front.webp`} width="2048" height="769" alt="" />
+          <img class="art bird" src={`${IMG}/art-sunbird-fly.webp`} width="640" height="534" alt="" />
+        </div>
+        <p class="lead">A guidebook that helps children aged 10 to 14 notice the trees they walk past.</p>
+        <dl>{FACTS.map(([name, fact]) => <div><dt>{name}</dt><dd>{fact}</dd></div>)}</dl>
+      </section>
+      <section>
+        <h2>What I saw at the park</h2>
+        <p>Indroda Nature Park is a forest inside the city, with more than 900 species of plants. Most people know it for its zoo and its dinosaur fossils.</p>
+        <p>I visited about a dozen times and watched how children moved through it. On their own, they walked past the plants. I estimate they stopped for 30 seconds at most in any one place.</p>
+        <p>Then I sat in on a school workshop. The guide pointed to a vine with three claws at its tip and said that this is why it is called cat’s claw creeper, or Nakhvel in Gujarati. The children’s attention shifted at once. With stories like this, they asked questions, wanted to touch the plants, and stayed with each one for about three to five minutes.</p>
+        <p>Without a guide, they had nothing to start from. So I made a book they could carry on the walk.</p>
+      </section>
+      <section>
+        <h2>Why it is printed</h2>
+        <p>Screens were hard to use in the park’s sun and dust. A printed book can be carried around, written in and used without help.</p>
+        <p>I first wanted it to be square. I changed that to a small upright page that fits a child’s hands, then made it slightly bigger so the type could be larger. Children read it while they walk.</p>
+        <figure class="half">
+          <img src={`${IMG}/storyboard-1.webp`} width="1100" height="611" loading="lazy" alt="Storyboard sketch: a hare and a pile of leaves" />
+          <img src={`${IMG}/storyboard-2.webp`} width="1100" height="611" loading="lazy" alt="Storyboard sketch: a sunbird and red flowers" />
+          <img src={`${IMG}/storyboard-3.webp`} width="1100" height="611" loading="lazy" alt="Storyboard sketch: Makhan Katora" />
+          <img src={`${IMG}/storyboard-4.webp`} width="1100" height="611" loading="lazy" alt="Storyboard sketch: Bili" />
+        </figure>
+      </section>
+      <section>
+        <h2>The version I changed</h2>
+        <p>My first version opened like a storybook. A hare hides from a hawk in a pile of fallen leaves.</p>
+        <div class="plate sky">
+          <img class="art" src={`${IMG}/art-hare-hawk.webp`} width="1400" height="815" loading="lazy" alt="Drawing: a hawk flies over a hare hidden in fallen leaves" />
+        </div>
+        <p>A sunbird carries pollen from one tree to the next.</p>
+        <div class="plate branch">
+          <img class="art" src={`${IMG}/art-sunbird.webp`} width="1100" height="871" loading="lazy" alt="Drawing: a sunbird on a branch of red flowers" />
+        </div>
+        <p>After that came a chapter on how a forest grows.</p>
+        <div class="grow">
+          <div class="plate sky">
+            <img class="art" src={`${IMG}/art-forest-1.webp`} width="1200" height="155" loading="lazy" alt="Drawing: bare ground with rocks and the first plants" />
+          </div>
+          <div class="plate sky">
+            <img class="art" src={`${IMG}/art-forest-2.webp`} width="1200" height="450" loading="lazy" alt="Drawing: shrubs and young trees" />
+          </div>
+          <div class="plate sky">
+            <img class="art" src={`${IMG}/art-forest-3.webp`} width="1200" height="703" loading="lazy" alt="Drawing: a full grown forest" />
+          </div>
+        </div>
+        <p>The jury suggested three parts instead: see, know and search. I took both opening chapters out. The stories needed too much explaining so early in the book, and nobody can watch a forest grow during a visit.</p>
+        <figure class="half">
+          <img src={`${IMG}/first-hare.webp`} width="1600" height="1121" loading="lazy" alt="First version: the story of the hare and the hawk" />
+          <img src={`${IMG}/first-sunbird.webp`} width="1600" height="1119" loading="lazy" alt="First version: the story of the sunbird" />
+          <figcaption class="wide">The first version</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>How the book works</h2>
+        <p><b>Know.</b> The parts of a tree, maps of three routes, and 15 plants to find on them.</p>
+        <p><b>See.</b> A walk through the park, starting at the main gate, with things to stop and look at.</p>
+        <p><b>Search.</b> Bark, mushrooms, vines and galls (bumps on leaves, often made by insects) to find on your own, then empty boxes for notes.</p>
+        <figure>
+          <img class="free" src={`${IMG}/route-cards.webp`} width="1378" height="682" loading="lazy" alt="Three loose cards, one for each route" />
+        </figure>
+        <p class="after">Each route has its own colour, and every plant page carries the colour of its route. The three route maps also come as loose cards that slip into the book.</p>
+      </section>
+      <section>
+        <h2>The plant entries</h2>
+        <p>The local name comes first, often in Gujarati, to make the plant easier to relate to. A small figure stands beside the outline of the tree to show how tall it is. A fact sheet holds the science, and a small map shows where the plant grows.</p>
+        <p><img class="art aside" src={`${IMG}/art-makhan-leaf.webp`} width="640" height="1321" loading="lazy" alt="Drawing: the cupped leaf of Makhan Katora" />Makhan Katora is one of the 15. The story says young Krishna hid stolen butter in one of its leaves, and the leaves have stayed cupped ever since. The page also asks readers to find the cement pots around some of its hanging roots. The park’s botanist put them there because some visitors broke the roots for fun.</p>
+        <div class="plate pots">
+          <img class="art" src={`${IMG}/art-makhan-tree.webp`} width="900" height="1302" loading="lazy" alt="Drawing: Makhan Katora, with red pots around its hanging roots" />
+        </div>
+      </section>
+      <section>
+        <p>I took most of the photos myself. Some plants were not in flower or fruit when I visited, so I drew many of those.</p>
+        <div class="flowers">
+          <figure>
+            <div class="plate">
+              <img class="art" src={`${IMG}/art-lajamani.webp`} width="700" height="694" loading="lazy" alt="Drawing: a round pink flower" />
+            </div>
+            <figcaption>Lajamani</figcaption>
+          </figure>
+          <figure>
+            <div class="plate">
+              <img class="art" src={`${IMG}/art-aparajita.webp`} width="800" height="626" loading="lazy" alt="Drawing: a blue flower" />
+            </div>
+            <figcaption>Aparajita</figcaption>
+          </figure>
+          <figure>
+            <div class="plate left">
+              <img class="art" src={`${IMG}/art-tamrafali.webp`} width="900" height="428" loading="lazy" alt="Drawing: yellow flowers on a branch" />
+            </div>
+            <figcaption>Tamrafali</figcaption>
+          </figure>
+          <figure>
+            <div class="plate">
+              <img class="art" src={`${IMG}/art-zerkochdu.webp`} width="800" height="823" loading="lazy" alt="Drawing: green flowers with yellow threads" />
+            </div>
+            <figcaption>Zerkochdu</figcaption>
+          </figure>
+          <figure>
+            <div class="plate full">
+              <img class="art" src={`${IMG}/art-figs.webp`} width="800" height="791" loading="lazy" alt="Drawing: red figs on a branch" />
+            </div>
+            <figcaption>Makhan Katora</figcaption>
+          </figure>
+          <figure>
+            <div class="plate">
+              <img class="art" src={`${IMG}/art-mardasing.webp`} width="900" height="581" loading="lazy" alt="Drawing: a red flower between two leaves" />
+            </div>
+            <figcaption>Mardasing</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section>
+        <h2>Questions only the park can answer</h2>
+        <p>Some pages can’t be finished at home. Beside a banyan, the book says its hanging roots had not touched the ground when I was writing, and asks: “Do they touch the ground now?”</p>
+        <img class="art" src={`${IMG}/art-banyan.webp`} width="1100" height="821" loading="lazy" alt="Drawing: a banyan whose hanging roots stop above the ground" />
+      </section>
+      <section>
+        <p>Near the snake house, it sends readers to look at the trees behind a fence. The trees grew after the fence went up, and their trunks have bent the way the fence leans.</p>
+      </section>
+      <section>
+        <h2>Making the pages match</h2>
+        <p>My early pages did not look like they belonged to one book. They had green headers, yellow boxes and layouts that kept changing.</p>
+        <p>I rebuilt them on one grid, took out the headers and boxes, and left more white space. I moved the science into the fact sheets. On the maps, I added clearer labels, more icons and a line for each route.</p>
+        <figure>
+          <img src={`${IMG}/calabash-before.webp`} width="1600" height="1117" loading="lazy" alt="Calabash, early pages" />
+          <img src={`${IMG}/map-before.webp`} width="1600" height="1123" loading="lazy" alt="The park map, early version" />
+          <figcaption>Calabash and the park map, before</figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>What young readers said</h2>
+        <p>Ten young readers read the book at home before it was printed.</p>
+        <figure>
+          <img src={`${IMG}/reader-1.webp`} width="1400" height="647" loading="lazy" alt="A reader looking at a page about tree bark" />
+          <div class="half">
+            <img src={`${IMG}/reader-2.webp`} width="1126" height="1500" loading="lazy" alt="A reader looking at the book" />
+            <img src={`${IMG}/reader-3.webp`} width="1125" height="1500" loading="lazy" alt="A reader looking at the book in the evening" />
+          </div>
+          <figcaption>Testing the book, before it was printed.</figcaption>
+        </figure>
+        <div class="said">
+          <blockquote>
+            <p>“I loved the way different trees were narrated, like topic wise.”</p>
+            <cite>Reader, 15</cite>
+          </blockquote>
+          <blockquote>
+            <p>“I will try to use the book in my society’s garden.”</p>
+            <cite>Reader, 14</cite>
+          </blockquote>
+          <blockquote>
+            <p>“I would like to take my friend to and read the book in the park”</p>
+            <cite>Reader, 12</cite>
+          </blockquote>
+        </div>
+      </section>
+      <section>
+        <p>Most of them spent longest with the plant guide, then the walk. The older ones, aged 13 to 15, read more. The younger ones looked at the photos and compared them with trees they already knew. One reader stayed up until 1 am to finish it, with a test the next day.</p>
+        <p>The search section was the hardest for them. It asks readers to go out and look, and they were reading at home.</p>
+      </section>
+    </div>
+  </article>
+  <script>
+    import "../../scripts/a-walk-in-the-park.js";
+  </script>
+</SiteLayout>
