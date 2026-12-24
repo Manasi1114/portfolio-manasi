@@ -35,10 +35,8 @@ const FACTS = [
     <div class="words">
       <section>
         <div class="wood">
-          <img class="art trees" src={`${IMG}/title-forest-back.webp`} width="2048" height="769" alt="" />
+          <img class="art trees" src={`${IMG}/title-soil.webp`} width="2940" height="1038" fetchpriority="high" alt="" />
           <h1>A Walk<br />in the Park</h1>
-          <img class="art shrubs" src={`${IMG}/title-forest-front.webp`} width="2048" height="769" alt="" />
-          <img class="art bird" src={`${IMG}/art-sunbird-fly.webp`} width="640" height="534" alt="" />
         </div>
         <p class="lead">A guidebook that helps children aged 10 to 14 notice the trees they walk past.</p>
         <dl>{FACTS.map(([name, fact]) => <div><dt>{name}</dt><dd>{fact}</dd></div>)}</dl>

@@ -8,10 +8,11 @@
 .words { grid-column: 1; grid-row: 1; position: relative; z-index: 1; }
 .words section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: calc(70 * var(--u)) 0; }
 .words section:first-child { justify-content: flex-start; min-height: calc(100vh - 92px); padding-top: calc(12 * var(--u)); }
-/* The title stands in the young forest from the first version: trees behind the letters, shrubs and ground in front of their feet. Sized in em, so it scales as one piece. */
-.wood { position: relative; width: max-content; margin-bottom: 0.76em; font-size: calc(132 * var(--u)); }
-.words h1 { position: relative; margin: 0 0 0 -0.045em; font-size: 1em; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap; }
-.wood .trees, .wood .shrubs { position: absolute; left: calc(-1 * var(--mx) - 0.06em); bottom: -0.56em; width: 6.6em; max-width: none; mask-image: linear-gradient(to right, #000 88%, transparent 99%); }
+/* The title is written in the soil under Manasi's young forest. The drawing runs the full width of the page, behind the book. Sized in em, so it scales as one piece. */
+.wood { position: relative; width: max-content; margin-bottom: 0.74em; padding-top: 1.62em; font-size: calc(124 * var(--u)); }
+.wood::before { content: ""; position: absolute; left: calc(-1 * var(--mx)); top: 1.6em; bottom: -0.3em; width: 100vw; background: #57512f; } /* the soil's own colour, so the title can be read before the drawing loads */
+.words h1 { position: relative; margin: 0 0 0 -0.045em; color: var(--paper); font-size: 1em; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap; }
+.wood .trees { position: absolute; left: calc(-1 * var(--mx)); top: -0.2em; width: calc(1470 * var(--u)); max-width: none; }
 .words .lead { font-size: var(--s1) !important; line-height: 1.4 !important; text-wrap: balance; }
 .words h2 { margin-bottom: var(--under); font-size: var(--s3); line-height: 1.08; }
 .words dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 1.4em; margin: calc(24 * var(--u)) 0 0; }
@@ -37,7 +38,6 @@
 .words .art { display: block; border: 0; height: auto; }
 .words section > .art, .words .plate, .words .grow { margin-top: var(--gap); margin-bottom: var(--gap); }
 .words section:first-child { position: relative; }
-.wood .bird { position: absolute; left: 3.42em; top: -0.2em; width: 0.98em; }
 .words .aside { float: right; width: calc(116 * var(--u)); margin: 0.3em 0 calc(10 * var(--u)) calc(26 * var(--u)); }
 .words .plate { overflow: hidden; border: 1px solid rgb(9 12 2 / 0.2); }
 .words .plate .art { width: 100%; }
@@ -67,10 +67,11 @@
   .words { padding: 0 20px; }
   .words section, .words section:first-child { min-height: 78vh; justify-content: flex-start; padding: 40px 0 60px; }
   .words section:last-child { min-height: 0; }
-  .wood { font-size: calc(65 * var(--u)); }
-  .wood .trees, .wood .shrubs { left: calc(-20px - 0.06em); mask-image: none; }
+  .wood { margin-bottom: 0.66em; padding-top: 1.75em; font-size: calc(65 * var(--u)); }
+  .wood::before { top: 1.75em; }
+  .wood .trees { width: calc(800 * var(--u)); }
   .words dl { margin-top: 24px; }
   .words figure { margin-top: 24px; }
   .words .aside { width: 96px; margin-left: 20px; }
-  .words section > .art:not(.bird), .words .plate, .words .grow, .words .flowers { max-width: 460px; }
+  .words section > .art, .words .plate, .words .grow, .words .flowers { max-width: 460px; }
 }
