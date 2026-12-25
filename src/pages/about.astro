@@ -7,7 +7,7 @@ import { CV_URL, EMAIL, SKILLS } from "../data/site.js";
 <SiteLayout
   title="About"
   section="about"
-  description="Manasi Shrivastava is a UI/UX designer with a background in code, research and storytelling. Based in Ahmedabad, moving to Bangalore."
+  description="Manasi Shrivastava is a UI/UX designer with a background in code, research and storytelling. Based in Bangalore."
 >
   <article class="about">
     <div class="me">
@@ -28,7 +28,7 @@ import { CV_URL, EMAIL, SKILLS } from "../data/site.js";
         {SKILLS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         <div><dt>Tools</dt><dd>Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</dd></div>
       </dl>
-      <p class="now">I’m based in Ahmedabad, moving to Bangalore, and open to UI/UX roles and freelance projects.</p>
+      <p class="now">I’m based in Bangalore and open to UI/UX roles and freelance projects.</p>
       <p class="act"><a class="btn" href={CV_URL}>Download CV</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     </div>
   </article>
