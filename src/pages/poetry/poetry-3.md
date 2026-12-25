@@ -14,7 +14,7 @@ People who live earnestly
 Are they happier? Are they quieter?
 Are they paragons of goodwill?
 Or
-Are they dementors? Painhandlers?
+Are they dementors? Panhandlers?
     Narrowly escaped from hell.
 
 They know when to shut up and listen
@@ -24,6 +24,6 @@ Birds chirping the morning breeze
     Secretly nod as they leave their seat.
 
 Those who hold this particular gift
-Are indeed as they intent
+Are indeed as they intend
 Upon this abundant green earth
     Swaying on the see-saw as they see fit.
