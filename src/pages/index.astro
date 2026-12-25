@@ -42,11 +42,24 @@ const LETTERS = [
   { page: "--paper", pic: ["letters/dancers", 45, 110, 630, 660] },
 ].map((look, i) => ({ ...look, letter: ["Contents", ...CHAPTERS.map(([name]) => String(name).replace("The ", ""))][i][0], id: `ini-${i}` }));
 
-// The skills written in circles, from the inside out: [which of the SKILLS, how many times it fits around].
+// The skills written along hexagons, from the inside out: [which of the SKILLS, how many times it fits around].
+// The middle of the drawing is 0, 0. Each path goes around twice, so words can cross the place where it starts.
+const corners = (r: number) => [-60, 0, 60, 120, 180, 240].map((a) => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)].map((n) => Math.round((n * r * 20) / Math.sqrt(3)) / 10));
 const RINGS = [[1, 2], [0, 2], [2, 3], [3, 3], [4, 3]].map(([which, times], i) => {
   const [kind, skills] = SKILLS[which];
-  return { kind, words: skills.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()), r: 218 + i * 39, times };
+  const all = corners(208 + i * 36);
+  const lap = all.map((corner, n) => {
+    const [from, to] = [all.at(n - 1)!, all[(n + 1) % 6]].map((side) => corner.map((c, k) => c + ((side[k] - c) * 40) / Math.hypot(...all[0])).map((n) => n.toFixed(1))); // 40: how round the corners are
+    return [`L${from}`, `Q${corner}`, to].join(" ");
+  });
+  return {
+    kind,
+    words: skills.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()),
+    path: `M0 ${all[0][1]}${lap.join("").repeat(2)}L0 ${all[0][1]}`,
+    offsets: Array.from({ length: times }, (_, n) => `${((((i * 0.37) % 1) + n) * 50 / times).toFixed(2)}%`),
+  };
 });
+const CELL = corners(186); // the yellow one behind the photo
 
 // "Outside work", grouped by kind.
 const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.filter((o) => o[2] === kind)] as const);
@@ -267,10 +280,11 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
             <li><h3 class="mo">Build</h3><p>A working prototype in code, so I can see it behave.</p></li>
           </ol>
         </div>
-        <span class="fo a">14</span><span class="fo b">15</span>
+        <img class="bleed" src="/web/digital-reboot/whiteboard-plan.webp" width="1600" height="899" alt="Whiteboard covered in the plan for The Digital Reboot’s four games" />
+        <span class="fo a">14</span>
       </section>
 
-      <!-- Pages 16–17: the skills as a list, and again as rings of words turning around the photo (home.js) -->
+      <!-- Pages 16–17: the skills as a list, and again as words travelling along hexagons around the photo (home.js) -->
       <section class="sp fold rings" id="skills">
         <div class="c">
           <h2>What I bring</h2>
@@ -278,20 +292,16 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
           <dl>{SKILLS.map(([kind, skills]) => <div data-kind={kind}><dt>{kind}</dt><dd>{skills}</dd></div>)}</dl>
           <p><a href="/about">More about me</a></p>
         </div>
-        <svg viewBox="0 0 800 800" aria-hidden="true">
-          <circle cx="400" cy="400" r="196" fill="var(--yellow)"></circle>
-          {RINGS.map(({ kind, words, r, times }, i) => (
-            <path id={`ring-${i}`} fill="none" d={`M400 ${400 - r}a${r} ${r} 0 1 1 -.01 0`} />
-            <g data-kind={kind} style={`rotate: ${i * 70}deg; animation-duration: ${80 + i * 16}s`}>
-              <text>
-                {Array.from({ length: times }, (_, n) => (
-                  <textPath href={`#ring-${i}`} startOffset={`${(n * 100) / times}%`}><tspan>{kind}</tspan>&ensp;{words}</textPath>
-                ))}
-              </text>
+        <svg viewBox="-430 -378 860 756" aria-hidden="true">
+          <path fill="var(--yellow)" d={`M${CELL.join("L")}Z`}></path>
+          {RINGS.map(({ kind, words, path, offsets }, i) => (
+            <path id={`ring-${i}`} fill="none" d={path} />
+            <g data-kind={kind}>
+              <text>{offsets.map((at) => <textPath href={`#ring-${i}`} startOffset={at}><tspan>{kind}</tspan>&ensp;{words}</textPath>)}</text>
             </g>
           ))}
-          <clipPath id="bust"><path d="M150 0H650V400H596A196 196 0 0 1 204 400H150Z"></path></clipPath>
-          <g class="pic" clip-path="url(#bust)"><image href="/web/home/portrait.webp" x="231" y="196" width="338" height="430"></image></g>
+          <clipPath id="bust"><path d={`M-300 -378H300V0L${CELL.slice(1, 5).join("L")}L-300 0Z`}></path></clipPath>
+          <g class="pic" clip-path="url(#bust)"><image href="/web/home/portrait.webp" x="-169" y="-218" width="338" height="430"></image></g>
         </svg>
         <button class="stop" type="button" hidden>Pause</button>
         <span class="fo a">16</span><span class="fo b">17</span>
@@ -317,7 +327,8 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
           </blockquote>
           <p class="lab">From <a href="/poetry/poetry-3">“Study of People”</a>, a poem of mine</p>
         </div>
-        <span class="fo a">18</span><span class="fo b">19</span>
+        <img class="bleed" src="/web/dau11.jpg" width="1600" height="1066" loading="lazy" alt="Low sun and long shadows on a lawn full of fallen leaves, one of my photos" />
+        <span class="fo a">18</span>
       </section>
 
       <!-- Ending -->
@@ -326,8 +337,8 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
           <span aria-hidden="true">Come, say <mark>hello.</mark></span>
         </h2>
         <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <p class="v q lead now" id="now">I’m in India (IST).</p>
         <p class="links">{LINKS.map(([name, href]) => <a href={href}>{name}</a>)}</p>
+        <p class="v q lead now" id="now">I’m in India (IST).</p>
         <small>© 2026 Manasi Shrivastava</small>
       </section>
     </main>

@@ -1,0 +1,9 @@
+---
+// The label, title and facts that open a page to read (Reading.astro).
+import { slanted } from "../data/site.js";
+const { label, title, facts } = Astro.props;
+---
+
+<p class="lab">{label}</p>
+<h1 set:html={slanted(title)} />
+<dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

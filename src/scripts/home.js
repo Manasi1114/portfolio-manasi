@@ -182,6 +182,7 @@ addEventListener("load", () => {
 });
 
 /* ---------- what I bring ----------
+   The words travel along hexagons around the photo, every other ring the opposite way, only while they are on screen.
    Pointing at a kind of skill, in the list or on a ring, lights it up in both. The rings can be paused. */
 const rings = $(".rings");
 const light = (kind) => $$(".rings [data-kind]").forEach((el) => el.classList.toggle("hot", el.dataset.kind === kind));
@@ -190,8 +191,38 @@ rings.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && light
 const stop = $(".stop");
 stop.hidden = still;
 stop.addEventListener("click", () => {
-  stop.textContent = rings.classList.toggle("held") ? "Play" : "Pause";
+  held = !held;
+  stop.textContent = held ? "Play" : "Pause";
 });
+const tracks = $$(".rings g[data-kind]").map((g, i) => {
+  const words = [...g.querySelectorAll("textPath")];
+  /* one lap is 50% of the path and takes about a minute and a half */
+  return { words, step: 50 / words.length, at: parseFloat(words[0].getAttribute("startOffset")), speed: ((i % 2 ? 1 : -1) * 50) / (85 + i * 3) };
+});
+let held = false;
+let visible = false;
+let before = 0;
+function travel(now) {
+  if (!visible) return;
+  const dt = Math.min(0.05, (now - before) / 1000);
+  before = now;
+  if (!held) {
+    for (const t of tracks) {
+      t.at = (t.at + t.speed * dt + t.step) % t.step;
+      t.words.forEach((w, n) => w.setAttribute("startOffset", `${(t.at + n * t.step).toFixed(3)}%`));
+    }
+  }
+  requestAnimationFrame(travel);
+}
+if (!still) {
+  new IntersectionObserver(([entry]) => {
+    const start = entry.isIntersecting && !visible;
+    visible = entry.isIntersecting;
+    if (!start) return;
+    before = performance.now();
+    requestAnimationFrame(travel);
+  }).observe($(".rings svg"));
+}
 
 /* ---------- letters that come loose ----------
    Every letter gets a second drawing of itself in another typeface. The letters glide

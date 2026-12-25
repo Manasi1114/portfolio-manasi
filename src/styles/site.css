@@ -29,7 +29,9 @@ strong { font-weight: 500; }
 /* ---------- ending ---------- */
 .foot { padding: calc(90 * var(--u)) var(--mx) 40px; background: var(--ink); color: #fff; }
 .bye { font: 800 calc(92 * var(--u)) / 1 var(--v); letter-spacing: -0.04em; }
-.foot div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 32px; margin-top: calc(54 * var(--u)); }
+.foot div, .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 24px; }
+.foot div { margin-top: calc(54 * var(--u)); }
+.foot div p:first-child { flex-basis: calc(50% + 70 * var(--u) - 24px); } /* the links start in line with the right page */
 .mail { font-size: max(22px, calc(30 * var(--u))); }
 .foot small { margin-left: auto; }
 
@@ -38,7 +40,7 @@ strong { font-weight: 500; }
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: calc(38 * var(--u)) 0 calc(170 * var(--u));
+  padding: calc(38 * var(--u)) 0 calc(120 * var(--u));
 }
 .spread::before {
   content: "";
@@ -51,10 +53,14 @@ strong { font-weight: 500; }
   opacity: 0.16;
 }
 .side { padding: 0 calc(76 * var(--u)) 0 var(--mx); }
+.side:has(.facts) { padding-right: calc(20 * var(--u)); } /* room for long titles */
 .side > div { position: sticky; top: calc(60 * var(--u)); }
 .side .lead { max-width: 17em; margin-top: calc(26 * var(--u)); }
 .side .it { max-width: 22em; margin-top: calc(34 * var(--u)); font-size: var(--t5); }
 .side .it + .lab { margin-top: 8px; }
+.side .lab + h1 { margin-top: calc(18 * var(--u)); }
+.side .facts { margin-top: calc(48 * var(--u)); }
+.flower { position: absolute; right: 0; bottom: 0; width: calc(300 * var(--u)); } /* beside the links to the other pages */
 .also { margin-top: calc(110 * var(--u)); }
 .also li { margin-top: 12px; font: 500 var(--s1) / 1.2 var(--s); }
 .also.end { display: none; }
@@ -94,27 +100,35 @@ strong { font-weight: 500; }
 .open { position: relative; padding: calc(38 * var(--u)) var(--mx) 0; }
 .open h1 { max-width: 9.5em; margin-top: calc(18 * var(--u)); }
 .open .lead { max-width: 24em; margin: calc(34 * var(--u)) 0 0 var(--in); }
-.wide { margin: calc(80 * var(--u)) 0 0 calc(var(--in) + var(--mx)); }
+.wide { margin: calc(64 * var(--u)) 0 0 var(--mx); }
 .wide img { height: calc(560 * var(--u)); object-fit: cover; }
 
 .read {
   display: grid;
   grid-template-columns: var(--in) minmax(0, 1fr);
-  padding: calc(90 * var(--u)) var(--mx) calc(150 * var(--u));
+  padding: calc(72 * var(--u)) var(--mx) calc(120 * var(--u));
 }
 .read dl { position: sticky; top: calc(60 * var(--u)); align-self: start; padding-right: 40px; }
-.read dd { margin: 2px 0 20px; }
-.txt { max-width: 28em; font-size: var(--t5); line-height: 1.65; }
+.read dd, .facts dd { margin: 2px 0 20px; }
+.txt { max-width: 30em; font-size: var(--t5); line-height: 1.65; }
 .txt > * + * { margin-top: 1.15em; }
 .txt h2 { margin: 1.5em 0 0.1em; }
 .txt h2:first-child { margin-top: 0; }
 .txt img { margin: 2.2em 0; }
-.txt figure { max-width: calc(420 * var(--u)); }
 .txt figure img { margin: 0; }
 .txt blockquote { font: italic var(--light) var(--s2) / 1.4 var(--g); }
 .txt.short { font-size: var(--t4); line-height: 1.45; }
-.txt.poem { max-width: none; font: italic var(--light) var(--s1) / 1.65 var(--g); }
+.spread .txt { max-width: none; padding: 0 var(--mx) 0 calc(70 * var(--u)); }
+.txt.poem { font: italic var(--light) var(--s1) / 1.65 var(--g); }
 .txt.poem p { white-space: pre-line; }
+/* a poem's picture has the left page to itself and stays while the poem scrolls */
+.side .plate { display: block; width: auto; max-width: 100%; max-height: min(calc(740 * var(--u)), 100vh - 90 * var(--u)); }
+.plate + .lab { margin-top: calc(48 * var(--u)); }
+.poem.long { padding-right: calc(20 * var(--u)); font-size: var(--t5); } /* long lines: keep them whole */
+.txt header { margin-bottom: calc(54 * var(--u)); font-style: normal; }
+.txt header h1 { margin: calc(18 * var(--u)) 0 0; font-size: var(--t2); line-height: 1.08; }
+.txt header .facts { margin-top: calc(26 * var(--u)); font: 400 var(--t5) / 1.5 var(--s); }
+.txt header dd { margin-bottom: 0; }
 
 .next {
   display: grid;
@@ -122,14 +136,15 @@ strong { font-weight: 500; }
   padding: 0 var(--mx) calc(110 * var(--u));
   text-decoration: none;
 }
+.next.half { --in: calc(750 * var(--u)); } /* the same column as the text on the right page */
 .next > .lab { padding-top: calc(16 * var(--u)); }
 .next b { font: var(--strong) var(--t3) / 1.15 var(--g); letter-spacing: -0.015em; }
 .next i { display: block; margin-top: 14px; font-size: var(--t5); font-style: normal; }
 
 /* ---------- Magazine: every photo whole, in rows of equal height ---------- */
-.roll { display: grid; gap: calc(80 * var(--u)); padding: calc(90 * var(--u)) var(--mx) calc(150 * var(--u)); }
+.roll { display: grid; gap: calc(80 * var(--u)); padding: calc(64 * var(--u)) var(--mx) calc(120 * var(--u)); }
 .roll > div { display: flex; gap: calc(28 * var(--u)); }
-.roll > .inset { margin-left: var(--in); }
+.open:has(+ .roll) .lead { margin-left: 0; }
 .roll figure { flex: var(--r) 1 0; min-width: 0; }
 
 /* ---------- About ---------- */
@@ -178,6 +193,7 @@ strong { font-weight: 500; }
   .foot { padding: 64px 20px 32px; }
   .bye { font-size: calc(66 * var(--u)); }
   .foot div { margin-top: 40px; }
+  .foot div p:first-child { flex-basis: 100%; }
   .mail { font-size: 22px; }
   .foot small { width: 100%; margin: 18px 0 0; }
 
@@ -187,6 +203,7 @@ strong { font-weight: 500; }
   .side > div { position: static; }
   .side .lead { margin-top: 18px; }
   .side .it { margin-top: 26px; }
+  .flower { position: static; display: block; width: 200px; margin: 32px 0 0 auto; }
   .also { display: none; }
   .also.end { display: block; margin: 72px 20px 0; }
   .list { margin-top: 64px; padding: 0 20px; }
@@ -203,8 +220,13 @@ strong { font-weight: 500; }
   .wide img { height: 300px; }
   .read { display: block; padding: 44px 20px 80px; }
   .read dl { position: static; margin-bottom: 44px; padding: 0; }
-  .read dl div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; margin-bottom: 8px; }
-  .read dd { margin: 0; }
+  .side .facts { margin: 32px 0 44px; }
+  .side .plate { max-height: 520px; }
+  .txt header { margin: 32px 0 36px; }
+  .spread .txt { padding: 0 20px; }
+  .read dl div, .facts div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; margin-bottom: 8px; }
+  .read dd, .facts dd { margin: 0; }
+  .next.half { --in: 0px; }
   .next { display: block; padding: 0 20px 76px; }
   .next > .lab { display: block; padding: 0 0 12px; }
 

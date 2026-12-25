@@ -80,9 +80,9 @@ export const PHOTOS = [
   [["dau9", "Morning light through the trees"], ["dau1", "Benches outside the building"]],
   [["dau2", "Small white blossoms"], ["dau3", "A window through the bark"], ["dau4", "Looking up into the branches"]],
   [["dau11", "Shade on the lawn"], ["uni7", "Orange wall, round window"]],
-  [["dau12", "Leaves against a pale sky"]],
-  [["dau7", "Red blooms in the shade"], ["uni4", "An old chair against a warm wall"], ["light2", "Window shadows at noon"]],
-  [["dau10", "The tree-lined road"], ["dau8", "Dry leaves in the grass"]],
+  [["dau7", "Red blooms in the shade"], ["dau12", "Leaves against a pale sky"]],
+  [["dau10", "The tree-lined road"], ["light2", "Window shadows at noon"]],
+  [["uni4", "An old chair against a warm wall"], ["dau8", "Dry leaves in the grass"]],
 ].map((row) =>
   row.map(([file, cap]) => {
     const [w, h] = PORTRAIT.includes(file) ? [1066, 1600] : file === "dau9" ? [1600, 961] : [1600, 1066];

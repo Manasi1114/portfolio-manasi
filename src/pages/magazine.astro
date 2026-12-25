@@ -13,7 +13,7 @@ const lead = "Photographs from campus, cities and the light in between.";
   </div>
   <div class="roll">
     {PHOTOS.map((row, r) => (
-      <div class:list={{ inset: r % 3 !== 1 }}>
+      <div>
         {row.map((p) => (
           <figure style={`--r: ${(p.w / p.h).toFixed(3)}`}>
             <img src={p.src} width={p.w} height={p.h} alt={p.caption} loading={r ? "lazy" : "eager"} />

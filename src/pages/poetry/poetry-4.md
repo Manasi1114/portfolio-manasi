@@ -1,6 +1,7 @@
 ---
 title: "The Faerie Queene"
-image: "/images/fairy.jpg"
+image: "/web/poems/fairy.webp"
+alt: "Painting of a woman in a green sari flying over domes and palms at night, holding up a shining light"
 date: "2025-08-13"
 poet: "Edmund Spenser"
 order: 4

@@ -1,6 +1,8 @@
 ---
 title: "The Highwayman"
-image: "/images/highway2.jpg"
+image: "/web/poems/highway.webp"
+alt: "Coloured print of riders with raised whips galloping past a signpost to London and Ware"
+wide: true
 date: "2025-08-10"
 poet: "Alfred Noyes"
 order: 3

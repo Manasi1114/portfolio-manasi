@@ -1,6 +1,7 @@
 ---
 title: "Study of People"
-image: "/images/people.jpg"
+image: "/web/poems/people.webp"
+alt: "Coloured lithograph of a man in a tailcoat talking to two women on a garden bench"
 date: "2025-08-13"
 poet: "Manasi Shrivastava"
 mine: true

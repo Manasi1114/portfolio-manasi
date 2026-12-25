@@ -60,6 +60,8 @@ dd { margin: 0; }
 .fo { position: absolute; z-index: 2; bottom: 26px; font: 400 12px/1.55 var(--m); letter-spacing: 0.1em; }
 .fo.a { left: var(--mx); }
 .fo.b { right: var(--mx); }
+/* a picture in the bottom corner of the right page: starts where the text does, runs off the edge */
+.bleed { position: absolute; right: 0; bottom: 0; width: calc(50% - 70 * var(--u)); object-fit: cover; }
 
 /* ---------- opening ---------- */
 .hero { height: calc(720 * var(--u)); min-height: 600px; }
@@ -88,15 +90,15 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .hey {
   position: absolute;
   z-index: 1;
-  left: calc(100% - 398 * var(--u));
-  bottom: calc(488 * var(--u));
+  left: calc(70 * var(--u));
+  bottom: calc(416 * var(--u));
   font-size: calc(43 * var(--u));
 }
 .me {
   position: absolute;
-  right: calc(48 * var(--u));
+  right: var(--mx);
   bottom: 0;
-  width: calc(370 * var(--u));
+  width: calc(470 * var(--u));
 }
 
 /* the photo rises while the tagline's letters fly home, then the words flicker on (home.js) */
@@ -198,7 +200,7 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 }
 .pg .txt {
   position: absolute;
-  left: calc(76 * var(--k));
+  left: calc(70 * var(--u));
   right: calc(60 * var(--k));
   top: 50%;
   transform: translateY(-52%);
@@ -277,8 +279,8 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .r .map { left: calc(-430 * var(--k)); }
 .ttl { position: absolute; top: calc(50% - 350 * var(--k)); }
 .ttl h2 { margin-top: 14px; white-space: nowrap; }
-.l .ttl { left: calc(40 * var(--k)); }
-.pg.r .ttl { left: calc(76 * var(--k)); top: calc(50% - 325 * var(--k)); width: calc(500 * var(--k)); }
+.l .ttl { left: var(--mx); }
+.pg.r .ttl { left: calc(70 * var(--u)); top: calc(50% - 325 * var(--k)); width: calc(500 * var(--k)); }
 .pk {
   position: absolute;
   left: calc(462 * var(--k));
@@ -320,20 +322,19 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .fc > u { position: absolute; inset: 0; }
 
 /* ---------- how I work ---------- */
-.how { padding: calc(170 * var(--u)) var(--mx); }
+.how { padding: calc(110 * var(--u)) var(--mx); }
 .how ol { margin-top: calc(-30 * var(--u)); }
 .how li {
   display: flex;
   align-items: baseline;
   gap: calc(34 * var(--u));
-  height: calc(132 * var(--u));
+  height: calc(156 * var(--u));
 }
-.how li:nth-child(1) { margin-left: calc(560 * var(--u)); }
-.how li:nth-child(2) { margin-left: calc(400 * var(--u)); }
-.how li:nth-child(3) { margin-left: calc(240 * var(--u)); }
-.how li:nth-child(4) { margin-left: calc(80 * var(--u)); }
-.how h3 { font-size: var(--s5); line-height: 1; white-space: nowrap; }
-.how li p { max-width: 15em; }
+.how li:nth-child(1) { margin-left: calc(434 * var(--u)); }
+.how li:nth-child(2) { margin-left: calc(290 * var(--u)); }
+.how li:nth-child(3) { margin-left: calc(110 * var(--u)); }
+.how h3 { font-size: calc(128 * var(--u)); line-height: 1; white-space: nowrap; }
+.how li p { max-width: 12em; text-wrap: balance; }
 .how .it { font-style: italic; font-weight: 400; }
 .ol { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
 .how .mo { font-family: var(--m); font-weight: 300; letter-spacing: -0.06em; }
@@ -344,10 +345,10 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
   grid-template-columns: 1fr 1fr;
   align-items: center;
   min-height: calc(860 * var(--u));
-  padding: max(72px, calc(70 * var(--u))) 0;
+  padding: calc(74 * var(--u)) 0;
   background: var(--sky);
 }
-.rings .c { padding: 0 calc(76 * var(--u)) 0 var(--mx); }
+.rings .c { align-self: start; padding: calc(36 * var(--u)) calc(76 * var(--u)) 0 var(--mx); }
 .rings .lead { max-width: 15em; margin: 18px 0 calc(40 * var(--u)); }
 .rings dl { display: block; margin-bottom: 24px; border-bottom: 1px solid rgb(9 12 2 / 0.25); }
 .rings dl div {
@@ -361,13 +362,9 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .rings dt { font: var(--strong) var(--s1) / 1.2 var(--g); letter-spacing: -0.01em; text-transform: none; }
 .rings dl .hot { background: var(--yellow); }
 .rings svg { position: relative; justify-self: center; width: calc(712 * var(--u)); }
-.rings text { font: 500 23.6px var(--s); transition: opacity 0.25s; } /* any bigger and the words of a ring run into each other */
-.rings tspan { font: var(--strong) 23.6px var(--g); }
+.rings text { font: 500 24px var(--s); transition: opacity 0.25s; } /* any bigger and the words of a ring run into each other */
+.rings tspan { font: var(--strong) 24px var(--g); }
 .rings:has(.hot) g:not(.hot) text { opacity: 0.28; }
-.rings [style] { transform-origin: 400px 400px; animation: spin linear infinite; }
-.rings g:nth-of-type(even) { animation-direction: reverse; }
-.held [style] { animation-play-state: paused; }
-@keyframes spin { to { transform: rotate(360deg); } }
 .stop {
   position: absolute;
   z-index: 2;
@@ -389,7 +386,8 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: calc(130 * var(--u)) 0 calc(190 * var(--u));
+  min-height: calc(850 * var(--u));
+  padding: calc(110 * var(--u)) 0;
 }
 .two > div { padding: 0 calc(76 * var(--u)) 0 var(--mx); }
 .two > div + div { padding: 0 var(--mx) 0 calc(70 * var(--u)); }
@@ -406,16 +404,20 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .ix li li { padding: 3px 0; }
 .ix a { font: 500 var(--s1) / 1.3 var(--s); text-decoration: none; }
 .ix .hl { margin-left: -0.14em; padding: 0 0.14em; }
-blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--s2) / 1.5 var(--g); }
+.two .bleed { height: calc(410 * var(--u)); }
+blockquote { margin: 0 0 24px; font: italic var(--light) var(--s2) / 1.5 var(--g); }
 
 /* ---------- ending ---------- */
 .end {
-  min-height: calc(700 * var(--u));
-  padding: calc(130 * var(--u)) var(--mx) 90px;
+  display: grid;
+  grid-template-columns: calc(50% + 70 * var(--u)) 1fr;
+  align-items: baseline;
+  padding: calc(130 * var(--u)) var(--mx) calc(110 * var(--u));
   background: var(--ink);
   color: #fff;
 }
 .end h2 {
+  grid-column: 1 / -1;
   position: relative;
   z-index: 3;
   width: max-content;
@@ -426,13 +428,12 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
 }
 .end mark i > b { color: var(--yellow); }
 .mail {
-  display: inline-block;
-  margin-top: calc(70 * var(--u));
+  justify-self: start;
+  margin-top: calc(80 * var(--u));
   font-size: max(22px, calc(37 * var(--u)));
 }
 .now { margin-top: 26px; }
-.links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: calc(90 * var(--u)); }
-.end small { position: absolute; right: var(--mx); bottom: 26px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 32px; }
 
 /* ---------- phones and small tablets: single pages, one after another ---------- */
 @media (max-width: 900px) {
@@ -489,6 +490,7 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
 
   .how { padding: 90px 20px 60px; }
   .how ol { margin-top: 36px; }
+  .bleed { position: static; width: 100%; }
   .how li, .how li:nth-child(n) { display: block; height: auto; margin: 0 0 30px; }
   .how h3 { font-size: 64px; }
   .how li p { max-width: none; margin-top: 6px; }
@@ -500,22 +502,22 @@ blockquote { margin: calc(8 * var(--u)) 0 24px; font: italic var(--light) var(--
   .rings svg { display: block; width: min(100vw, 640px); margin: 32px auto 0; }
   .stop { right: 8px; }
 
-  .two { display: block; padding: 70px 0; }
+  .two { display: block; min-height: 0; padding: 70px 0 0; }
+  .two .bleed { height: 260px; margin-top: 48px; }
   .two > div, .two > div + div { padding: 0 20px; }
   .two > div + div { margin-top: 56px; }
   .ix > li { grid-template-columns: 92px 1fr; }
   blockquote { font-size: 20px; }
 
-  .end { padding: 80px 20px; }
+  .end { display: block; padding: 80px 20px 32px; }
   .end h2 { width: auto; font-size: calc(116 * var(--u)); white-space: normal; }
-  .mail { font-size: 23px; }
+  .mail { display: inline-block; font-size: 23px; }
   .now { font-size: 20px; }
   .links { margin-top: 40px; }
-  .end small { right: auto; left: 20px; }
+  .end small { display: block; margin-top: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before { transition: none !important; }
-  .rings [style] { animation: none; }
 }

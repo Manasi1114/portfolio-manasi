@@ -1,6 +1,7 @@
 ---
 title: "Nuremberg"
-image: "/images/fort.jpg"
+image: "/web/poems/fort.webp"
+alt: "Engraving of the old town wall in Nuremberg, with the castle on the hill behind it"
 poet: "Kenneth Slessor"
 order: 2
 layout: ../../layouts/PoetryLayout.astro

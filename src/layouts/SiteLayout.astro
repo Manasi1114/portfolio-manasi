@@ -33,8 +33,8 @@ const {
     <footer class="foot">
       <p class="bye">Come, say <mark>hello.</mark></p>
       <div>
-        <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        {LINKS.map(([name, href]) => <a href={href}>{name}</a>)}
+        <p><a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p class="links">{LINKS.map(([name, href]) => <a href={href}>{name}</a>)}</p>
         <small>© 2026 Manasi Shrivastava</small>
       </div>
     </footer>
