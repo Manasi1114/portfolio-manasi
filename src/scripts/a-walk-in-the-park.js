@@ -87,7 +87,7 @@ void main() {
     if (anim || want === shown) return; const to = want; anim = { to }; await Promise.all([...names(shown), ...names(to)].map(load));
     if (still.matches) { shown = to; anim = null; rest(); tidy(); next(); return; } raf = requestAnimationFrame(frame);
   }
-  function aim() { const y = innerHeight * (innerWidth <= 900 ? 0.72 : 0.6); let w = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < y) w = i; }); if (w !== want) { want = w; next(); } }
+  function aim() { const y = innerHeight * (innerWidth <= 700 ? 0.72 : 0.6); let w = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < y) w = i; }); if (w !== want) { want = w; next(); } }
   const boot = async () => { if (!start()) { canvas.remove(); book.style.background = `url(${DIR}front.webp) center / contain no-repeat`; return; } aim(); shown = want; anim = null; await Promise.all(names(shown).concat('front').map(load)); rest(); tidy(); };
   const [back, on] = book.querySelectorAll('button'), go = i => secs[Math.min(secs.length - 1, Math.max(0, i))].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
   back.onclick = () => want ? go(want - 1) : 0; on.onclick = () => go(want + 1);

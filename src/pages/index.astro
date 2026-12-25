@@ -110,7 +110,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
       <section class="sp toc" id="contents">
         <div class="ini" aria-hidden="true">
           {LETTERS.map(({ page, pic, extra, ruled, size = 830, letter, id }, i) => (
-            <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice" class:list={{ on: i === 0 }} style={`background: var(${page})`}>
+            <svg viewBox="0 0 720 900" class:list={{ on: i === 0 }} style={`background: var(${page})`}>
               <clipPath id={id}><text x="360" y={450 + 0.35 * size} style={`font-size: ${size}px`}>{letter}</text></clipPath>
               <g clip-path={`url(#${id})`}>
                 <rect width="720" height="900" fill={ruled ? "var(--ink)" : "#f3ead9"} />

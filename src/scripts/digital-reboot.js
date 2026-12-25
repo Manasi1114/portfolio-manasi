@@ -11,7 +11,7 @@ let sorted = false;
 function sort() {
   top_.classList.add("sorted");
   const from = pile.getBoundingClientRect();
-  const phone = matchMedia("(max-width: 900px)").matches;
+  const phone = matchMedia("(max-width: 700px)").matches;
   const unit = innerWidth / (phone ? 390 : 1440);
   // pieces in the pile are drawn at 86% (47% on phones), so they shrink less on the way in
   const grow = phone ? 1.12 : 1.16;

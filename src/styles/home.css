@@ -110,7 +110,7 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 @keyframes wait { from, to { opacity: 0; } }
 
 /* on short laptop windows the opening shrinks so the buttons stay in view */
-@media (min-width: 901px) {
+@media (min-width: 701px) {
   .hero {
     --u: min(100vw / 1440, max(100vh, 600px) / 720);
     --line: calc(64 * var(--u));
@@ -181,9 +181,9 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
   min-height: calc(700 * var(--k));
 }
 .pg {
-  --h2: calc(54 * var(--k));
-  --h3: calc(30 * var(--k));
-  --lead: calc(23 * var(--k));
+  --h2: max(34px, calc(54 * var(--k)));
+  --h3: max(23px, calc(30 * var(--k)));
+  --lead: max(19px, calc(23 * var(--k)));
   position: relative;
   overflow: hidden;
   background: var(--paper);
@@ -435,10 +435,43 @@ blockquote { margin: 0 0 24px; font: italic var(--light) var(--s2) / 1.5 var(--g
 .now { margin-top: 26px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px 32px; }
 
-/* ---------- phones and small tablets: single pages, one after another ---------- */
-@media (max-width: 900px) {
+/* ---------- tablets: the same open book. Text keeps a readable size, so it needs a little more room ---------- */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .front .lab { max-width: calc(50vw - 2 * var(--mx)); }
+
+  .toc .c { padding-top: 64px; padding-bottom: 72px; }
+  .toc a, .toc .more a { grid-template-columns: 1fr 3ch; gap: 0 12px; padding: 7px 0; }
+  .toc .hl { justify-self: start; }
+  .toc small { grid-row: 2; text-align: left; }
+
+  .spread { height: calc(1100 * var(--k)); }
+  .pg .txt { right: var(--mx); }
+  .pg .fw { top: calc(56 * var(--k)); }
+  .mela { height: 40%; }
+  .pg.r .ttl { top: auto; bottom: calc(50% + 225 * var(--k)); width: auto; right: var(--mx); }
+
+  .how { padding-bottom: calc(110 * var(--u) + 80px); }
+  .rings { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
+  .rings .c { padding-right: 24px; }
+  .rings dl div { grid-template-columns: 130px 1fr; gap: 10px; }
+  .rings .c { padding-bottom: 48px; }
+  .rings svg { justify-self: start; width: max(calc(712 * var(--u)), 540px); } /* runs off the right edge rather than getting too small to read */
+
+  .two { padding-bottom: 0; }
+  .two > div:first-child { grid-row: 1 / 3; padding-bottom: 80px; }
+  .two .bleed { position: static; grid-column: 2; align-self: end; justify-self: end; width: calc(100% - 70 * var(--u)); height: 300px; margin-top: 48px; }
+  .two blockquote { margin-right: -8px; font-size: 18px; }
+}
+/* an upright tablet: "Hello" stands above a larger photo, so the yellow page is full */
+@media (min-width: 701px) and (max-width: 900px) {
+  .me { width: min(44vw, 335px); }
+  .hey { bottom: calc(min(44vw, 335px) * 1.271 + 14px); font-size: 34px; }
+}
+
+/* ---------- phones: single pages, one after another ---------- */
+@media (max-width: 700px) {
   :root {
-    --k: 1px;
+    --k: calc(100vw / 720); /* a picture page is the desktop's left page, made smaller */
     --line: calc(34 * var(--u));
     --big: calc(66 * var(--u));
   }
@@ -455,25 +488,18 @@ blockquote { margin: 0 0 24px; font: italic var(--light) var(--s2) / 1.5 var(--g
   .hey { left: 20px; bottom: 356px; font-size: 40px; }
 
   .toc { display: block; min-height: 0; }
-  .toc .c { padding: 80px 20px 70px; }
+  .toc .c { padding: 0 20px 70px; }
   .toc .lab { margin: 34px 0 6px; }
   .toc a, .toc .more a { grid-template-columns: 1fr 3ch; gap: 0 12px; padding: 8px 0; }
   .toc .hl { justify-self: start; }
   .toc small { grid-row: 2; text-align: left; }
-  .ini { display: none; }
+  .ini { height: 104vw; }
 
   .spread { display: block; height: auto; min-height: 0; }
   .pg { --h2: 40px; --h3: 25px; --lead: 20px; font-size: 18px; }
-  .pg.l { height: 520px; }
+  .pg.l { height: calc(860 * var(--k)); }
   .pg.r { display: flex; flex-direction: column-reverse; }
   .pg .txt { position: relative; left: 0; right: 0; top: 0; padding: 44px 20px 90px; transform: none; }
-  .pg .giant { font-size: 640px; }
-  .pg.yel .giant { left: 0; }
-  .ph-2 { left: auto; right: 20px; top: 60px; width: 216px; }
-  .ph-1 { display: none; }
-  .pg.edge.dig .giant { left: -60px; }
-  .file { left: clamp(53px, 14vw, 130px); top: 270px; --k: min(0.66px, 100vw / 590); }
-  .ponk { left: -90px; top: 200px; width: 430px; }
   .mela { position: relative; height: 300px; margin-top: -20px; }
   .pg .fw { padding-bottom: 20px; }
 
@@ -491,15 +517,18 @@ blockquote { margin: 0 0 24px; font: italic var(--light) var(--s2) / 1.5 var(--g
   .how { padding: 90px 20px 60px; }
   .how ol { margin-top: 36px; }
   .bleed { position: static; width: 100%; }
-  .how li, .how li:nth-child(n) { display: block; height: auto; margin: 0 0 30px; }
-  .how h3 { font-size: 64px; }
-  .how li p { max-width: none; margin-top: 6px; }
+  .how li { display: block; height: auto; margin-bottom: 26px; }
+  .how li:nth-child(1) { margin-left: 32vw; }
+  .how li:nth-child(2) { margin-left: 17vw; }
+  .how li:nth-child(3) { margin-left: 8vw; }
+  .how h3 { font-size: calc(84 * var(--u)); }
+  .how li p { margin-top: 6px; }
 
   .rings { display: block; min-height: 0; padding: 70px 0 64px; }
   .rings .c { padding: 0 20px; }
   .rings .lead { margin-bottom: 28px; }
   .rings dl div { gap: 12px; padding: 11px 0; grid-template-columns: 132px 1fr; }
-  .rings svg { display: block; width: min(100vw, 640px); margin: 32px auto 0; }
+  .rings svg { display: block; width: 146vw; margin: 32px 0 0 -23vw; } /* the outer rings run off both sides, so the words can be read */
   .stop { right: 8px; }
 
   .two { display: block; min-height: 0; padding: 70px 0 0; }
@@ -507,11 +536,11 @@ blockquote { margin: 0 0 24px; font: italic var(--light) var(--s2) / 1.5 var(--g
   .two > div, .two > div + div { padding: 0 20px; }
   .two > div + div { margin-top: 56px; }
   .ix > li { grid-template-columns: 92px 1fr; }
-  blockquote { font-size: 20px; }
+  blockquote { font-size: min(20px, 5vw); }
 
   .end { display: block; padding: 80px 20px 32px; }
   .end h2 { width: auto; font-size: calc(116 * var(--u)); white-space: normal; }
-  .mail { display: inline-block; font-size: 23px; }
+  .mail { display: inline-block; font-size: min(23px, 5.8vw); }
   .now { font-size: 20px; }
   .links { margin-top: 40px; }
   .end small { display: block; margin-top: 40px; }

@@ -139,8 +139,14 @@
 @keyframes down { from { transform: scaleY(0); } }
 @keyframes across { from { transform: scaleX(0); } }
 
-/* ---------- phones and small tablets ---------- */
-@media (max-width: 900px) {
+/* ---------- tablets: a wider column for the side notes ---------- */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .reg { --n: calc(400 * var(--u)); }
+  .reg .in > p { padding-right: 20px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
   .reg { --a: 46px; --pad: 18px; --under: 16px; --gap: 40px; padding-bottom: 20px; }
   .reg::before { width: 6px; }
   .reg .top { display: block; padding: 18px 0 56px calc(var(--a) + var(--pad)); }

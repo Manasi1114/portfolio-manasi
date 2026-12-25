@@ -103,7 +103,13 @@ mark { display: inline-block; padding: 0 0.06em 0.05em; background: var(--yellow
   text-decoration: none;
 }
 
-@media (max-width: 900px) {
+/* tablets keep the desktop layout, so the menu has to fit on the right page */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .nav { gap: clamp(11px, 1.6vw, 20px); font-size: 16px; }
+  .nav .cv { padding: 12px 14px; }
+}
+
+@media (max-width: 700px) {
   :root { --u: calc(100vw / 390); --mx: 20px; --s1: 20px; --s2: 25px; --s3: 32px; --s4: 40px; }
   mark { margin-top: 0.1em; } /* "hello." sits under "say" here: keep clear of its y */
   .brand { top: 25px; font-size: 16px; }

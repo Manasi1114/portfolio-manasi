@@ -140,8 +140,16 @@
 .qs blockquote + blockquote { margin-top: calc(56 * var(--u)); }
 .qs blockquote:nth-child(2) { margin-left: calc(-150 * var(--u)); }
 
+/* ---------- tablets: the text keeps its size, so the pictures beside it move aside ---------- */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .g1 { min-height: 540px; }
+  .g1 .body { max-width: calc(500 * var(--u)); }
+  .g1 .card { right: calc(60 * var(--u)); width: calc(430 * var(--u)); }
+  .g3 .easel { margin-top: 48px; }
+}
+
 /* ---------- phones ---------- */
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .case { --p: calc(0.47 * var(--u)); }
   .top { padding-bottom: 24px; }
   .intro { width: auto; padding: 24px 20px 0; }

@@ -26,9 +26,9 @@ $$(".toc a").forEach((a, i) => {
   for (const type of ["pointerenter", "focus"]) a.addEventListener(type, () => showInitial(i + 1));
 });
 $(".toc .c").addEventListener("pointerleave", () => showInitial(0));
-/* phones don't show the letters, so they don't download the pictures inside them either */
-const wide = matchMedia("(min-width: 901px)");
-const pictures = () => wide.matches && $$(".ini image").forEach((p) => p.setAttribute("href", p.dataset.src));
+/* phones only show the first letter, so they only download the picture inside that one */
+const wide = matchMedia("(min-width: 701px)");
+const pictures = () => $$(wide.matches ? ".ini image" : ".ini .on image").forEach((p) => p.setAttribute("href", p.dataset.src));
 pictures();
 wide.addEventListener("change", pictures);
 
@@ -137,7 +137,7 @@ function settle() {
 }
 
 function book() {
-  const turning = innerWidth > 900 && !still;
+  const turning = innerWidth > 900 && innerWidth > innerHeight && innerHeight > 500 && !still; // on an upright tablet the spreads follow one another
   if (turning !== leaves.length > 0) {
     leaves.forEach((l) => l.leaf.remove());
     leaves = turning ? spreads.slice(1).map((s, n) => makeLeaf(spreads[n].children[1], s.children[0])) : [];
