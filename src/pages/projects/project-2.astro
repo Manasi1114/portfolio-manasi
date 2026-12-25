@@ -1,0 +1,108 @@
+---
+// Field report: Janatotsav, Seondha. One screen: a strip of photos, and the one you click opens with its words.
+// Styles: src/styles/fieldwork.css. Script: src/scripts/fieldwork.js. Images: public/web/janatotsav/.
+// The one motion: the strip widening.
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import "../../styles/fieldwork.css";
+
+const FACTS = [
+  ["Site", "Sankua, Seondha, Datia district, Madhya Pradesh"],
+  ["River", "Sindh"],
+  ["Fair", "Kartik Purnima and Makar Sankranti"],
+  ["Method", "Field visit, local accounts, textual sources"],
+  ["Guide", "Prof. Vishvajit Pandya"],
+];
+
+// The chapters. focus: which part of the photo to keep. size: the photo's width and height.
+const CHAPTERS = [
+  {
+    title: "A people’s celebration", img: "river", size: [1280, 591], focus: "45% 50%",
+    alt: "Crowds on the bank of the Sindh below the Sankua waterfall",
+    text: [
+      "In Vikram Samvat 1891, about 1834 CE, the court poet Gadadhar described the fair at Seondha in a short book of four chapters. He called the fair <i>janatotsav</i>, a people’s celebration, which suggests that it was more than worship and trade.",
+      "This essay follows the subjects of his four chapters, and adds a fifth on the observer.",
+    ],
+  },
+  {
+    title: "The fair", no: "I", img: "fair", size: [960, 540], focus: "68% 50%", alt: "Ferris wheels and stalls at the fair",
+    text: [
+      "The Sankua fair was inaugurated in 1733 by Prithvi Singh ‘Rasnidhi’, the ruler of Seondha. The ghat is said to have stood on a trade route between Peshawar and Banaras. Traders came from as far as Kashmir, Karnataka and Gujarat with textiles, stones and jewellery.",
+      "Between the mid-1800s and the early 1900s, the fair survived in name only, although people still came to bathe. An official, Shri Bholanath, revived it. After 1930, an economic crash and a falling population cut it from a month to 14 days. The municipal corporation now organises it, and thousands attend.",
+    ],
+  },
+  {
+    title: "The landscape", no: "II", img: "shiva", size: [1280, 720], alt: "The Shiva shrine, seen through a yellow window",
+    text: [
+      "Seondha lies forty kilometres north of Datia, where the Sindh has cut the land into deep ravines. They limit farming, but they also protected the town from its enemies until the eighteenth century.",
+      "Less than a kilometre from the houses, the river drops about 12 feet in the shape of a bow. This is Sankua. The caves cut beneath it stay cool in summer, behind a curtain of water. On the bank stands a 53-foot temple to Kali, whose finial serves as a flood mark. In the Shiva shrine beside it, water falls without a break from a <i>gomukh</i>, a spout in the form of a cow’s mouth.",
+    ],
+  },
+  {
+    title: "The pilgrims", no: "III", img: "temple", size: [1077, 582], alt: "Pilgrims crowding the steps of a temple",
+    text: [
+      "Some devotees reach the shrine by measuring the hot road with their own bodies, one prostration after another. Around them are wrestling, archery, betting, stalls and, increasingly, cricket.",
+      "The Diwariyas, a farming community, come to sing in peacock feathers and the most unusual clothes they can find. Asked why, residents answered, “This is just how it has been happening for long.” A Diwariya answered, “Our music and dance is for the gods.” One explanation rests on custom, the other on devotion. In costume, the performer’s everyday identity recedes and the art remains.",
+    ],
+  },
+  {
+    title: "The sacred water", no: "IV", img: "sages", size: [668, 500], focus: "42% 50%", alt: "Four idols of the Sanat-kumars",
+    text: [
+      "The name Sankua is traced to <i>Sanat-koop</i>, the well of the Sanat-kumars. In the legend, attributed to the Padma Purana, four sons of Brahma meditated here until their bodies burned with heat. They dug four wells, found them dry, and called to the Sindh, which changed its course to fill them.",
+      "The water is therefore believed to heal. It is said to cure leprosy, and people bitten by snakes are brought here to be immersed. I record these as beliefs, not as medical facts. The royal family of Datia had the same water carried to its fort.",
+    ],
+  },
+  {
+    title: "The observer", no: "V", img: "river", size: [1280, 591], focus: "0 50%", alt: "The edge of the crowd on the riverbank",
+    text: [
+      "I have attended the fair only once, and I am cautious about explaining beliefs I have only begun to understand. What I can describe is how the space works.",
+      "In a city, a mall or a market has a set purpose, and conduct is policed to match. At the fair, no single purpose governs the ground. One person had come to buy a doll for a daughter, another to revive a grandfather bitten by a snake, another to escape the heat. The river flows past Seondha for most of the year. During the fair, it also gathers the town.",
+    ],
+    sources: "T. N. Peswani, <i>Kanhargarh Janatotsav</i> · Arpita Chattaraj on sacred water and river worship in India · Jyoti Bhatia on Hindu perspectives on water · Clifford Geertz, <i>The Interpretation of Cultures</i>",
+  },
+];
+---
+
+<SiteLayout
+  title="Janatotsav, Seondha"
+  description="An ethnographic essay on river, myth and fair at Sankua, in Bundelkhand."
+  section="work"
+>
+  <noscript><style>.fair .strip { display: block; } .fair .chapter { display: block; } .fair .chapter button { display: block; width: 100%; height: 260px; } .fair .words { width: auto; visibility: visible; }</style></noscript>
+  <article class="fair" data-stops>
+    <header>
+      <h1>Janatotsav, Seondha</h1>
+      <p class="lead">An ethnographic essay on river, myth and fair at Sankua, in Bundelkhand.</p>
+    </header>
+    <div class="strip">
+      {CHAPTERS.map((c, i) => (
+        <section class:list={["chapter", { on: i === 0 }]} data-p={i}>
+          <button type="button" data-go={i} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`words-${i}`}>
+            <img
+              src={`/web/janatotsav/${c.img}.webp`}
+              alt={c.alt}
+              width={c.size[0]}
+              height={c.size[1]}
+              style={c.focus && `object-position: ${c.focus}`}
+            />
+            <span class="tag">{c.no && <b>{c.no}</b>}<span>{c.title}</span></span>
+          </button>
+          <div class="words" id={`words-${i}`}>
+            <div>
+              <h2>{c.title}</h2>
+              {c.text.map((t) => <p set:html={t} />)}
+              {i === 0 && <dl>{FACTS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+              {c.sources && <p class="src"><b>Sources:</b> <Fragment set:html={c.sources} /></p>}
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  </article>
+  <a class="next half" href="/projects/project-1">
+    <span class="lab">Next field report</span>
+    <span><b class="hl">Ponk Nagari of Surat</b><i>An ethnography of work, rank and kinship in a seasonal market for green sorghum.</i></span>
+  </a>
+  <script>
+    import "../../scripts/fieldwork.js";
+  </script>
+</SiteLayout>

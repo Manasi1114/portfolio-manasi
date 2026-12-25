@@ -1,0 +1,160 @@
+---
+// Field report: Ponk Nagari of Surat. One screen: the map on the left opens each stop on the right.
+// Styles: src/styles/fieldwork.css. Script: src/scripts/fieldwork.js. Images: public/web/ponk-nagari/.
+// The one motion: a route draws itself on the map when its stop opens.
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PonkMap from "../../components/PonkMap.astro";
+import "../../styles/fieldwork.css";
+
+const FACTS = [
+  ["Fieldwork", "9 to 19 January 2025"],
+  ["Method", "Participant observation, interviews, spatial mapping"],
+  ["Fieldwork partner", "Diksha Jain"],
+  ["Guide", "Prof. Vishvajit Pandya"],
+];
+
+// The stops, in order. mark: number on the map. line or dot: its colour on the map. focus: which part of the photo to keep.
+const STOPS = [
+  {
+    title: "The field", img: "field", focus: "50% 85%", alt: "The Patel Ponk Centre under a bridge",
+    text: [
+      "Ponk is immature sorghum (jowar), harvested while the grain is still green and sweet. In Surat it is sold in winter at Ponk Nagari, a market that stands for about two months. Our aim was to understand social life in the market by taking part in it.",
+      "We studied one shop, the Patel Ponk Centre, where close to fifty people work and many also live. This map records the shop from the workers’ perspective: where each task is done, who sits there, and how the grain moves between them.",
+    ],
+  },
+  {
+    title: "Cutting and sorting", mark: "1", line: "#246c44", img: "sort", focus: "40% 60%", alt: "Two women sorting stalks",
+    text: [
+      "Workers hired by the shop owners cut the stalks in the fields. The stalks are bundled and brought to the market by van or auto-rickshaw before they lose moisture.",
+      "Time governs every later stage. According to the owners, ponk stays fresh for about 24 hours in the heat and 30 in the cold.",
+      "Workers strip the leaves, inspect each stalk and group the good ones into batches. A few women usually hold this station. When a large load arrives, the whole shop, men and women, sits down to sort.",
+      "We asked to join this task, and it was here that the workers first approached us.",
+    ],
+  },
+  {
+    title: "Roasting", mark: "2", line: "#64442c", img: "roast", alt: "A man roasting stalks over a pit fire",
+    text: [
+      "The bundles are roasted under wood ash on an iron furnace, over a pit fire, for a little more than a minute.",
+      "The furnace is also a ritual site. Twice a day, prayers are said here and at the sales counter, with the workers gathered around.",
+    ],
+  },
+  {
+    title: "Beating", mark: "3", line: "#3c4094", img: "beat", focus: "50% 75%", alt: "Men beating ponk wrapped in white cloth",
+    text: [
+      "The roasted stalks are wrapped in white cloth and beaten with a stick called a <i>jooriya</i>. The beating is metrical. In a cycle of four beats, three are struck and the fourth is a rest. The cycle is repeated 15 or 16 times for each batch of four or five stalks.",
+      "Folk songs and, more recently, Bollywood music keep the time.",
+    ],
+  },
+  {
+    title: "Straining and threshing", mark: "4, 5", line: "#f1633a", img: "strain", focus: "50% 12%", alt: "A worker straining the grain",
+    text: [
+      "A coarse strainer holds back the pieces of stalk and lets the soft grain through.",
+      "Some of the grain takes a second route, through a mechanical thresher bought two years before our visit. Accounts of it differ. Workers in the market said machines came in because the men’s arms ached. The owner said it gives more of the harder ponk.",
+    ],
+  },
+  {
+    title: "Fine cleaning", mark: "6", line: "#d93362", img: "clean", alt: "A hand moving through clean green grain",
+    text: [
+      "Women swirl the grain in a <i>supdi</i>, a winnowing basket, until the last husks separate. Labour is divided by gender: the men beat, the women clean.",
+      "When I tried the supdi, I removed no husk at all. The women laughed, and worried about my prospects as a wife.",
+    ],
+  },
+  {
+    title: "Selling", mark: "7", line: "#ed3038", img: "sell", alt: "Hands over a red-lined basket of ponk",
+    text: [
+      "Clean ponk is kept in a basket under a red cloth, which makes the green look brighter. The cloth is washed every day and put back after the morning prayer.",
+      "Customers are given a handful to taste before they buy. Few bargain. During our fieldwork, ponk sold for ₹600 a kilogram.",
+    ],
+  },
+  {
+    title: "Tea and rank", mark: "A", dot: "#f69732", img: "tea", alt: "A glass of tea passed from one hand to another",
+    text: [
+      "After half a day of watching, we were invited to tea. The workers drank from steel bowls. We were given china cups. It was our first step into the group, and a sign that we were still guests.",
+      "Tea is when owners and workers meet, and it also shows rank. Owners and senior workers have theirs brought from a nearby stall. The other workers brew their own, twice a day.",
+    ],
+  },
+  {
+    title: "Puni", mark: "B", dot: "#d93362", img: "home", alt: "Women working under a clothes line at the edge of the shop",
+    text: [
+      "Purnima, known as Puni, is a daily-wage worker from Navapur taluka in Nandurbar district, Maharashtra. She and her husband have come to Surat for 25 years. For the rest of the year she works in the fields of her village.",
+      "She first declined to speak with us because of the language. We later learned that she speaks four: Konkani, Marathi, Gujarati and Hindi. She told us with pride that her elder daughter is studying nursing.",
+    ],
+  },
+  {
+    title: "The Patel family", mark: "C", dot: "#00aeef", img: "patel", focus: "50% 45%", alt: "The front of the Patel Ponk Centre",
+    text: [
+      "Bhagwati Bhai Patel, aged 70, runs the shop with his younger brother, Ashwin Bhai. He chooses the stalks for roasting himself.",
+      "The family has farmed and traded ponk for about 70 years. The business now rarely makes a profit. The brothers named two pressures, urbanisation and a shortage of skilled labour, and do not expect their children to continue it.",
+    ],
+  },
+  {
+    title: "What we found", img: "close", focus: "50% 20%", alt: "A man lifting a child against the evening sky",
+    text: [
+      "The market lasts for two months, but the people in it form a small society. They come from villages in Gujarat, Maharashtra and Madhya Pradesh, share a midday meal, call one another <i>kaki</i>, <i>didi</i> and <i>bhaiya</i>, and look after one another’s children. Stations, seats and cups all mark a person’s place.",
+      "Our presence shaped what we saw. Many workers first took us for reporters, and some moments may have been performed for us. This is a partial account, written from between the insider’s view and the outsider’s.",
+    ],
+    readings: "Marvin Harris on the emic/etic distinction · Robert Feleppa, <i>Emics, Etics, and Social Objectivity</i> · Ian Cook and Mike Crang on doing ethnographies",
+  },
+];
+---
+
+<SiteLayout
+  title="Ponk Nagari of Surat"
+  description="An ethnography of work, rank and kinship in a seasonal market for green sorghum."
+  section="work"
+>
+  <noscript><style>.shop .panels { display: block; } .shop .panel { visibility: visible; margin-bottom: 40px; } .shop .ctrl { display: none; }</style></noscript>
+  <article class="shop" data-stops>
+    <header>
+      <h1>Ponk Nagari of Surat</h1>
+      <p class="lead">An ethnography of work, rank and kinship in a seasonal market for green sorghum.</p>
+    </header>
+    <div class="map"><PonkMap /></div>
+    <div class="ctrl">
+      <div class="tabs">
+        <button type="button" data-go="1" aria-pressed="true">Follow the ponk</button>
+        <button type="button" data-go="7" aria-pressed="false">Meet the people</button>
+      </div>
+      <div class="steps">
+        <button type="button" data-step="-1" aria-label="Previous stop">←</button>
+        <span class="count">1 of {STOPS.length}</span>
+        <button type="button" data-step="1" aria-label="Next stop">→</button>
+      </div>
+    </div>
+    <div class="panels" aria-live="polite">
+      {STOPS.map((s, i) => (
+        <section class:list={["panel", { on: i === 0 }]} data-p={i}>
+          <img
+            src={`/web/ponk-nagari/${s.img}.webp`}
+            alt={s.alt}
+            width="1300"
+            height="867"
+            loading={i ? "lazy" : "eager"}
+            style={s.focus && `object-position: ${s.focus}`}
+          />
+          <div>
+            {s.mark && (
+              <p class="no">
+                {s.mark}
+                <svg class:list={{ dot: s.dot }} viewBox={s.dot ? "0 0 12 12" : "0 0 46 6"} aria-hidden="true">
+                  {s.dot ? <circle cx="6" cy="6" r="6" fill={s.dot} /> : <path d="M1 3H45" stroke={s.line} />}
+                </svg>
+              </p>
+            )}
+            <h2>{s.title}</h2>
+            {s.text.map((t) => <p set:html={t} />)}
+            {i === 0 && <dl>{FACTS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+            {s.readings && <p class="src"><b>Readings:</b> <Fragment set:html={s.readings} /></p>}
+          </div>
+        </section>
+      ))}
+    </div>
+  </article>
+  <a class="next half" href="/projects/project-2">
+    <span class="lab">Next field report</span>
+    <span><b class="hl">Janatotsav, Seondha</b><i>An ethnographic essay on river, myth and fair at Sankua, in Bundelkhand.</i></span>
+  </a>
+  <script>
+    import "../../scripts/fieldwork.js";
+  </script>
+</SiteLayout>
