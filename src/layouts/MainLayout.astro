@@ -13,6 +13,9 @@ import Button from "../components/Button.astro";
     <link rel="icon" type="image/svg+xml" href="/svg/favicon.svg" />
     <link rel="stylesheet" href="/styles/global.css" />
     <title>{title}</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:image" content="https://portfolio-manasi.netlify.app/web/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
 

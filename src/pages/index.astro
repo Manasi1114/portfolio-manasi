@@ -7,7 +7,7 @@ import Head from "../components/Head.astro";
 import Menu from "../components/Menu.astro";
 import { CV_URL, EMAIL, LINKS, OUTSIDE, SKILLS } from "../data/site.js";
 
-const title = "Manasi Shrivastava · UI/UX and visual designer";
+const title = "Manasi Shrivastava · UI/UX designer";
 const description =
   "Sharply researched, value-based clean design. Product and interface design by Manasi Shrivastava, shaped by a background in publishing, typography and ecology.";
 
@@ -16,15 +16,14 @@ const CHAPTERS = [
   ["Hotel in Virpur", "#hotel", 4, "Client website"],
   ["The Digital Reboot", "#digital-reboot", 6, "Master’s project"],
   ["Fieldwork", "#fieldwork", 8, "Two field studies"],
-  ["Book-tracking app", "#book-app", 10, "App concept"],
-  ["A Walk in the Park", "#walk", 12, "Printed guidebook"],
-  ["How I work", "#how", 14],
-  ["What I bring", "#skills", 16],
-  ["Outside work", "#outside", 18],
+  ["A Walk in the Park", "#walk", 10, "Printed guidebook"],
+  ["How I work", "#how", 12],
+  ["What I bring", "#skills", 14],
+  ["Outside work", "#outside", 16],
 ];
 const PARTS = [
-  ["Selected work", "main", CHAPTERS.slice(0, 5)],
-  ["The designer", "more", CHAPTERS.slice(5)],
+  ["Selected work", "main", CHAPTERS.slice(0, 4)],
+  ["The designer", "more", CHAPTERS.slice(4)],
 ] as const;
 
 // The big first letter of each chapter, in the same order, starting with "Contents" itself.
@@ -35,7 +34,6 @@ const LETTERS = [
   { page: "--paper", pic: ["letters/lights", -50, 140, 821, 620] },
   { page: "--sky", pic: ["letters/folders", 45, 110, 630, 660], extra: ["digital-reboot/pile/storage", 262, 545, 262, 215] },
   { page: "--paper", pic: ["letters/ponk", -190, 60, 1330, 800] },
-  { page: "--yellow", ruled: true },
   { page: "--teal", pic: ["walk-map", -90, 90, 1010, 716] },
   { page: "--teal", pic: ["letters/tiger", 45, 110, 630, 660] },
   { page: "--sky", pic: ["letters/me", 10, 140, 702, 735], size: 670 },
@@ -79,7 +77,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
         <Menu />
 
         <div class="front">
-          <p class="lab">UI/UX and visual designer, open to roles in Bangalore</p>
+          <p class="lab">UI/UX designer who also builds, <span class="w">open to roles in Bangalore</span></p>
           <h1 id="tag" aria-label="Sharply researched, value-based clean design.">
             <span class="l" aria-hidden="true">Sharply researched,</span>
             <span class="l" aria-hidden="true">value-based clean</span>
@@ -109,13 +107,12 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
       <!-- Pages 2–3: contents. Pointing at a chapter changes the big letter on the left page. -->
       <section class="sp toc" id="contents">
         <div class="ini" aria-hidden="true">
-          {LETTERS.map(({ page, pic, extra, ruled, size = 830, letter, id }, i) => (
+          {LETTERS.map(({ page, pic, extra, size = 830, letter, id }, i) => (
             <svg viewBox="0 0 720 900" class:list={{ on: i === 0 }} style={`background: var(${page})`}>
               <clipPath id={id}><text x="360" y={450 + 0.35 * size} style={`font-size: ${size}px`}>{letter}</text></clipPath>
               <g clip-path={`url(#${id})`}>
-                <rect width="720" height="900" fill={ruled ? "var(--ink)" : "#f3ead9"} />
-                {pic && <image data-src={`/web/home/${pic[0]}.webp`} x={pic[1]} y={pic[2]} width={pic[3]} height={pic[4]} preserveAspectRatio="xMidYMid slice" />}
-                {ruled && Array.from({ length: 24 }, (_, n) => <path d={`M0 ${152 + n * 26}H720`} stroke="var(--yellow)" stroke-width="2" />)}
+                <rect width="720" height="900" fill="#f3ead9" />
+                <image data-src={`/web/home/${pic[0]}.webp`} x={pic[1]} y={pic[2]} width={pic[3]} height={pic[4]} preserveAspectRatio="xMidYMid slice" />
               </g>
               {extra && <image data-src={`/web/${extra[0]}.webp`} x={extra[1]} y={extra[2]} width={extra[3]} height={extra[4]} />}
             </svg>
@@ -135,7 +132,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
         <span class="fo b">3</span>
       </section>
 
-      <!-- Pages 4–13: the projects. Each article is one spread; on wide screens the pages turn. -->
+      <!-- Pages 4–11: the projects. Each article is one spread; on wide screens the pages turn. -->
       <section class="work" id="work" aria-label="Selected work">
         <div class="stage">
           <article class="spread" id="hotel">
@@ -154,7 +151,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
                   message for them.
                 </p>
                 <dl>
-                  <dt>Role</dt><dd>UI/UX designer</dd>
+                  <dt>Role</dt><dd>Designed and built</dd>
                   <dt>Year</dt><dd>2026</dd>
                   <dt>Language</dt><dd>English</dd>
                 </dl>
@@ -216,25 +213,6 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
             </div>
           </article>
 
-          <article class="spread" id="book-app">
-            <div class="pg l yel">
-              <b class="giant" aria-hidden="true">B</b>
-              <span class="fo a">10</span>
-            </div>
-            <div class="pg r">
-              <div class="txt stack">
-                <p class="lab">Concept, mobile app</p>
-                <h2>Book-tracking app</h2>
-                <p class="lead">An app for logging the books you read and writing down what you thought of them.</p>
-                <dl>
-                  <dt>Role</dt><dd>Solo: concept, structure, interface</dd>
-                  <dt>Status</dt><dd>In progress</dd>
-                </dl>
-              </div>
-              <span class="fo b">11</span>
-            </div>
-          </article>
-
           <!-- The same map sits on both pages, half on each, so it crosses the fold. -->
           <article class="spread park" id="walk">
             <div class="pg l teal">
@@ -249,7 +227,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
                 height="788"
                 alt="An open spread of A Walk in the Park with an illustrated map of Indroda Nature Park"
               />
-              <span class="fo a">12</span>
+              <span class="fo a">10</span>
             </div>
             <div class="pg r teal">
               <p class="lead ttl">
@@ -263,13 +241,13 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
                 </dl>
                 <p><a href="/projects/a-walk-in-the-park">Read the case study</a></p>
               </div>
-              <span class="fo b">13</span>
+              <span class="fo b">11</span>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- Pages 14–15 -->
+      <!-- Pages 12–13 -->
       <section class="sp fold how" id="how">
         <div class="c">
           <h2>How I work</h2>
@@ -281,10 +259,10 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
           </ol>
         </div>
         <img class="bleed" src="/web/digital-reboot/whiteboard-plan.webp" width="1600" height="899" alt="Whiteboard covered in the plan for The Digital Reboot’s four games" />
-        <span class="fo a">14</span>
+        <span class="fo a">12</span>
       </section>
 
-      <!-- Pages 16–17: the skills as a list, and again as words travelling along hexagons around the photo (home.js) -->
+      <!-- Pages 14–15: the skills as a list, and again as words travelling along hexagons around the photo (home.js) -->
       <section class="sp fold rings" id="skills">
         <div class="c">
           <h2>What I bring</h2>
@@ -304,10 +282,10 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
           <g class="pic" clip-path="url(#bust)"><image href="/web/home/portrait.webp" x="-169" y="-218" width="338" height="430"></image></g>
         </svg>
         <button class="stop" type="button" hidden>Pause</button>
-        <span class="fo a">16</span><span class="fo b">17</span>
+        <span class="fo a">14</span><span class="fo b">15</span>
       </section>
 
-      <!-- Pages 18–19 -->
+      <!-- Pages 16–17 -->
       <section class="sp fold two" id="outside">
         <div class="c">
           <h2>Outside work</h2>
@@ -328,7 +306,7 @@ const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.fi
           <p class="lab">From <a href="/poetry/poetry-3">“Study of People”</a>, a poem of mine</p>
         </div>
         <img class="bleed" src="/web/dau11.jpg" width="1600" height="1066" loading="lazy" alt="Low sun and long shadows on a lawn full of fallen leaves, one of my photos" />
-        <span class="fo a">18</span>
+        <span class="fo a">16</span>
       </section>
 
       <!-- Ending -->

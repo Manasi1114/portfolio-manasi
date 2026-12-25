@@ -190,7 +190,6 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
   font-size: max(15px, calc(18 * var(--k)));
 }
 .pg.sky { background: var(--sky); }
-.pg.yel { background: var(--yellow); }
 .pg.teal { background: var(--teal); color: #fff; }
 .pg .giant {
   position: absolute;
@@ -269,9 +268,6 @@ h1 .big { color: var(--teal); font-size: var(--big); line-height: 0.98; letter-s
 .fw h3 a { text-decoration-thickness: 1px; }
 .fw h3 a:hover { text-decoration-thickness: 3px; }
 .fw p { max-width: 27em; margin-top: 6px; }
-
-/* Book-tracking app */
-.pg.yel .giant { left: calc(20 * var(--k)); }
 
 /* A Walk in the Park */
 .map { position: absolute; top: calc(50% - 205 * var(--k)); width: calc(860 * var(--k)); max-width: none; }
