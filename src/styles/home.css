@@ -7,7 +7,7 @@
   --teal: #407076;
   --k: min(100vw / 1440, 100vh / 820);
   --line: calc(64 * var(--u)); /* the tagline: small enough to stay on the left page */
-  --big: calc(127 * var(--u)); /* "design." */
+  --big: calc(127 * var(--u)); /* "built." */
   --h2: var(--s4);
   --h3: var(--s2);
   --lead: var(--s1);
