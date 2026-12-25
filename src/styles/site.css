@@ -166,15 +166,17 @@ strong { font-weight: 500; }
 .bio { align-self: center; padding: max(100px, 112 * var(--u)) var(--mx) calc(40 * var(--u)) calc(80 * var(--u)); }
 .bio h1 { font-size: var(--t2); line-height: 1.08; }
 .bio p { max-width: 34em; margin-top: max(14px, 18 * var(--u)); font-size: var(--t5); line-height: 1.6; }
-.bio dl { margin-top: calc(26 * var(--u)); border-bottom: 1px solid rgb(9 12 2 / 0.18); }
+.bio h2 { margin-top: max(36px, 44 * var(--u)); font-size: var(--s2); }
+.bio dl { margin-top: max(14px, 16 * var(--u)); border-bottom: 1px solid rgb(9 12 2 / 0.18); }
 .bio dl div {
   display: grid;
-  grid-template-columns: calc(150 * var(--u)) 1fr;
+  grid-template-columns: max(100px, 150 * var(--u)) 1fr;
   gap: 20px;
   padding: 10px 0 11px;
   border-top: 1px solid rgb(9 12 2 / 0.18);
 }
 .bio dt { font: 500 18px/1.55 var(--s); letter-spacing: 0; text-transform: none; }
+.bio dd { text-wrap: pretty; }
 .bio .now, .bio .act { max-width: none; font-size: 18px; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 .btn { padding: 14px 22px; background: var(--orange); font-weight: 500; line-height: 1.2; text-decoration: none; }
@@ -244,7 +246,6 @@ strong { font-weight: 500; }
   .bio { max-width: 640px; padding: 36px 20px 64px; }
   .bio h1 { font-size: var(--t3); line-height: 1.12; }
   .bio p { margin-top: 16px; }
-  .bio dl { margin-top: 28px; }
   .bio dl div { grid-template-columns: 112px 1fr; gap: 14px; }
 }
 

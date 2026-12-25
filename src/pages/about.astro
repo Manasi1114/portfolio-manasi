@@ -2,6 +2,12 @@
 // About: portrait on the left, words on the right.
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { CV_URL, EMAIL, SKILLS } from "../data/site.js";
+
+// Paid and research work, newest first: [when, role, where, what]. Keep the dates the same as on the CV (\u00a0 keeps a month and its year together).
+const WORK = [
+  ["2024 to now", "Freelance UI/UX designer", "", 'Latest project: a <a href="/projects/hotel-in-virpur">booking website for a hotel in Virpur</a>, designed and built.'],
+  ["May to Aug\u00a02022", "Research assistant", "Madhav Institute of Technology and Science, Gwalior", "Assisted with machine learning research on OCR, software that reads text in images."],
+];
 ---
 
 <SiteLayout
@@ -24,6 +30,13 @@ import { CV_URL, EMAIL, SKILLS } from "../data/site.js";
         Both fields taught me to look for the story first: who someone is, what they need to do, and where they get
         stuck. From there I map the structure, prototype it, test it with people and refine what doesn’t work.
       </p>
+      <h2>Work experience</h2>
+      <dl>
+        {WORK.map(([when, role, where, what]) => (
+          <div><dt>{when}</dt><dd><strong>{role}</strong>{where && `, ${where}`}<br /><Fragment set:html={what} /></dd></div>
+        ))}
+      </dl>
+      <h2>Skills</h2>
       <dl>
         {SKILLS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         <div><dt>Tools</dt><dd>Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</dd></div>
