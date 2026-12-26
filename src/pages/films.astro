@@ -1,0 +1,34 @@
+---
+// Films. The list is REEL in src/data/films.js; the films and their stills are in public/web/films/.
+// Nothing is downloaded until someone presses play.
+import PageLayout from "../layouts/PageLayout.astro";
+import { REEL } from "../data/films.js";
+---
+
+<PageLayout title="Films" lead="Films from my Master’s in Design: three made with my classmates, one by myself.">
+  <div class="reel">
+    {REEL.map(({ name, id, kind, year, length, line, role, team, guide, still }) => (
+      <section id={id} aria-label={name}>
+        <video src={`/web/films/${id}.mp4`} poster={`/web/films/${id}.webp`} width="1280" height="720" controls playsinline preload="none" aria-label={`${name}. ${still}`}></video>
+        <div class="under-film">
+          <p class="soft"><span>{kind}</span> <span>{year}</span> <span>{length}</span></p>
+          <div>
+            <h2>{name}</h2>
+            <p>{line}</p>
+            {role && (
+              <dl>
+                {[["My role", role], ["With", team], ["Guided by", guide]].filter(([, who]) => who).map(([what, who]) => <div><dt>{what}</dt><dd class="soft">{who}</dd></div>)}
+              </dl>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <script>
+    // Starting one film pauses the others.
+    const films = document.querySelectorAll("video");
+    films.forEach((film) => film.addEventListener("play", () => films.forEach((other) => other !== film && other.pause())));
+  </script>
+</PageLayout>

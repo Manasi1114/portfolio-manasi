@@ -1,4 +1,5 @@
 // The words on the homepage and in the menu. Change them here; the pages pick them up.
+import { REEL } from "./films.js";
 
 export const TAGLINE = [ // \u2060 keeps human-centered on one line
   "I design and build digital experiences, with a human-\u2060centered approach using",
@@ -166,9 +167,8 @@ export const TOOLS = [
   { name: "Design Styles", href: "/design/styles", pic: "styles", sees: FIRST, at: [44, 46], line: "50 visual styles, with examples of each." },
 ];
 
-// Only in the About menu, not on the homepage: [name, link, small note].
-// The Films heading appears in the menu once there is a film in this list, e.g. ["Name of the film", "https://…", "2025"].
-export const FILMS = [];
+// Only in the About menu, not on the homepage: [name, link, small note]. The films themselves are in src/data/films.js.
+export const FILMS = REEL.map(({ name, id, kind }) => [name, `/films#${id}`, kind]);
 export const MIND_PALACE = [
   ["Poetry", "/poetry", "Writing"],
   ["Blog", "/blog", "Writing"],

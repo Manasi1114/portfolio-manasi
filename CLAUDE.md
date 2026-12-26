@@ -50,7 +50,8 @@ Manasi chose this look step by step. Keep it, and don't restyle anything unless 
 - **Sizes**: only the steps `--t0` to `--t5` in `look.css`. Reading text is 16px (`--t1`) on every page.
 - **Colour**: ink `#101314` on white, `--soft` grey for second lines, one hairline. No accent colour. Colour comes from the project pictures.
 - **Homepage order**: tagline with her photo, role and buttons; project pictures; Services; Case studies; About me; My thesis; Process; Free tools; "Come, say hello."
-- **Films and the Mind Palace** (poetry, blog, bookhouse, quotes, magazine) are linked only from the About menu (Mind Palace pages also link to each other), never on the homepage itself. Films stay hidden until `FILMS` in `home.js` has entries.
+- **Films and the Mind Palace** (poetry, blog, bookhouse, quotes, magazine) are linked only from the About menu (Mind Palace pages also link to each other), never on the homepage itself. The films are listed in `src/data/films.js` and shown on `src/pages/films.astro`; roles and names come from each film’s end credits.
+- **Film files** (`public/web/films/`) are small web copies: 1280×720 H.264, under 50 MB each, with a `.webp` still of the same name. The phone number on the poster in Flat no. 34B is covered in the web copy: never replace it with the original. To test playback use a browser with H.264 (the bundled Chromium has none).
 - **Motion**: the homepage's one moment is the x-ray box. Case studies have at most one of their own (the book's pages turn, the pile of screenshots sorts itself, the route draws itself on the map).
 
 ### The x-ray box (homepage)
