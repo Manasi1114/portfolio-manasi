@@ -1,6 +1,7 @@
 ---
-// About: portrait on the left, words on the right.
-import SiteLayout from "../layouts/SiteLayout.astro";
+// About: who she is, her work experience and her skills.
+import PageLayout from "../layouts/PageLayout.astro";
+import { ABOUT } from "../data/home.js";
 import { CV_URL, EMAIL, SKILLS } from "../data/site.js";
 
 // Paid and research work, newest first: [when, role, where, what]. Keep the dates the same as on the CV (\u00a0 keeps a month and its year together).
@@ -10,39 +11,30 @@ const WORK = [
 ];
 ---
 
-<SiteLayout
+<PageLayout
   title="About"
-  section="about"
+  heading="UI/UX designer with a background in code, research and storytelling."
   description="Manasi Shrivastava is a UI/UX designer with a background in code, research and storytelling. Based in Bangalore."
 >
-  <article class="about">
-    <div class="me">
-      <img src="/web/home/portrait.webp" width="800" height="1017" alt="Manasi, smiling, in an embroidered cotton kurta" />
+  <div class="me">
+    <div>
+      {ABOUT.map((p) => <p>{p}</p>)}
+      <p>I’m based in Bangalore and open to UI/UX roles and freelance projects.</p>
+      <p class="act"><a class="btn" href={`mailto:${EMAIL}`}>Email me</a><a href={CV_URL}>Download CV</a></p>
     </div>
-    <div class="bio">
-      <h1>UI/UX designer with a background in code, research and storytelling.</h1>
-      <p>
-        I started in computer science, writing front-end and back-end code. A Master’s in Communication Design and the
-        Google UX Design Certificate brought me to UX. Now I design websites, visual identities and interactions for
-        clients.
-      </p>
-      <p>
-        Both fields taught me to look for the story first: who someone is, what they need to do, and where they get
-        stuck. From there I map the structure, prototype it, test it with people and refine what doesn’t work.
-      </p>
-      <h2>Work experience</h2>
-      <dl>
-        {WORK.map(([when, role, where, what]) => (
-          <div><dt>{when}</dt><dd><strong>{role}</strong>{where && `, ${where}`}<br /><Fragment set:html={what} /></dd></div>
-        ))}
-      </dl>
-      <h2>Skills</h2>
-      <dl>
-        {SKILLS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-        <div><dt>Tools</dt><dd>Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</dd></div>
-      </dl>
-      <p class="now">I’m based in Bangalore and open to UI/UX roles and freelance projects.</p>
-      <p class="act"><a class="btn" href={CV_URL}>Download CV</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-    </div>
-  </article>
-</SiteLayout>
+    <p class="portrait"><img src="/web/home/portrait.webp" width="800" height="1017" alt="Manasi, smiling, in an embroidered cotton kurta" /></p>
+  </div>
+
+  <h2 class="facts-title">Work experience</h2>
+  <dl class="rows facts">
+    {WORK.map(([when, role, where, what]) => (
+      <div><dt>{when}</dt><dd><b>{role}{where && `, ${where}`}</b><Fragment set:html={what} /></dd></div>
+    ))}
+  </dl>
+
+  <h2 class="facts-title">Skills</h2>
+  <dl class="rows facts">
+    {SKILLS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    <div><dt>Tools</dt><dd>Figma, InDesign, Illustrator, Photoshop, Procreate, VS&nbsp;Code, Claude</dd></div>
+  </dl>
+</PageLayout>

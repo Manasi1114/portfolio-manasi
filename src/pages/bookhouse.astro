@@ -1,26 +1,23 @@
 ---
 // Bookhouse. The list is BOOKS in src/data/site.js; covers are public/web/book1.jpg, book2.jpg… in the same order.
-import SiteLayout from "../layouts/SiteLayout.astro";
-import Spread from "../components/Spread.astro";
+// The first book in the list is the one she is reading now.
+import PageLayout from "../layouts/PageLayout.astro";
 import { BOOKS } from "../data/site.js";
 
-const lead = "Books on my shelf, and what stayed with me after the last page.";
-const [[title, author]] = BOOKS;
+const [[reading, by], ...shelf] = BOOKS;
 ---
 
-<SiteLayout title="Bookhouse" section="outside" description={lead}>
-  <Spread title="Bookhouse" lead={lead}>
-    <Fragment slot="side">
-      <p class="it">{title}, {author}</p>
-      <p class="lab">Currently reading</p>
-    </Fragment>
-    <ul class="shelf">
-      {BOOKS.map(([title, author], i) => (
-        <li>
-          <img src={`/web/book${i + 1}.jpg`} alt={`Cover of ${title}`} />
-          <p><b>{title}</b><span>{author}</span></p>
-        </li>
-      ))}
-    </ul>
-  </Spread>
-</SiteLayout>
+<PageLayout title="Bookhouse" lead="Books on my shelf, and what stayed with me after the last page." also>
+  <div class="now">
+    <img src="/web/book1.jpg" alt={`Cover of ${reading}`} />
+    <div><p class="soft">Currently reading</p><h2>{reading}</h2><p>{by}</p></div>
+  </div>
+  <ul class="shelf">
+    {shelf.map(([title, author], i) => (
+      <li>
+        <img src={`/web/book${i + 2}.jpg`} alt={`Cover of ${title}`} loading="lazy" />
+        <p><b>{title}</b><span class="soft">{author}</span></p>
+      </li>
+    ))}
+  </ul>
+</PageLayout>

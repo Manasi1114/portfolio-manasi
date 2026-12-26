@@ -2,7 +2,7 @@
 // Field report: Janatotsav, Seondha. One screen: a strip of photos, and the one you click opens with its words.
 // Styles: src/styles/fieldwork.css. Script: src/scripts/fieldwork.js. Images: public/web/janatotsav/.
 // The one motion: the strip widening.
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import CaseLayout from "../../layouts/CaseLayout.astro";
 import "../../styles/fieldwork.css";
 
 const FACTS = [
@@ -62,18 +62,14 @@ const CHAPTERS = [
 ];
 ---
 
-<SiteLayout
+<CaseLayout
   title="Janatotsav, Seondha"
   description="An ethnographic essay on river, myth and fair at Sankua, in Bundelkhand."
-  section="work"
+  lead="An ethnographic essay on river, myth and fair at Sankua, in Bundelkhand."
+  name="field"
 >
-  <noscript><style>.fair .strip { display: block; } .fair .chapter { display: block; } .fair .chapter button { display: block; width: 100%; height: 260px; } .fair .words { width: auto; visibility: visible; }</style></noscript>
-  <article class="fair" data-stops>
-    <header>
-      <h1>Janatotsav, Seondha</h1>
-      <p class="lead">An ethnographic essay on river, myth and fair at Sankua, in Bundelkhand.</p>
-    </header>
-    <div class="strip">
+  <noscript><style>.strip.strip, .strip .chapter { display: block; height: auto; } .strip .chapter button { display: block; width: 100%; height: 260px; } .strip .words { display: block; }</style></noscript>
+  <div class="strip" data-stops>
       {CHAPTERS.map((c, i) => (
         <section class:list={["chapter", { on: i === 0 }]} data-p={i}>
           <button type="button" data-go={i} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`words-${i}`}>
@@ -87,22 +83,15 @@ const CHAPTERS = [
             <span class="tag">{c.no && <b>{c.no}</b>}<span>{c.title}</span></span>
           </button>
           <div class="words" id={`words-${i}`}>
-            <div>
               <h2>{c.title}</h2>
               {c.text.map((t) => <p set:html={t} />)}
-              {i === 0 && <dl>{FACTS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-              {c.sources && <p class="src"><b>Sources:</b> <Fragment set:html={c.sources} /></p>}
-            </div>
+              {c.sources && <p class="soft"><b>Sources:</b> <Fragment set:html={c.sources} /></p>}
           </div>
         </section>
       ))}
-    </div>
-  </article>
-  <a class="next half" href="/projects/project-1">
-    <span class="lab">Next field report</span>
-    <span><b class="hl">Ponk Nagari of Surat</b><i>An ethnography of work, rank and kinship in a seasonal market for green sorghum.</i></span>
-  </a>
+  </div>
+  <dl class="facts">{FACTS.map(([what, fact]) => <div><dt>{what}</dt><dd class="soft">{fact}</dd></div>)}</dl>
   <script>
     import "../../scripts/fieldwork.js";
   </script>
-</SiteLayout>
+</CaseLayout>

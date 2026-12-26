@@ -1,56 +1,85 @@
-// The page's one motion: the pile sorts itself into the four folders, once, when they come into view.
+// The page's one motion: the pile sorts itself into the four folders as the reader scrolls down,
+// and comes back out when they scroll up. Only the position and tilt of a piece change, never its size.
 // With reduced motion, the pieces are already in their folders.
 const top_ = document.getElementById("top");
-const pile = top_.querySelector(".pile");
 const pieces = [...top_.querySelectorAll(".pc")];
 const folds = [...top_.querySelectorAll(".fold")];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let sorted = false;
+const ease = (t) => t * t * (3 - 2 * t);
+const part = (t, a, b) => ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
 
-// Works out where each piece ends up, with the folders in their final place.
-function sort() {
-  top_.classList.add("sorted");
-  const from = pile.getBoundingClientRect();
-  const phone = matchMedia("(max-width: 700px)").matches;
-  const unit = innerWidth / (phone ? 390 : 1440);
-  // pieces in the pile are drawn at 86% (47% on phones), so they shrink less on the way in
-  const grow = phone ? 1.12 : 1.16;
-  const reach = phone ? 0.56 : 1;
-  const ends = pieces.map((el) => {
-    const [dx, dy, r, s] = el.dataset.s.split(",").map(Number);
+let from, to; // where on the page the sorting starts and ends, as scroll positions
+let paths = [];
+let now = -1; // how much is sorted on screen, 0 to 1. It follows the scroll with a little softness.
+let running = false;
+let last = 0;
+
+function measure() {
+  const pile = pieces[0].offsetParent.getBoundingClientRect();
+  paths = pieces.map((el, i) => {
+    const [dx, dy, tilt] = el.dataset.s.split(",").map(Number);
     const f = folds[el.dataset.f - 1].getBoundingClientRect();
-    const x = f.left + f.width / 2 + dx * unit * reach - from.left - (el.offsetLeft + el.offsetWidth / 2);
-    const y = f.top + f.height * 0.62 + dy * unit * reach - from.top - (el.offsetTop + el.offsetHeight / 2);
-    return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s * grow})`;
+    const unit = f.width / 327;
+    return {
+      x: f.left + f.width / 2 + dx * unit - pile.left - (el.offsetLeft + el.offsetWidth / 2),
+      y: f.top + f.height * 0.62 + dy * unit - pile.top - (el.offsetTop + el.offsetHeight / 2),
+      r: Number(el.dataset.r),
+      turn: tilt - el.dataset.r,
+      start: (i / (pieces.length - 1)) * 0.35, // one after the other
+    };
   });
-  if (!sorted && !still) {
-    // go back to the pile, then let everything move from there
-    top_.classList.remove("sorted");
-    top_.getBoundingClientRect();
-    top_.classList.add("moving", "sorted");
-  }
-  pieces.forEach((el, i) => (el.style.transform = ends[i]));
-  sorted = true;
+  const first = Math.min(...folds.map((f) => f.getBoundingClientRect().top)) + scrollY;
+  from = Math.max(0, first - innerHeight * 0.82);
+  to = Math.max(from + 320, first - innerHeight * 0.36);
 }
 
-if (still) {
-  sort();
-} else {
-  const check = () => {
-    // the highest folder: the third in one row, the first when they sit two by two
-    const first = Math.min(...folds.map((f) => f.getBoundingClientRect().top));
-    if (first > innerHeight * 0.74) return;
-    removeEventListener("scroll", check);
-    // Let the folders rise on screen. If the reader is already past them, the browser keeps their place instead.
-    const root = document.documentElement.style;
-    if (folds[3].getBoundingClientRect().bottom > 0) root.overflowAnchor = "none";
-    sort();
-    setTimeout(() => {
-      top_.classList.remove("moving");
-      root.overflowAnchor = "";
-    }, 2400);
-  };
-  addEventListener("scroll", check, { passive: true });
+function draw(t) {
+  pieces.forEach((el, i) => {
+    const p = paths[i];
+    // across first, then down into the folder
+    const across = part(t, p.start, p.start + 0.48);
+    const down = part(t, p.start + 0.12, p.start + 0.65);
+    el.style.transform = `translate3d(${p.x * across}px, ${p.y * down}px, 0) rotate(${p.r + p.turn * across}deg)`;
+  });
 }
-addEventListener("resize", () => sorted && sort());
-document.fonts.ready.then(() => sorted && sort()); // late fonts can move the folders a little
+
+const goal = () => (still ? 1 : Math.min(1, Math.max(0, (scrollY - from) / (to - from))));
+
+function step(time) {
+  const gap = goal() - now;
+  const ms = Math.min(34, time - last);
+  const most = ms / 900; // a quick flick still takes almost a second to sort everything
+  const move = gap * (1 - Math.exp(-ms / 120));
+  now = Math.abs(gap) < 0.0005 ? goal() : now + Math.max(-most, Math.min(most, move));
+  last = time;
+  draw(now);
+  running = now !== goal();
+  if (running) requestAnimationFrame(step);
+}
+
+// Starts the movement, unless it is already going or there is nothing to move.
+function follow() {
+  if (running || now === goal()) return;
+  running = true;
+  last = performance.now();
+  requestAnimationFrame(step);
+}
+
+measure();
+now = goal();
+draw(now);
+if (!still) addEventListener("scroll", follow, { passive: true });
+
+// Only a change of width moves the folders. A phone's address bar changes the height all the time, so that is ignored.
+let width = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === width) return;
+  width = innerWidth;
+  again();
+});
+document.fonts.ready.then(again); // late fonts can move the folders a little
+function again() {
+  measure();
+  draw(now);
+  follow();
+}

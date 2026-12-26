@@ -57,9 +57,9 @@ root.addEventListener("click", (e) => {
   const step = e.target.closest("[data-step]");
   if (to) {
     go(+to.dataset.go);
-    // on a phone, closing the chapter above can push the opened one off the top
+    // on a phone, closing the chapter above can push the opened one up under the menu
     const box = to.closest("[data-p]");
-    if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView();
+    if (box && box.getBoundingClientRect().top < 92) box.scrollIntoView();
   }
   if (step) go(now + +step.dataset.step);
 });

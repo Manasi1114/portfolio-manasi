@@ -1,29 +1,25 @@
 ---
 // Blog. Posts live in src/pages/posts and src/pages/blog.
-import SiteLayout from "../layouts/SiteLayout.astro";
-import Spread from "../components/Spread.astro";
+import PageLayout from "../layouts/PageLayout.astro";
 import { inOrder, slanted } from "../data/site.js";
 
 const posts = inOrder({
   ...import.meta.glob("./posts/*.md", { eager: true }),
   ...import.meta.glob("./blog/*.md", { eager: true }),
 });
-const lead = "Notes from class, books, trips and the things I keep thinking about.";
 ---
 
-<SiteLayout title="Blog" section="outside" description={lead}>
-  <Spread title="Blog" lead={lead}>
-    <ol class="list">
-      {posts.map(({ url, frontmatter: f }) => (
-        <li class:list={{ pair: f.portrait }}>
-          {f.image?.url && <img src={f.image.url} alt={f.alt ?? ""} />}
-          <div>
-            <p class="lab"><span>{f.category}</span><span>{f.date}</span></p>
-            <h2><a href={url}><span class="hl" set:html={slanted(f.title)} /></a></h2>
-            <p>{f.description}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </Spread>
-</SiteLayout>
+<PageLayout title="Blog" lead="Notes from class, books, trips and the things I keep thinking about." also>
+  <ol class="rows">
+    {posts.map(({ url, frontmatter: f }) => (
+      <li>
+        <p class="soft">{f.category}<br />{f.date}</p>
+        <div>
+          {f.image?.url && <img class:list={{ tall: f.portrait }} src={f.image.url} alt={f.alt ?? ""} />}
+          <h2><a href={url} set:html={slanted(f.title)} /></h2>
+          <p>{f.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</PageLayout>

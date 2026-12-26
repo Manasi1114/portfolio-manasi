@@ -1,8 +1,8 @@
 ---
 // Case study: A Walk in the Park, a printed guidebook to the trees of Indroda Nature Park.
 // Styles: src/styles/a-walk-in-the-park.css. Book: src/scripts/a-walk-in-the-park.js. Images: public/web/a-walk-in-the-park/ (the book's own pages are in book/).
-// The one motion: the guidebook turns its pages as you read. The first section goes with the first spread in the script, and so on: keep them in step.
-import SiteLayout from "../../layouts/SiteLayout.astro";
+// The one motion: the guidebook turns its pages as you read. The opening goes with the cover, the first section with the next spread in the script, and so on: keep them in step.
+import CaseLayout from "../../layouts/CaseLayout.astro";
 import "../../styles/a-walk-in-the-park.css";
 
 const IMG = "/web/a-walk-in-the-park";
@@ -17,12 +17,19 @@ const FACTS = [
 ];
 ---
 
-<SiteLayout
+<CaseLayout
   title="A Walk in the Park"
   description="A printed guidebook that helps children aged 10 to 14 notice the trees they walk past. A case study by Manasi Shrivastava."
-  section="work"
+  lead="A guidebook that helps children aged 10 to 14 notice the trees they walk past."
+  facts={FACTS}
+  name="park"
 >
-  <article class="reading">
+  <div slot="title">
+    <div class="forest"><img src={`${IMG}/title-forest.webp`} width="2362" height="450" fetchpriority="high" alt="" /></div>
+    <h1>A Walk in the Park</h1>
+  </div>
+
+  <div class="reading">
     <div class="stage" role="img" aria-label="The guidebook. It opens at the pages each part describes.">
       <div class="book" aria-hidden="true">
         <canvas></canvas>
@@ -33,14 +40,6 @@ const FACTS = [
     </div>
 
     <div class="words">
-      <section>
-        <div class="wood">
-          <img class="art trees" src={`${IMG}/title-soil.webp`} width="2940" height="1038" fetchpriority="high" alt="" />
-          <h1>A Walk<br />in the Park</h1>
-        </div>
-        <p class="lead">A guidebook that helps children aged 10 to 14 notice the trees they walk past.</p>
-        <dl>{FACTS.map(([name, fact]) => <div><dt>{name}</dt><dd>{fact}</dd></div>)}</dl>
-      </section>
       <section>
         <h2>What I saw at the park</h2>
         <p>Indroda Nature Park is a forest inside the city, with more than 900 species of plants. Most people know it for its zoo and its dinosaur fossils.</p>
@@ -85,7 +84,7 @@ const FACTS = [
         <figure class="half">
           <img src={`${IMG}/first-hare.webp`} width="1600" height="1121" loading="lazy" alt="First version: the story of the hare and the hawk" />
           <img src={`${IMG}/first-sunbird.webp`} width="1600" height="1119" loading="lazy" alt="First version: the story of the sunbird" />
-          <figcaption class="wide">The first version</figcaption>
+          <figcaption>The first version</figcaption>
         </figure>
       </section>
       <section>
@@ -196,8 +195,8 @@ const FACTS = [
         <p>The search section was the hardest for them. It asks readers to go out and look, and they were reading at home.</p>
       </section>
     </div>
-  </article>
+  </div>
   <script>
     import "../../scripts/a-walk-in-the-park.js";
   </script>
-</SiteLayout>
+</CaseLayout>

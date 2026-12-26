@@ -2,7 +2,7 @@
 // Case study: The Digital Reboot.
 // Styles: src/styles/digital-reboot.css. Images: public/web/digital-reboot/.
 // The one motion: the pile sorts itself into the four folders (src/scripts/digital-reboot.js).
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import CaseLayout from "../../layouts/CaseLayout.astro";
 import "../../styles/digital-reboot.css";
 
 const IMG = "/web/digital-reboot";
@@ -19,30 +19,31 @@ const FACTS = [
   ["Made with", "Figma, Illustrator, paper and board"],
 ];
 
-// The pile: [image, look (ph photo, cd card, ct character), image width, image height,
-//   width, left, top and tilt in the pile, which folder it goes into, "x, y, tilt, size" once it is there].
-// Later pieces sit on top.
+// The pile: [image, look (ph photo, cd card, ct character), image width, image height, width,
+//   middle of the piece in the pile (% from the left, % from the top), tilt, which folder it goes into,
+//   "x, y, tilt" once it is there]. Widths, x and y are for a folder 327 wide. Later pieces sit on top.
+// A piece is the same size in the pile and in its folder.
 const PILE = [
-  ["filled", "ph", 640, 426, 240, 300, 20, -9, 1, "-46,-78,-7,0.62"],
-  ["board", "ph", 640, 582, 270, 560, 40, 8, 3, "60,-92,7,0.6"],
-  ["welcome", "ph", 640, 445, 290, 20, 150, 7, 2, "-40,-84,-6,0.62"],
-  ["sort", "ph", 640, 503, 260, 540, 430, -6, 4, "-34,-88,-5,0.66"],
-  ["full", "cd", 700, 155, 330, 250, 200, -5, 3, "-10,-60,-3,0.6"],
-  ["meme", "cd", 420, 628, 128, 690, 230, -16, 3, "-70,-96,-12,0.72"],
-  ["jumbled", "ph", 640, 445, 280, 110, 420, -8, 2, "48,-96,6,0.62"],
-  ["ohno", "cd", 420, 629, 128, 470, 300, 12, 3, "20,-112,4,0.72"],
-  ["card", "cd", 520, 760, 178, 30, 300, -13, 1, "44,-92,9,0.72"],
-  ["found", "ph", 640, 445, 270, 370, 520, 9, 2, "0,-70,2,0.6"],
-  ["aesthetic", "cd", 420, 628, 128, 640, 560, 15, 3, "86,-84,13,0.72"],
-  ["oops", "cd", 420, 632, 138, 330, 360, -7, 3, "-24,-104,-5,0.72"],
-  ["guess", "ct", 432, 520, 190, 180, 20, -4, 1, "6,-122,-3,0.7"],
-  ["storage", "ct", 520, 427, 220, 430, 150, 6, 3, "2,-128,0,0.62"],
-  ["camera", "ct", 441, 520, 168, 40, 520, -6, 2, "6,-128,3,0.72"],
-  ["box", "ct", 380, 520, 176, 560, 330, 5, 4, "40,-122,4,0.78"],
+  ["filled", "ph", 640, 426, 179, 31, 22, -9, 1, "-46,-78,-7"],
+  ["board", "ph", 640, 582, 194, 83, 24, 8, 3, "60,-92,7"],
+  ["welcome", "ph", 640, 445, 216, 10, 42, 7, 2, "-40,-84,-6"],
+  ["sort", "ph", 640, 503, 206, 69, 74, -6, 4, "-34,-88,-5"],
+  ["full", "cd", 700, 155, 238, 46, 46, -5, 3, "-10,-60,-3"],
+  ["meme", "cd", 420, 628, 111, 94, 48, -16, 3, "-70,-96,-12"],
+  ["jumbled", "ph", 640, 445, 208, 23, 74, -8, 2, "48,-96,6"],
+  ["ohno", "cd", 420, 629, 111, 64, 34, 12, 3, "20,-112,4"],
+  ["card", "cd", 520, 760, 154, 8, 78, -13, 1, "44,-92,9"],
+  ["found", "ph", 640, 445, 194, 50, 82, 9, 2, "0,-70,2"],
+  ["aesthetic", "cd", 420, 628, 111, 88, 80, 15, 3, "86,-84,13"],
+  ["oops", "cd", 420, 632, 119, 37, 62, -7, 3, "-24,-104,-5"],
+  ["guess", "ct", 432, 520, 160, 19, 20, -4, 1, "6,-122,-3"],
+  ["storage", "ct", 520, 427, 164, 52, 17, 6, 3, "2,-128,0"],
+  ["camera", "ct", 441, 520, 145, 35, 84, -6, 2, "6,-128,3"],
+  ["box", "ct", 380, 520, 165, 79, 54, 5, 4, "40,-122,4"],
 ];
 
 // The chart, one line per player: height at "Guessed", height at "Found".
-// The scale runs from 0 apps at the bottom to 602 at the top. The biggest gap is drawn in yellow, below.
+// The scale runs from 0 apps at the bottom to 602 at the top. The biggest gap is the thick line, below.
 const FEWER = [ // guessed right, or too high
   [432.3, 432.3], [446.1, 486.5], [520.5, 525.8], [542.9, 547.1], [552.4, 558.8], [554.6, 554.6], [580.1, 586.4],
   [572.6, 623.7], [600.3, 607.7], [605.6, 610.9],
@@ -55,19 +56,16 @@ const MORE = [ // found more than they guessed
 ];
 ---
 
-<SiteLayout
+<CaseLayout
   title="The Digital Reboot"
   description="Four short games about the clutter on our phones. An interaction design case study by Manasi Shrivastava."
-  section="work"
+  lead="Four short games about the clutter on our phones."
+  facts={FACTS}
+  name="reboot"
 >
-  <article class="case">
     <section class="top" id="top">
-      <div class="intro">
-        <h1>The Digital Reboot</h1>
-        <p class="lead">Four short games about the clutter on our phones.</p>
-      </div>
       <div class="pile" aria-hidden="true">
-      {PILE.map(([name, look, width, height, w, x, y, r, folder, end], i) => (
+      {PILE.map(([name, look, width, height, w, x, y, r, folder, end]) => (
         <img
           class={`pc ${look}`}
           src={`${IMG}/pile/${name}.webp`}
@@ -76,7 +74,8 @@ const MORE = [ // found more than they guessed
           alt=""
           data-f={folder}
           data-s={end}
-          style={`--w:${w};--x:${x};--y:${y};--r:${r}deg;--i:${i}`}
+          data-r={r}
+          style={`--w:${w};--x:${x}%;--y:${y}%;--r:${r}deg;--h:${height / width}`}
         />
       ))}
       </div>
@@ -87,49 +86,48 @@ const MORE = [ // found more than they guessed
       </nav>
     </section>
 
-    <section class="read">
-      <dl>{FACTS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <div class="txt">
-        <h2>Why we made it</h2>
+    <section class="part">
+      <h2>Why we made it</h2>
+      <div class="text">
         <p>Our phones are full of old screenshots, apps we never open and thousands of photos. We don’t notice them the way we notice a messy room.</p>
         <p>For an Interaction Design project during my Master’s, three of us made four games about this. Our question was: how might we help people notice their digital clutter, feel what it does to them, and want to do something about it?</p>
       </div>
     </section>
 
-    <section class="col box told">
+    <section class="part">
       <h2>What people told us</h2>
-      <p class="body">We surveyed 70 to 80 people, mostly students and working professionals, and interviewed some of them.</p>
+      <p class="text">We surveyed 70 to 80 people, mostly students and working professionals, and interviewed some of them.</p>
       <ol class="found">
         <li><h3>Screenshots were the most common mess.</h3><p>68% picked unnecessary screenshots, ahead of unread emails and social media.</p></li>
         <li><h3>Many people clean up late.</h3><p>53% clean up only when things start to feel messy.</p></li>
         <li><h3>Most were interested in an interactive experience.</h3><p>47% said they definitely wanted one, and another 40% said maybe, if it was engaging.</p></li>
       </ol>
-      <div class="body">
+      <div class="text">
         <p>More than half also wanted an app that would clean up for them. We decided not to make one. We didn’t have the time to build it, and many of the students we spoke to hadn’t noticed the problem yet.</p>
         <p>We also asked our classmates to guess how many apps were on their phones, and then count them. Almost nobody got it right.</p>
       </div>
     </section>
 
-    <section class="eve">
+    <section class="part">
       <p class="story">All four games follow one story: it is your best friend’s birthday, it is 11:58 PM, and your phone storage is full.</p>
-      <figure class="bleed">
+      <figure>
         <img src={`${IMG}/whiteboard-plan.webp`} width="1600" height="899" loading="lazy" alt="Whiteboard covered in sketches, with a line mapping how each game should feel" />
-        <figcaption class="cap">Our planning board. The line on the left shows how we wanted each game to feel: fun, frustration, curiosity, realisation.</figcaption>
+        <figcaption>Our planning board. The line on the left shows how we wanted each game to feel: fun, frustration, curiosity, realisation.</figcaption>
       </figure>
     </section>
 
-    <section class="game g1" id="game-1">
+    <section class="part game g1" id="game-1">
       <h2 class="tab"><span>Fun Challenge</span></h2>
-      <p class="body">Guess how many apps and photos you have and how full your phone is, and write it on the card. Then check your phone and write the real numbers.</p>
+      <p class="text">Guess how many apps and photos you have and how full your phone is, and write it on the card. Then check your phone and write the real numbers.</p>
       <img class="card" src={`${IMG}/pile/card.webp`} width="520" height="760" loading="lazy" alt="The Fun Challenge card, with three guesses and three answers to fill in" />
       <img class="who" src={`${IMG}/pile/guess.webp`} width="432" height="520" loading="lazy" alt="" />
     </section>
 
-    <section class="game g2" id="game-2">
+    <section class="part game g2" id="game-2">
       <h2 class="tab"><span>Faded Memories</span></h2>
-      <div class="body">
+      <div class="text">
         <p>You want to post a photo of your friend. Nine photos appear for three seconds, turn over and get jumbled. You have four tries to find the right one. This is the only game on a screen, and I prototyped it in Figma.</p>
-        <p><a class="play" href={PLAY_URL}>Play Faded Memories</a></p>
+        <p><a class="btn" href={PLAY_URL}>Play Faded Memories</a></p>
       </div>
       <div class="screens">
         <img src={`${IMG}/faded-memories-jumbled.webp`} width="1400" height="974" loading="lazy" alt="Faded Memories, nine photos turned over and jumbled" />
@@ -138,35 +136,35 @@ const MORE = [ // found more than they guessed
       </div>
     </section>
 
-    <section class="game g3" id="game-3">
+    <section class="part game g3" id="game-3">
       <h2 class="tab"><span>Clean Sweep</span></h2>
-      <div class="body">
+      <div class="text">
         <p>Now you want to film the party, but there is no space. Delete 15 of the 30 photos in under two minutes. Pick one up, turn it over, place it on the storage bar. Half of them matter: a family photo, a marksheet, a pet, a good meme. You only find out when you turn it over: “Oops! You deleted a precious memory. Now it’s gone forever.” Each one costs you five seconds in the next game.</p>
         <p>The photos are 1.5 × 1 inches, close to the size they appear in a phone gallery.</p>
       </div>
       <img class="hand" src={`${IMG}/clean-sweep-playing.webp`} width="1300" height="1362" loading="lazy" alt="A player placing a photo on the storage bar" />
       <figure class="easel">
         <img src={`${IMG}/clean-sweep-board.webp`} width="1400" height="933" loading="lazy" alt="The Clean Sweep board on an easel, a large computer window with thirty small photos in holders" />
-        <figcaption class="cap">The Clean Sweep board, with 30 small photos.</figcaption>
+        <figcaption>The Clean Sweep board, with 30 small photos.</figcaption>
       </figure>
     </section>
 
-    <section class="game g4" id="game-4">
+    <section class="part game g4" id="game-4">
       <h2 class="tab"><span>Sort It Out!</span></h2>
-      <p class="body">The party is over and everything you saved is in a pile. You have one minute, less your penalties, to sort 24 pieces into four folders: Camera, Screenshots, Documents, Videos.</p>
+      <p class="text">The party is over and everything you saved is in a pile. You have one minute, less your penalties, to sort 24 pieces into four folders: Camera, Screenshots, Documents, Videos.</p>
       <img class="board" src={`${IMG}/sort-it-out.webp`} width="1600" height="1196" loading="lazy" alt="Four paper folders on a board, with a pile of small photos and documents below" />
     </section>
 
-    <section class="read plain">
+    <section class="part">
       <h2>What we left out</h2>
-      <div class="txt">
+      <div class="text">
         <p>Our first version hid QR codes around a cluttered room. The hints confused people, so we changed it to one QR code in pieces that players had to put together. We dropped that too, because not everyone scans the same way and it was hard to fit into a Figma prototype. We also planned an app personality quiz on screen. We ran out of time to build it, so we made Fun Challenge instead, with a printed card and a pen.</p>
       </div>
     </section>
 
-    <section class="col box changed">
+    <section class="part">
       <h2>What we changed after testing</h2>
-      <p class="body">We tested with second-year design students, and kept making changes during the exhibit.</p>
+      <p class="text">We tested with second-year design students, and kept making changes during the exhibit.</p>
       <ol class="found">
         <li><h3>Players see the photos first.</h3><p>In the first version of Faded Memories, players had to pick from photos they had never seen.</p></li>
         <li><h3>The photos show for three seconds.</h3><p>We started with five, which was too long for a guessing game. People were more engaged with three.</p></li>
@@ -176,15 +174,15 @@ const MORE = [ // found more than they guessed
       </ol>
     </section>
 
-    <section class="happened">
+    <section class="part">
       <h2>What happened at the exhibit</h2>
-      <div class="body">
+      <div class="text">
         <p>We charted 39 players’ app counts. <strong>29 had more apps than they thought.</strong> The middle guess was 70 and the middle count was 114. One person guessed about 174 and found 602.</p>
       </div>
       <figure class="plot">
         <p class="ends"><span>Guessed</span><span>Found</span></p>
         <svg class="chart" viewBox="0 0 1000 700" role="img" aria-label="Guessed and found app counts for 39 players. 29 found more apps than they guessed, 8 found fewer and 2 were exactly right. The largest gap is a guess of about 174 against 602 found.">
-          {FEWER.map(([a, b]) => <path class="no" d={`M100 ${a}L890 ${b}`} />)}
+          {FEWER.map(([a, b]) => <path class="low" d={`M100 ${a}L890 ${b}`} />)}
           {MORE.map(([a, b]) => <path class="up" d={`M100 ${a}L890 ${b}`} />)}
           <path class="top" d="M100 495.0L890 40.0"/>
           <text class="n" x="86" y="506.0" text-anchor="end">174</text>
@@ -192,15 +190,15 @@ const MORE = [ // found more than they guessed
           <text class="n" x="86" y="616.6" text-anchor="end">70</text>
           <text class="n" x="904" y="569.8" text-anchor="start">114</text>
         </svg>
-        <figcaption class="cap"><span><i class="s1"></i>Found more than they guessed</span> <span><i class="s2"></i>Guessed right, or too high</span></figcaption>
+        <figcaption><span><i class="s1"></i>Found more than they guessed</span> <span><i class="s2"></i>Guessed right, or too high</span></figcaption>
       </figure>
       <div class="after">
         <img src={`${IMG}/filled-cards.webp`} width="1200" height="1599" loading="lazy" alt="A pile of filled-in Fun Challenge cards" />
         <p>Most players said two minutes was too long to delete 15 photos. Almost all of them then lost 30 to 40 seconds in penalties, so they had deleted six to eight photos they would have wanted to keep.</p>
       </div>
       <div class="said">
-        <p class="body">We put up a board for feedback. This is some of what people wrote.</p>
-        <div class="qs">
+        <div>
+        <p>We put up a board for feedback. This is some of what people wrote.</p>
           <blockquote>“It was a much needed reality check!”</blockquote>
           <blockquote>“Felt like I was actually deleting stuffs, I could feel it ngl!”</blockquote>
           <blockquote>“I didn’t get it. Your point didn’t get across to me.”</blockquote>
@@ -209,15 +207,14 @@ const MORE = [ // found more than they guessed
       </div>
     </section>
 
-    <section class="read plain last">
+    <section class="part">
       <h2>What I would do next</h2>
-      <div class="txt">
+      <div class="text">
         <p>Some players told us the photos meant nothing to them because they weren’t their own. I would use photos closer to each player’s own life. I would also add sound, and give people something small to take home, with a few ways to start clearing their phones.</p>
         <p>I learned how much timing matters in a game, when we cut the photos in Faded Memories from five seconds to three.</p>
       </div>
     </section>
-  </article>
   <script>
     import "../../scripts/digital-reboot.js";
   </script>
-</SiteLayout>
+</CaseLayout>

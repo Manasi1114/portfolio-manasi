@@ -1,82 +1,65 @@
-/* A Walk in the Park case study only. Builds on base.css and site.css.
-   The guidebook stays open beside the words, and its pages turn as you read.
-   Two typefaces (Literata, Dosis), paper and ink; all other colour comes from the drawings and photos. */
-.reading { --col: calc(420 * var(--u)); --pw: min(calc(425 * var(--u)), 53vh); --ph: calc(var(--pw) * 1.4); --under: calc(22 * var(--u)); --gap: calc(30 * var(--u)); position: relative; overflow-x: clip; display: grid; grid-template-columns: var(--col) 1fr; column-gap: calc(40 * var(--u)); padding: 0 0 0 var(--mx); }
-.reading p, .reading dt, .reading dd, .reading figcaption { margin: 0; font: 400 var(--t5) / 1.6 var(--s); letter-spacing: 0; text-transform: none; text-wrap: pretty; }
-.reading p + p { margin-top: 0.8em; }
-.reading b { font-weight: 500; }
-.words { grid-column: 1; grid-row: 1; position: relative; z-index: 1; }
-.words section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: calc(70 * var(--u)) 0; }
-.words section:first-child { justify-content: flex-start; min-height: calc(100vh - 92px); padding-top: calc(12 * var(--u)); }
-/* The title is written in the soil under Manasi's young forest. The drawing runs the full width of the page, behind the book. Sized in em, so it scales as one piece. */
-.wood { position: relative; width: max-content; margin-bottom: 0.74em; padding-top: 1.62em; font-size: calc(124 * var(--u)); }
-.wood::before { content: ""; position: absolute; left: calc(-1 * var(--mx)); top: 1.6em; bottom: -0.3em; width: 100vw; background: #57512f; } /* the soil's own colour, so the title can be read before the drawing loads */
-.words h1 { position: relative; margin: 0 0 0 -0.045em; color: var(--paper); font-size: 1em; line-height: 0.98; letter-spacing: -0.035em; white-space: nowrap; }
-.wood .trees { position: absolute; left: calc(-1 * var(--mx)); top: -0.2em; width: calc(1470 * var(--u)); max-width: none; }
-.words .lead { font-size: var(--s1) !important; line-height: 1.4 !important; text-wrap: balance; }
-.words h2 { margin-bottom: var(--under); font-size: var(--s3); line-height: 1.08; }
-.words dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 1.4em; margin: calc(24 * var(--u)) 0 0; }
-.words dl div { display: contents; }
-.words dt { font-weight: 500; }
-.words figure { margin: calc(30 * var(--u)) 0 0; }
-.words figcaption { margin-top: 8px; }
-.words img { border: 1px solid rgb(9 12 2 / 0.2); }
-.words img + img { margin-top: 14px; }
-.words .free { border: 0; }
-.words blockquote { margin: 0; }
-.words blockquote + blockquote { margin-top: calc(28 * var(--u)); }
-.words blockquote p { font: var(--light) var(--s2) / 1.35 var(--g); }
-.words cite { display: block; margin-top: 6px; font: 400 var(--t5) / 1.6 var(--s); }
-.words .half { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.words .half img + img { margin: 0; }
-.words .half .wide { grid-column: 1 / -1; margin: 0; }
-.words img + .half { margin-top: 14px; }
-.words .after { margin-top: 1em; }
-.words .said { margin-top: calc(44 * var(--u)); }
+/* A Walk in the Park case study only. Builds on look.css and case.css.
+   The guidebook stays open beside the words, and its pages turn as you read. All colour comes from the drawings and photos. */
 
-/* Manasi's drawings. Whole ones sit straight on the paper; any that are cut at an edge sit in a thin frame, with the cut side against it. */
-.words .art { display: block; border: 0; height: auto; }
-.words section > .art, .words .plate, .words .grow { margin-top: var(--gap); margin-bottom: var(--gap); }
-.words section:first-child { position: relative; }
-.words .aside { float: right; width: calc(116 * var(--u)); margin: 0.3em 0 calc(10 * var(--u)) calc(26 * var(--u)); }
-.words .plate { overflow: hidden; border: 1px solid rgb(9 12 2 / 0.2); }
-.words .plate .art { width: 100%; }
-.words .plate.sky { padding-top: calc(24 * var(--u)); }
+/* Manasi's young forest on white, with the title under it. */
+.forest { overflow: hidden; margin-top: -40px; }
+.park .forest img { border-radius: 0; }
+.park h1 { padding-top: 34px; font-size: var(--t5); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+
+.reading { --pw: calc((min(760px, 100vw - 40px) - 40px) * 0.2917); --ph: calc(var(--pw) * 1.4); --gap: 26px; display: grid; grid-template-columns: 5fr 7fr; gap: 40px; padding-top: 60px; }
+.words { min-width: 0; }
+.words section { min-height: 62vh; padding-bottom: 88px; }
+.words section:last-child { min-height: 0; padding-bottom: 0; }
+.words section > p + p { margin-top: 14px; }
+.words h2 { padding-bottom: 20px; text-wrap: balance; }
+.words figure { margin-top: var(--gap); }
+.words img { border: 1px solid var(--line); }
+.words img + img { margin-top: 12px; }
+.words .free, .words .art { border: 0; border-radius: 0; }
+.words .half { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.words .half img + img { margin: 0; }
+.words .half figcaption { grid-column: 1 / -1; padding: 0; }
+.words img + .half { margin-top: 12px; }
+.words .after { margin-top: 20px; }
+.words .said { display: grid; gap: 26px; margin-top: 36px; }
+.words cite { display: block; padding-top: 4px; color: var(--soft); font-style: normal; }
+
+/* Manasi's drawings. Whole ones sit straight on the page; any that are cut at an edge sit in a thin frame, with the cut side against it. */
+.words section > .art, .plate, .grow { margin-block: var(--gap); }
+.words .aside { float: right; width: 92px; margin: 6px 0 10px 20px; }
+.plate { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; }
+.plate.sky { padding-top: 20px; }
 .words .plate.sky .art { width: 104%; max-width: none; margin: 0 -2% -2%; }
-.words .plate.branch { padding: calc(24 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u)) 0; }
-.words .plate.pots { padding-bottom: calc(24 * var(--u)); }
+.plate.branch { padding: 20px 16px 20px 0; }
+.plate.pots { padding-bottom: 20px; }
 .words .plate.pots .art { width: 104%; max-width: none; margin: -2% -2% 0; }
-.words .grow .plate { margin: 0; }
-.words .grow .plate + .plate { margin-top: 14px; }
-.words .flowers { display: grid; grid-template-columns: 1fr 1fr; gap: calc(26 * var(--u)) 14px; margin-top: var(--gap); }
+.grow { display: grid; gap: 12px; }
+.grow .plate { margin: 0; }
+.flowers { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; margin-top: var(--gap); }
 .words .flowers figure { margin: 0; }
-.words .flowers .plate { display: grid; align-items: center; aspect-ratio: 1; margin: 0; padding: 11%; }
-.words .flowers .plate.full { padding: 0; }
-.words .flowers .plate.left { padding: 0 6% 0 0; }
-.stage { z-index: 2; grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; margin-top: calc(-1 * max(92px, 124 * var(--u))); display: grid; place-items: center; }
-/* seen from straight above. The canvas is larger than the book, so a turning page has room. */
+.words .flowers figcaption { padding-top: 6px; }
+.flowers .plate { display: grid; align-items: center; aspect-ratio: 1; margin: 0; padding: 11%; }
+.flowers .plate.full { padding: 0; }
+.flowers .plate.left { padding: 0 6% 0 0; }
+
+/* The book, seen from straight above. The canvas is larger than the book, so a turning page has room. */
+.stage { grid-column: 2; grid-row: 1; z-index: 2; position: sticky; top: calc(var(--bar) + max(40px, (100vh - var(--bar) - var(--ph)) * 0.32)); height: var(--ph); margin-bottom: 40px; }
 .book { position: relative; width: calc(2 * var(--pw)); height: var(--ph); }
 .book canvas { position: absolute; left: -10%; top: -20%; width: 120%; height: 140%; pointer-events: none; }
-.book button { position: absolute; top: 0; width: 50%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.book button { position: absolute; top: 0; width: 50%; height: 100%; }
 .book button:first-of-type { left: 0; }
 .book button:last-of-type { right: 0; }
 .book noscript img { height: 100%; width: auto; margin: 0 auto; }
-/* tablets: more room for the words, a slightly smaller book */
-@media (min-width: 701px) and (max-width: 1100px) {
-  .reading { --col: calc(560 * var(--u)); --pw: calc(385 * var(--u)); --gap: 26px; }
-  .words section { min-height: 80vh; padding: 48px 0; }
-}
+
+/* tablets: a slightly smaller book, so its shadow stays on the screen */
+@media (min-width: 701px) and (max-width: 880px) { .reading { --pw: calc((min(760px, 100vw - 40px) - 40px) * 0.27); } }
+
 @media (max-width: 700px) {
-  .reading { --pw: 43vw; --under: 14px; --gap: 26px; display: block; padding: 0; }
-  .stage { z-index: 5; margin-top: 0; height: calc(var(--ph) + 34px); background: var(--paper); border-bottom: 1px solid rgb(9 12 2 / 0.16); }
-  .words { padding: 0 20px; }
-  .words section, .words section:first-child { min-height: 78vh; justify-content: flex-start; padding: 40px 0 60px; }
-  .words section:last-child { min-height: 0; }
-  .wood { margin-bottom: 0.66em; padding-top: 1.75em; font-size: calc(65 * var(--u)); }
-  .wood::before { top: 1.75em; }
-  .wood .trees { width: calc(800 * var(--u)); }
-  .words dl { margin-top: 24px; }
-  .words figure { margin-top: 24px; }
-  .words .aside { width: 96px; margin-left: 20px; }
-  .words section > .art, .words .plate, .words .grow, .words .flowers { max-width: 460px; }
+  .forest { margin: -24px -20px 0; } /* edge to edge, larger than the screen */
+  .park .forest img { width: 170%; max-width: none; }
+  .park h1 { padding-top: 26px; font-size: min(38px, 9.6vw); }
+  .reading { --pw: 38vw; display: block; padding-top: 0; }
+  .stage { top: var(--bar); z-index: 5; display: grid; place-items: center; height: calc(var(--ph) + 28px); margin: 0 -20px 40px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .words section { min-height: 60vh; padding-bottom: 72px; }
+  .words section > .art, .plate, .grow, .flowers { max-width: 460px; }
 }

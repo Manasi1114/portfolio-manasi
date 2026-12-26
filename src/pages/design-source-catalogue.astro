@@ -1,0 +1,46 @@
+---
+// Source Catalogue (a free tool). The list and the filters are in src/scripts/source-catalogue.js.
+// Look: look.css and pages.css like every page, plus tools.css (shared with Design Styles).
+import PageLayout from "../layouts/PageLayout.astro";
+import "../styles/tools.css";
+---
+
+<PageLayout
+  title="Source Catalogue"
+  description="A curated catalogue of websites, archives, publishers, image libraries and tools for studying and sourcing design, filterable by project, need, usage rights and design style."
+  lead="A resource sandbox categorized and designed to help you explore the elements of visual design better than your usual suspects."
+  kind="tool"
+>
+  <p class="said soft" slot="intro">Updated October 2026. See also <a href="/design/styles">Design Styles</a>.</p>
+
+  <div class="rows find">
+    <section aria-label="Browse by design style">
+      <p class="soft">Browse by design style</p>
+      <div id="fams"><div class="chips" id="stylechips" hidden></div></div>
+    </section>
+  </div>
+
+  <div class="layout">
+    <aside class="rail" aria-label="Filters">
+      <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="railBody">Filters</button>
+      <div class="rail-body" id="railBody">
+        <nav class="blk jump" aria-label="Sections"><span class="blk-h">Jump to</span><ol id="jump"></ol></nav>
+        <label class="blk"><span class="blk-h">Search</span><input id="q" class="search" type="search" placeholder="botanical, Swiss" /></label>
+        <div class="blk"><span class="blk-h">Project</span><div class="picks" id="projects"></div></div>
+        <div class="blk"><span class="blk-h">What you need</span><div class="picks many" id="needs"></div></div>
+        <div class="blk"><span class="blk-h">Rights</span><div class="picks" id="rightsRow"></div></div>
+      </div>
+    </aside>
+    <div class="results">
+      <div class="brief" id="brief" hidden></div>
+      <div class="brief" id="stylepanel" hidden></div>
+      <div class="status soft"><span id="count" aria-live="polite"></span><button id="reset" type="button">Clear filters</button></div>
+      <div id="grid"></div>
+      <p class="fine soft">Images are Wikimedia Commons stand-ins, reshuffled daily; hover for credits. Rights labels are a guide, not legal advice, so check each item’s licence. Descriptions are my own; every site belongs to its owners.</p>
+    </div>
+  </div>
+</PageLayout>
+
+<script>
+  import "../scripts/source-catalogue.js";
+</script>

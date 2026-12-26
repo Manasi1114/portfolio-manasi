@@ -1,22 +1,21 @@
 ---
 // One quote (src/pages/quotes/*.md).
-import SiteLayout from "./SiteLayout.astro";
-import Reading from "../components/Reading.astro";
+import PageLayout from "./PageLayout.astro";
 import { curly, following } from "../data/site.js";
 
 const { frontmatter: f, url } = Astro.props;
 const next = following(import.meta.glob("../pages/quotes/*.md", { eager: true }), url);
 ---
 
-<SiteLayout title={`${f.title}, ${f.author}`} description={f.quote} section="outside">
-  <Reading
-    label="Quote"
-    title={f.title}
-    facts={[["Said by", f.author], ["From", f.bibliography]]}
-    next={{ label: "Next quote", title: next.frontmatter.title, href: next.url, note: next.frontmatter.author }}
-  >
-    <blockquote>“{curly(f.quote)}”</blockquote>
-    <h2>Why it stays with me</h2>
-    <p>{curly(f.thoughts)}</p>
-  </Reading>
-</SiteLayout>
+<PageLayout
+  title={`${f.title}, ${f.author}`}
+  heading={f.title}
+  description={f.quote}
+  lead={[f.author, f.bibliography].filter(Boolean).join(", ")}
+  back={["Quotes", "/quotes"]}
+  next={{ label: "Next quote", title: next.frontmatter.title, href: next.url, note: next.frontmatter.author }}
+  kind="quote"
+>
+  <blockquote>“{curly(f.quote)}”</blockquote>
+  <div class="why"><h2>Why it stays with me</h2><p>{curly(f.thoughts)}</p></div>
+</PageLayout>

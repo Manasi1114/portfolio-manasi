@@ -2,7 +2,7 @@
 // Field report: Ponk Nagari of Surat. One screen: the map on the left opens each stop on the right.
 // Styles: src/styles/fieldwork.css. Script: src/scripts/fieldwork.js. Images: public/web/ponk-nagari/.
 // The one motion: a route draws itself on the map when its stop opens.
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import CaseLayout from "../../layouts/CaseLayout.astro";
 import PonkMap from "../../components/PonkMap.astro";
 import "../../styles/fieldwork.css";
 
@@ -23,7 +23,7 @@ const STOPS = [
     ],
   },
   {
-    title: "Cutting and sorting", mark: "1", line: "#246c44", img: "sort", focus: "40% 60%", alt: "Two women sorting stalks",
+    title: "Cutting and sorting", mark: "1", line: "#246c44", img: "sort", focus: "40% 8%", alt: "Two women sorting stalks",
     text: [
       "Workers hired by the shop owners cut the stalks in the fields. The stalks are bundled and brought to the market by van or auto-rickshaw before they lose moisture.",
       "Time governs every later stage. According to the owners, ponk stays fresh for about 24 hours in the heat and 30 in the cold.",
@@ -98,17 +98,14 @@ const STOPS = [
 ];
 ---
 
-<SiteLayout
+<CaseLayout
   title="Ponk Nagari of Surat"
   description="An ethnography of work, rank and kinship in a seasonal market for green sorghum."
-  section="work"
+  lead="An ethnography of work, rank and kinship in a seasonal market for green sorghum."
+  name="field"
 >
-  <noscript><style>.shop .panels { display: block; } .shop .panel { visibility: visible; margin-bottom: 40px; } .shop .ctrl { display: none; }</style></noscript>
-  <article class="shop" data-stops>
-    <header>
-      <h1>Ponk Nagari of Surat</h1>
-      <p class="lead">An ethnography of work, rank and kinship in a seasonal market for green sorghum.</p>
-    </header>
+  <noscript><style>.shop .stops { display: block; } .shop .stop { visibility: visible; margin-bottom: 40px; } .shop .ctrl { display: none; }</style></noscript>
+  <div class="shop" data-stops>
     <div class="map"><PonkMap /></div>
     <div class="ctrl">
       <div class="tabs">
@@ -121,9 +118,9 @@ const STOPS = [
         <button type="button" data-step="1" aria-label="Next stop">→</button>
       </div>
     </div>
-    <div class="panels" aria-live="polite">
+    <div class="stops" aria-live="polite">
       {STOPS.map((s, i) => (
-        <section class:list={["panel", { on: i === 0 }]} data-p={i}>
+        <section class:list={["stop", { on: i === 0 }]} data-p={i}>
           <img
             src={`/web/ponk-nagari/${s.img}.webp`}
             alt={s.alt}
@@ -134,7 +131,7 @@ const STOPS = [
           />
           <div>
             {s.mark && (
-              <p class="no">
+              <p class="mark">
                 {s.mark}
                 <svg class:list={{ dot: s.dot }} viewBox={s.dot ? "0 0 12 12" : "0 0 46 6"} aria-hidden="true">
                   {s.dot ? <circle cx="6" cy="6" r="6" fill={s.dot} /> : <path d="M1 3H45" stroke={s.line} />}
@@ -143,18 +140,14 @@ const STOPS = [
             )}
             <h2>{s.title}</h2>
             {s.text.map((t) => <p set:html={t} />)}
-            {i === 0 && <dl>{FACTS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-            {s.readings && <p class="src"><b>Readings:</b> <Fragment set:html={s.readings} /></p>}
+            {s.readings && <p class="soft"><b>Readings:</b> <Fragment set:html={s.readings} /></p>}
           </div>
         </section>
       ))}
     </div>
-  </article>
-  <a class="next half" href="/projects/project-2">
-    <span class="lab">Next field report</span>
-    <span><b class="hl">Janatotsav, Seondha</b><i>An ethnographic essay on river, myth and fair at Sankua, in Bundelkhand.</i></span>
-  </a>
+  </div>
+  <dl class="facts">{FACTS.map(([what, fact]) => <div><dt>{what}</dt><dd class="soft">{fact}</dd></div>)}</dl>
   <script>
     import "../../scripts/fieldwork.js";
   </script>
-</SiteLayout>
+</CaseLayout>

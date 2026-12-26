@@ -1,0 +1,42 @@
+---
+// The menu of the new look (look.css): Services and About open a panel, Case studies jumps to the projects.
+// Films and Mind Palace live only in the About panel. The words are in src/data/home.js.
+import { ABOUT_MENU, FILMS, MIND_PALACE, SERVICES } from "../data/home.js";
+
+const { section = "" } = Astro.props;
+const groups = [
+  ["About", ABOUT_MENU],
+  ["Films", FILMS],
+  ["Mind Palace", MIND_PALACE],
+].filter(([, links]) => links.length);
+---
+
+<header class="bar">
+  <div class="col">
+    <a class="name" href="/">Manasi Shrivastava</a>
+    <nav aria-label="Main">
+      <details name="menu">
+        <summary>Services <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1"></path></svg></summary>
+        <div class="panel services">
+          <ul>{SERVICES.map(({ name, id }) => <li><a href={`/#${id}`}>{name}</a></li>)}</ul>
+        </div>
+      </details>
+      <a href="/#work" aria-current={section === "work" ? "true" : undefined}>Case studies</a>
+      <details name="menu">
+        <summary aria-current={section === "about" ? "true" : undefined}>About <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1"></path></svg></summary>
+        <div class="panel about">
+          {groups.map(([group, links]) => (
+            <div>
+              <p>{group}</p>
+              <ul>{links.map(([name, href, note]) => <li><a href={href}>{name}{note && <small>{note}</small>}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import "../scripts/menu.js";
+</script>

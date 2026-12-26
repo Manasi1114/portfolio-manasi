@@ -1,22 +1,20 @@
 ---
 // Poem (src/pages/poetry/*.md). Line breaks in the file are kept on the page.
-import SiteLayout from "./SiteLayout.astro";
-import Reading from "../components/Reading.astro";
+import PageLayout from "./PageLayout.astro";
 import { following } from "../data/site.js";
 
 const { frontmatter: f, url } = Astro.props;
 const next = following(import.meta.glob("../pages/poetry/*.md", { eager: true }), url);
 ---
 
-<SiteLayout title={f.title} description={`${f.title}, by ${f.poet}.`} section="outside">
-  <Reading
-    label={f.mine ? "A poem of mine" : "Poetry"}
-    title={f.title}
-    facts={[["Written by", f.poet]]}
-    plate={{ src: f.image, alt: f.alt, wide: f.wide }}
-    textClass="poem"
-    next={{ label: "Next poem", title: next.frontmatter.title, href: next.url, note: next.frontmatter.poet }}
-  >
-    <slot />
-  </Reading>
-</SiteLayout>
+<PageLayout
+  title={f.title}
+  description={`${f.title}, by ${f.poet}.`}
+  lead={f.mine ? "A poem of mine" : f.poet}
+  back={["Poetry", "/poetry"]}
+  next={{ label: "Next poem", title: next.frontmatter.title, href: next.url, note: next.frontmatter.poet }}
+  kind={f.wide ? "poem wide" : "poem tall"}
+>
+  <img class="plate" slot="picture" src={f.image} alt={f.alt} />
+  <div class="verse"><slot /></div>
+</PageLayout>

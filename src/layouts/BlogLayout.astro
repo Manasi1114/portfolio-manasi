@@ -1,10 +1,9 @@
 ---
 // Blog post (src/pages/posts/*.md and src/pages/blog/*.md).
-import SiteLayout from "./SiteLayout.astro";
-import Reading from "../components/Reading.astro";
-import { following, plain } from "../data/site.js";
+import PageLayout from "./PageLayout.astro";
+import { following } from "../data/site.js";
 
-const { frontmatter: f, url, rawContent } = Astro.props;
+const { frontmatter: f, url } = Astro.props;
 const next = following(
   {
     ...import.meta.glob("../pages/posts/*.md", { eager: true }),
@@ -13,20 +12,18 @@ const next = following(
   url,
 );
 const src = f.image?.url;
-// A post of a sentence or two is set larger.
-const short = rawContent().split(/\s+/).length < 40;
 ---
 
-<SiteLayout title={plain(f.title)} description={f.description} section="outside">
-  <Reading
-    label="Blog"
-    title={f.title}
-    facts={[["Filed under", f.category], ["Written", f.date]]}
-    image={src && !f.portrait && { src, alt: f.alt, caption: f.caption, focus: f.focus }}
-    textClass={short ? "short" : ""}
-    next={{ label: "Next post", title: next.frontmatter.title, href: next.url }}
-  >
+<PageLayout
+  title={f.title}
+  description={f.description}
+  lead={`${f.category}, ${f.date}`}
+  back={["Blog", "/blog"]}
+  next={{ label: "Next post", title: next.frontmatter.title, href: next.url }}
+>
+  {src && !f.portrait && <figure class="photo"><img src={src} alt={f.alt ?? ""} />{f.caption && <figcaption class="soft">{f.caption}</figcaption>}</figure>}
+  <div class="text">
     <slot />
-    {src && f.portrait && <figure><img src={src} alt={f.alt ?? ""} /></figure>}
-  </Reading>
-</SiteLayout>
+    {src && f.portrait && <img class="tall" src={src} alt={f.alt ?? ""} />}
+  </div>
+</PageLayout>

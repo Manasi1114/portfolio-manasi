@@ -1,0 +1,43 @@
+/* Shared by the five case studies. Colours, typefaces, sizes, menu and ending come from look.css. */
+
+.intro { padding: 88px 0 56px; }
+.study h1 { font-size: var(--t4); line-height: 1.17; letter-spacing: -0.04em; }
+.study .lead { max-width: 30em; padding-top: 18px; font-size: var(--t2); line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
+.study :is(dl, dd, blockquote) { margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-top: 44px; }
+.facts div { padding-top: 12px; border-top: 1px solid var(--ink); }
+.study dt { font-weight: 500; }
+.study dd { text-wrap: pretty; }
+.study img { width: 100%; height: auto; border-radius: 6px; }
+
+/* a section: heading, reading text, pictures */
+.study .part { padding-top: 120px; }
+.study .part > h2 + * { margin-top: 20px; }
+.study .text { display: grid; align-content: start; gap: 14px; max-width: 36em; }
+.study .text .btn { display: inline-block; margin-top: 8px; }
+.study strong { font-weight: 600; }
+.study .text + :is(figure, img, div, ol) { margin-top: 40px; }
+.study figcaption { padding-top: 12px; color: var(--soft); }
+
+/* a list of findings: the point on the left, the detail on the right */
+.found li { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: baseline; padding: 14px 0 22px; border-top: 1px solid var(--line); }
+.found li:first-child { border-color: var(--ink); }
+.found h3 { text-wrap: balance; }
+.found p { color: var(--soft); }
+
+/* a number in a circle, as in Process on the homepage */
+.study .no { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid; border-radius: 50%; line-height: 1; }
+
+.next { display: grid; grid-template-columns: 1fr 320px; gap: 26px; margin-top: 140px; padding-top: 26px; border-top: 1px solid var(--ink); text-decoration: none; }
+.next span { display: block; }
+.next b { display: block; padding: 6px 0 8px; font-size: var(--t3); line-height: 1.2; letter-spacing: -0.03em; }
+.next:hover b { text-decoration: underline; text-decoration-thickness: 1px; }
+
+@media (max-width: 700px) {
+  .intro { padding: 44px 0 40px; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 22px 18px; padding-top: 32px; }
+  .study .part { padding-top: 88px; }
+  .study .text + :is(figure, img, div, ol) { margin-top: 32px; }
+  .found li { grid-template-columns: 1fr; gap: 6px; }
+  .next { grid-template-columns: 1fr; margin-top: 100px; }
+}

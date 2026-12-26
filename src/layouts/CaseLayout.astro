@@ -1,0 +1,47 @@
+---
+// The frame around every case study: the homepage's menu, column and ending, the title and facts, and a link to the next project.
+// Look: src/styles/look.css (shared with the homepage) and case.css (case studies only).
+import "../styles/look.css";
+import "../styles/case.css";
+import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { PROJECTS } from "../data/home.js";
+
+const { title, description, lead, facts = [], name } = Astro.props; // name: the page's own class, for its own styles
+const here = PROJECTS.findIndex((p) => p.href === Astro.url.pathname.replace(/\/$/, ""));
+const next = PROJECTS[(here + 1) % PROJECTS.length];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title={`${title} · Manasi Shrivastava`}
+      description={description}
+      fonts="family=DM+Mono:wght@400&family=Instrument+Sans:wght@400;500;600"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header section="work" />
+    <p class="side">[Designing digital experiences]</p>
+
+    <main id="main" class={`col study ${name}`}>
+      <header class="intro">
+        <slot name="title"><h1>{title}</h1></slot>
+        <p class="lead soft">{lead}</p>
+        {facts.length > 0 && <dl class="facts">{facts.map(([what, fact]) => <div><dt>{what}</dt><dd class="soft">{fact}</dd></div>)}</dl>}
+      </header>
+
+      <slot />
+
+      <a class="next" href={next.href}>
+        <span><span class="soft">Next case study</span><b>{next.name}</b><span class="soft">{next.line}</span></span>
+        <img src={`/web/home/xray/${next.pic}-800.webp`} width="800" height="379" loading="lazy" alt="" />
+      </a>
+    </main>
+
+    <Footer />
+  </body>
+</html>

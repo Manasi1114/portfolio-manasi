@@ -1,0 +1,147 @@
+/* The two free tools: Source Catalogue and Design Styles. Builds on look.css and pages.css. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tool [hidden] { display: none !important; }
+
+/* finding a style: families that open into their styles, and a search line */
+.tool .said { max-width: none; }
+.find > :nth-child(n) { padding-bottom: 26px; }
+.fam { display: flex; align-items: baseline; width: 100%; padding: 6px 0; text-align: left; }
+.fam .n { margin-left: auto; color: var(--soft); }
+.fam::after { content: "+"; width: 1.6em; text-align: right; }
+.fam[aria-expanded="true"]::after { content: "–"; }
+.fam[aria-expanded="true"] { font-weight: 500; }
+.tool :is(.fam, .picks button, .fg-tile-hit):hover { text-decoration: underline; text-underline-offset: 0.22em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 14px; }
+.chips.fg-fam-list:not(.is-open) { display: none; }
+.chips button { padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; }
+.chips button:hover { border-color: var(--ink); }
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.search { width: 100%; padding: 6px 0; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: inherit; font: inherit; }
+.search::placeholder { color: var(--soft); opacity: 1; }
+.search:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* ---- Source Catalogue: filters in the narrow column, sources in the wide one ---- */
+.layout { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: 26px; padding-top: 26px; border-top: 1px solid var(--ink); }
+.rail { position: sticky; top: calc(var(--bar) + 16px); align-self: start; max-height: calc(100vh - var(--bar) - 32px); overflow: auto; padding: 4px 10px 4px 4px; margin: -4px 0 0 -4px; scrollbar-width: thin; }
+.rail-toggle { display: none; }
+.rail-body { display: grid; gap: 26px; }
+.blk-h { display: block; padding-bottom: 4px; font-weight: 500; }
+.jump:has(ol:empty) { display: none; }
+.jump a { display: flex; justify-content: space-between; padding: 2px 0; text-decoration: none; }
+.jump a span, .picks .n { margin-left: auto; color: var(--soft); }
+.picks button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 3px 0; line-height: 1.35; text-align: left; }
+.picks button::before { content: ""; flex: none; width: 13px; height: 13px; border: 1px solid var(--ink); border-radius: 50%; }
+.picks.many button::before { border-radius: 2px; }
+.picks button[aria-pressed="true"] { font-weight: 500; }
+.picks button[aria-pressed="true"]::before { background: var(--ink); box-shadow: inset 0 0 0 2px var(--paper); }
+
+.brief { display: grid; gap: 8px; margin-bottom: 26px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 6px; }
+.brief b { font-size: var(--t2); letter-spacing: -0.02em; }
+.brief .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.brief .fam-name { color: var(--soft); }
+.brief button, .status button { text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+.status { display: flex; justify-content: space-between; }
+.grp { padding-top: 44px; }
+.status + #grid .grp:first-child { padding-top: 26px; }
+.grp-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.grp-h span { color: var(--soft); font-size: var(--t1); font-weight: 400; letter-spacing: 0; }
+.card { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 26px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.card h3 a { text-decoration: none; }
+.card h3 { padding-bottom: 4px; }
+.meta, .credit { color: var(--soft); }
+.credit { padding-top: 10px; font-size: var(--t0); }
+.start { padding-top: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-top: 8px; }
+.tag { display: none; }
+.tag.on { display: inline; font-weight: 500; }
+.tags:not(:has(.on)) { display: none; }
+.forstyle { padding-top: 8px; }
+.forstyle .lbl { display: block; font-weight: 500; }
+.forstyle li + li { padding-top: 4px; }
+.empty { padding: 44px 0; font-size: var(--t2); line-height: 1.4; }
+.fine { max-width: 34em; padding-top: 44px; }
+
+/* three prints held from one point; they open like a hand of cards */
+.fan { position: relative; width: 176px; height: 154px; }
+.fp { position: absolute; left: 50%; bottom: 6px; width: 92px; height: 122px; margin-left: -46px; border: 3px solid #fff; background: var(--bed); outline: 1px solid var(--line); transform-origin: 50% 112%; transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.26, 1); }
+.fp img { height: 100%; border-radius: 0; object-fit: cover; }
+.fp-0 { z-index: 3; transform: translateY(-6px); }
+.fp-1 { z-index: 1; transform: rotate(-11deg) translateX(-10px); }
+.fp-2 { z-index: 2; transform: rotate(11deg) translateX(10px); }
+.card:is(:hover, :focus-within) .fp-0 { transform: translateY(-10px); }
+.card:is(:hover, :focus-within) .fp-1 { transform: rotate(-16deg) translateX(-15px); }
+.card:is(:hover, :focus-within) .fp-2 { transform: rotate(16deg) translateX(15px); }
+
+/* ---- Design Styles: fifty plates in five families ---- */
+.fg { --display: var(--sans); } /* what a style's own lettering falls back to */
+.fg-empty { padding-top: 26px; font-size: var(--t2); }
+.fg-group { padding-top: 100px; }
+.fg-group-head { display: grid; grid-template-columns: 1fr auto; gap: 4px 26px; align-items: baseline; padding-bottom: 14px; margin-bottom: 26px; border-bottom: 1px solid var(--ink); }
+.fg-group-head p { grid-row: 2; }
+.fg-group-head span { grid-row: 1; grid-column: 2; }
+.fg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 18px; }
+.fg-tile { position: relative; min-width: 0; container-type: inline-size; }
+.fg-media { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--bed); }
+.fg-media .fg-spec { position: absolute; inset: 0; }
+.fg-photo { position: absolute; inset: 0; height: 100%; border-radius: 0; object-fit: cover; }
+/* each name is set in lettering of its own style */
+.fg-tile-label { padding-top: 10px; font-size: calc(var(--t1) * var(--nfz, 1)); line-height: 1.25; }
+.fg-tile:hover .fg-tile-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.fg-tile-hit { position: absolute; inset: 0; z-index: 3; width: 100%; }
+.fg-foot { display: grid; gap: 16px; max-width: 40em; padding-top: 100px; }
+
+/* one plate, opened */
+.fg-view { width: min(1000px, 100vw - 40px); max-width: none; max-height: calc(100dvh - 40px); padding: 0; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); overflow: hidden; }
+.fg-view[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.fg-view::backdrop { background: rgb(16 19 20 / 0.72); }
+.fg-view-bar { display: flex; align-items: center; gap: 22px; padding: 4px 24px; border-bottom: 1px solid var(--line); }
+.fg-view-bar button { min-height: 44px; }
+.fg-view-bar button:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+.fg-view-bar button:focus-visible { outline-offset: -4px; }
+.fg-view-bar button:disabled { opacity: 0.4; }
+.fg-view-pos { color: var(--soft); }
+.fg-view-close { margin-left: auto; }
+.fg-view-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+.fg-view-spec { container-type: inline-size; overflow-y: auto; border-right: 1px solid var(--line); }
+.fg-ex-img { display: grid; place-items: center; min-height: 260px; background: var(--bed); }
+.fg-ex-img img { width: auto; max-height: min(60vh, 600px); border-radius: 0; }
+.fg-ex figcaption { padding: 14px 24px; }
+.fg-credit, :is(.fg-see, .fg-traits, .fg-use) span, :is(.fg-vs, .fg-mini, .fg-refs) > span, .fg-prompt-head span, .fg-plate { display: block; color: var(--soft); }
+.fg-mini { padding: 0 24px 24px; }
+.fg-mini-slot { width: 132px; margin-top: 6px; container-type: inline-size; border-radius: 6px; overflow: hidden; }
+.fg-view-info { display: grid; align-content: start; gap: 18px; padding: 22px 24px 30px; overflow-y: auto; }
+.fg-d-name { font-size: calc(var(--t4) * var(--nfz, 1)); line-height: 1.1; letter-spacing: 0; }
+.fg-d-name:focus { outline: 0; }
+.fg-plate + .fg-d-name { margin-top: -12px; }
+.fg-vs-link { font-size: var(--t2); font-weight: 500; text-align: left; }
+.fg-vs-link:hover { text-decoration: underline; }
+.fg-prompt { padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 6px; }
+.fg-prompt-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; }
+.fg-copy { padding: 6px 14px; border-radius: 6px; background: var(--ink); color: #fff; }
+.fg-copy:hover { text-decoration: underline; }
+.fg-refs li { padding-top: 4px; }
+
+@media (max-width: 700px) {
+  .find > :nth-child(n) { padding-bottom: 20px; }
+  .fam, .chips button, .picks button, .jump a { min-height: 44px; }
+  .chips button { min-height: 40px; }
+  .layout { grid-template-columns: 1fr; gap: 20px; padding-top: 0; }
+  .rail { top: var(--bar); z-index: 5; max-height: none; margin: 0; padding: 0; overflow: visible; background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .rail-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; font-weight: 500; }
+  .rail-toggle::after { content: "+"; }
+  .rail-toggle[aria-expanded="true"]::after { content: "–"; }
+  .rail-body { display: none; max-height: calc(100dvh - var(--bar) - 60px); overflow: auto; padding: 8px 4px 26px; }
+  .rail.open .rail-body { display: grid; }
+  .card { grid-template-columns: 1fr; gap: 14px; }
+  .fg-group { padding-top: 70px; }
+  .fg-grid { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+  .fg-view { width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  .fg-view-bar { gap: 14px; padding: 4px 20px; }
+  .fg-view-body { display: block; overflow-y: auto; }
+  .fg-view-spec, .fg-view-info { overflow: visible; }
+  .fg-view-spec { border-right: 0; }
+  .fg-ex-img { min-height: 200px; }
+  .fg-ex-img img { max-height: 46dvh; }
+  .fg-ex figcaption, .fg-view-info { padding-inline: 20px; }
+  .fg-mini { padding-inline: 20px; }
+}

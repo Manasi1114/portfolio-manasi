@@ -26,25 +26,6 @@ export const LINKS = [
   ["Download CV", CV_URL],
 ].filter(([, href]) => href);
 
-// Menu of every page except the homepage, whose menu jumps to its own sections.
-export const NAV = [
-  { label: "Work", href: "/#work", section: "work" },
-  { label: "About", href: "/about", section: "about" },
-  { label: "Outside work", href: "/#outside", section: "outside" },
-  { label: "Contact", href: "/#contact", section: "contact" },
-];
-
-// The "Outside work" list: [name, link, kind].
-export const OUTSIDE = [
-  ["Blog", "/blog", "Writing"],
-  ["Bookhouse", "/bookhouse", "Curations"],
-  ["Design Styles", "/design/styles", "Curations"],
-  ["Magazine", "/magazine", "Photos"],
-  ["Poetry", "/poetry", "Writing"],
-  ["Quotes", "/quotes", "Curations"],
-  ["Source Catalogue", "/design-source-catalogue", "Curations"],
-];
-
 // Markdown pages in their "order", and the one that comes after a given page.
 export const inOrder = (files) =>
   Object.values(files).sort((a, b) => (a.frontmatter.order ?? 9) - (b.frontmatter.order ?? 9));
@@ -74,18 +55,21 @@ export const BOOKS = [
   ["Station Eleven", "Emily St. John Mandel"],
 ];
 
-const DAU = " · DAU campus, Gandhinagar";
+const PLACE = "DAU campus, Gandhinagar";
 const PORTRAIT = ["dau7", "uni4", "light2"];
+// Each line is a row on the Magazine page: one photo on its own, or a pair.
 export const PHOTOS = [
-  [["dau9", "Morning light through the trees"], ["dau1", "Benches outside the building"]],
-  [["dau2", "Small white blossoms"], ["dau3", "A window through the bark"], ["dau4", "Looking up into the branches"]],
-  [["dau11", "Shade on the lawn"], ["uni7", "Orange wall, round window"]],
-  [["dau7", "Red blooms in the shade"], ["dau12", "Leaves against a pale sky"]],
-  [["dau10", "The tree-lined road"], ["light2", "Window shadows at noon"]],
-  [["uni4", "An old chair against a warm wall"], ["dau8", "Dry leaves in the grass"]],
+  [["dau9", "Morning light through the trees"]],
+  [["dau1", "Benches outside the building"], ["dau2", "Small white blossoms"]],
+  [["dau3", "A window through the bark"], ["dau4", "Looking up into the branches"]],
+  [["dau11", "Shade on the lawn"]],
+  [["uni7", "Orange wall, round window"], ["dau7", "Red blooms in the shade"]],
+  [["dau12", "Leaves against a pale sky"]],
+  [["light2", "Window shadows at noon"], ["dau10", "The tree-lined road"]],
+  [["dau8", "Dry leaves in the grass"], ["uni4", "An old chair against a warm wall"]],
 ].map((row) =>
-  row.map(([file, cap]) => {
+  row.map(([file, caption]) => {
     const [w, h] = PORTRAIT.includes(file) ? [1066, 1600] : file === "dau9" ? [1600, 961] : [1600, 1066];
-    return { src: `/web/${file}.jpg`, caption: cap + DAU, w, h };
+    return { src: `/web/${file}.jpg`, caption, place: PLACE, w, h };
   }),
 );

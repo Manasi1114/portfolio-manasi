@@ -1,0 +1,120 @@
+/* About, the Mind Palace pages and the two free tools (PageLayout.astro). Colours, typefaces, sizes, menu and ending come from look.css.
+   One pattern: a narrow left column for who, when and what kind, and a wide right column for the thing itself. */
+
+.page { --left: 200px; --bed: #e6ebe9; } /* --bed: the pale grey behind cut-out pictures, as on the homepage */
+.page :is(dl, dd, blockquote) { margin: 0; }
+:where(.page) img { width: 100%; height: auto; border-radius: 6px; }
+.page a:hover { text-decoration-line: underline; }
+
+.intro { padding: 88px 0 56px; }
+.intro h1 { font-size: var(--t4); line-height: 1.17; letter-spacing: -0.04em; text-wrap: balance; }
+.intro .lead { max-width: 30em; padding-top: 18px; font-size: var(--t2); line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
+.back { padding-bottom: 10px; }
+.said { max-width: 25em; padding-top: 32px; }
+
+/* rows: Poetry, Blog, Quotes, and the facts on About */
+.rows > * { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: 26px; padding: 26px 0 60px; border-top: 1px solid var(--ink); }
+.rows > :last-child { padding-bottom: 0; }
+.rows :is(h2, blockquote) { font-size: var(--t3); line-height: 1.25; letter-spacing: -0.03em; }
+.rows :is(h2, blockquote) a { text-decoration: none; }
+.rows blockquote { font-weight: 500; line-height: 1.32; text-wrap: pretty; }
+.rows :is(h2, blockquote) + p { padding-top: 12px; }
+.rows p:first-child:not(:has(+ div > img)), .next > :first-child { padding-top: 5px; } /* level with the larger title beside it */
+.rows .lines { white-space: pre-line; }
+.rows img { margin-bottom: 20px; }
+.rows .tall { width: 200px; }
+
+/* the next poem, post or quote; the other Mind Palace pages */
+.next, .also { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: 26px; margin-top: 140px; padding-top: 26px; border-top: 1px solid var(--ink); text-decoration: none; }
+.next b { display: block; font-size: var(--t3); line-height: 1.25; letter-spacing: -0.03em; }
+.next span span { display: block; padding-top: 6px; }
+.next:hover b { text-decoration: underline; text-decoration-thickness: 1px; }
+.also ul { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+/* ---- Poetry ---- */
+.poetry .intro { display: grid; grid-template-columns: 1fr 230px; column-gap: 26px; }
+.poetry .intro > * { grid-column: 1; }
+.poetry .flower { grid-area: 1 / 2 / span 4; align-self: end; border-radius: 0; }
+
+/* a poem: its picture stays on the left while you read; a wide picture goes on top */
+.verse p { white-space: pre-line; text-wrap: wrap; }
+.verse p + p { padding-top: 1.55em; }
+.poem.tall article { display: grid; grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 40px; padding-top: 88px; }
+.poem.tall .plate { grid-row: 1 / span 2; position: sticky; top: calc(var(--bar) + 32px); }
+.poem.tall .intro { padding: 0 0 40px; }
+.poem.wide .plate { margin-top: 56px; }
+.poem.wide .intro { padding: 40px 0; }
+.poem.wide .verse { margin-left: 140px; } /* its lines are long: keep them whole */
+
+/* ---- a post, a quote ---- */
+.text { max-width: 36em; margin-left: calc(var(--left) + 26px); }
+.text > * + * { margin-top: 16px; }
+.text img { margin-block: 32px; }
+.text :is(strong, h2) { font-weight: 500; }
+.text .tall { width: 320px; }
+.photo { padding-bottom: 56px; }
+.photo figcaption { padding-top: 10px; }
+.quote blockquote { font-weight: 500; font-size: var(--t3); line-height: 1.32; letter-spacing: -0.03em; }
+.quote .why { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: 26px; padding-top: 56px; }
+.quote .why h2 { font-size: var(--t1); line-height: 1.55; letter-spacing: 0; }
+
+/* ---- Bookhouse: the book she is reading now is large, the rest stand on the same line with their real shapes ---- */
+.now { display: grid; grid-template-columns: 310px 1fr; gap: 26px; align-items: end; padding-bottom: 70px; }
+.now h2 { padding-top: 4px; }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px 26px; }
+.shelf li { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 14px; }
+.shelf img { align-self: end; }
+.shelf :is(b, span) { display: block; line-height: 1.4; }
+
+/* ---- Magazine: every photo whole, alone or in pairs of equal height ---- */
+.roll { display: grid; gap: 44px; }
+.roll > div { display: flex; gap: 18px; }
+.roll figure { flex: var(--r) 1 0; min-width: 0; }
+.roll figcaption { padding-top: 10px; line-height: 1.4; }
+.roll figcaption span { display: block; }
+
+/* ---- About ---- */
+.me { display: grid; grid-template-columns: 1fr 300px; gap: 40px; }
+.me > div { display: grid; gap: 16px; align-content: start; }
+.me .act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-top: 16px; }
+.me .portrait { align-self: start; margin-top: 4px; padding: 34px 14px 0; border-radius: 6px; background: var(--bed); }
+.me .portrait img { border-radius: 0; }
+.facts-title { padding: 100px 0 26px; }
+.facts > div { gap: 26px; padding: 14px 0; border-top-color: var(--line); }
+.facts > :first-child { border-top-color: var(--ink); }
+.facts dt { font-weight: 500; }
+.facts dd { text-wrap: pretty; }
+.facts dd b { display: block; }
+
+@media (max-width: 700px) {
+  .intro { padding: 44px 0 40px; }
+  .rows > *, .next, .also { grid-template-columns: 1fr; gap: 10px; }
+  .rows > * { padding: 20px 0 48px; }
+  .rows p:first-child, .next > :first-child { padding-top: 0 !important; }
+  .next, .also { margin-top: 100px; }
+  .rows .tall { width: 160px; }
+
+  .poetry .intro { grid-template-columns: 1fr 110px; }
+  .poetry .intro > :is(h1, .lead) { grid-column: 1; }
+  .poetry .intro .said { grid-column: 1 / -1; }
+  .poetry .flower { grid-area: 1 / 2 / span 2; align-self: start; }
+  .poem.tall article { display: block; padding-top: 32px; }
+  .poem.tall .plate { position: static; width: 220px; }
+  .poem.tall .intro { padding: 32px 0; }
+  .poem.wide .plate { margin-top: 32px; }
+  .poem.wide .intro { padding: 32px 0; }
+  .poem.wide .verse, .text { margin-inline: 0; }
+  .verse p { text-indent: 1.2em hanging each-line; } /* where the browser can: a line too long for the screen continues further in */
+  .quote .why { grid-template-columns: 1fr; gap: 6px; padding-top: 44px; }
+  .photo { padding-bottom: 40px; }
+
+  .now { grid-template-columns: 1fr 1fr; gap: 18px; padding-bottom: 52px; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 40px 18px; }
+  .roll > div { display: grid; gap: 44px; }
+
+  .me { grid-template-columns: 1fr; gap: 32px; }
+  .me .portrait { grid-row: 1; align-self: auto; margin-top: 0; padding: 24px 24px 0; }
+  .me .portrait img { width: 220px; margin-inline: auto; }
+  .facts-title { padding-top: 70px; }
+  .facts > div { grid-template-columns: 1fr; gap: 0; padding: 12px 0; }
+}

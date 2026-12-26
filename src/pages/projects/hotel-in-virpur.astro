@@ -1,8 +1,8 @@
 ---
 // Case study: Hotel in Virpur. The hotel's name is confidential: never add it to this page, its images or file names.
 // Styles: src/styles/hotel-in-virpur.css. Images: public/web/hotel-in-virpur/.
-// The one motion: the register's lines draw in at the top (CSS only).
-import SiteLayout from "../../layouts/SiteLayout.astro";
+// The one motion: the register's margin line is drawn as you read down (CSS only).
+import CaseLayout from "../../layouts/CaseLayout.astro";
 import "../../styles/hotel-in-virpur.css";
 
 const IMG = "/web/hotel-in-virpur";
@@ -16,22 +16,19 @@ const FACTS = [
 ];
 ---
 
-<SiteLayout
+<CaseLayout
   title="Hotel in Virpur"
   description="Giving a small hotel in Virpur, Gujarat, control of its own bookings again. A website designed and built by Manasi Shrivastava."
-  section="work"
+  lead="Giving a small hotel in Virpur, Gujarat, control of its own bookings again."
+  facts={FACTS}
+  name="reg"
 >
-  <article class="reg">
-    <header class="top">
-      <h1>Hotel in Virpur</h1>
-      <p class="lead">Giving a small hotel in Virpur, Gujarat, control of its own bookings again.</p>
-      <dl>
-        {FACTS.map(([name, fact]) => <div><dt>{name}</dt><dd>{fact}</dd></div>)}
-      </dl>
-      <img class="first" src={`${IMG}/first-screen.webp`} width="2000" height="1250" fetchpriority="high" alt="The hotel website’s first screen: a building covered in lights, with a booking form below" />
-      <p class="note">The hotel’s name is hidden to maintain confidentiality.</p>
-    </header>
+  <figure>
+    <img src={`${IMG}/first-screen.webp`} width="2000" height="1250" fetchpriority="high" alt="The hotel website’s first screen: a building covered in lights, with a booking form below" />
+    <figcaption class="cap">The hotel’s name is hidden to maintain confidentiality.</figcaption>
+  </figure>
 
+  <div class="entries">
     <section class="row">
       <span class="no" aria-hidden="true">1</span>
       <div class="in"><h2>Why the hotel wanted a website</h2>
@@ -67,7 +64,7 @@ const FACTS = [
         <p>The guest fills in the form and this message appears below it:</p>
         <blockquote><p>“Jai Jalaram. I would like to book the Three-bed Room at the hotel from Fri, 15 Jan to Sun, 17 Jan (2 nights) for 4 guests, with an extra mattress for the 4th guest, and breakfast for everyone. Is it available, and what is the price?”</p></blockquote>
         <p>The guest can change it in WhatsApp before pressing send. It goes straight to the hotel manager. Nothing is booked or paid on the website.</p>
-        <div class="bar">
+        <div class="onphone">
           <img src={`${IMG}/phone-first.webp`} width="780" height="1688" loading="lazy" alt="The first screen on a phone, with the booking button at the bottom" />
           <p>On phones, a “Book a room” button stays at the bottom of the screen, next to a WhatsApp button.</p>
         </div>
@@ -81,12 +78,12 @@ const FACTS = [
         <p>There are four kinds of room, for two, three, four and six people. With extra mattresses, the largest takes ten.</p></div>
       <p class="note">The Rooms page has a list that starts with the number of people and tells you which room to pick.</p>
       <div class="town">
-        <img class="t1" src={`${IMG}/which-room.webp`} width="780" height="1920" loading="lazy" alt="“Which room for your group?”, a list from 2 people to more than 10" />
         <div>
+          <img src={`${IMG}/which-room.webp`} width="780" height="1920" loading="lazy" alt="“Which room for your group?”, a list from 2 people to more than 10" />
           <p>The site also has a page on Jalaram Bapa’s life, plans for one, two or three nights, and places to see nearby.</p>
-          <img class="t2" src={`${IMG}/town.webp`} width="1600" height="1359" loading="lazy" alt="The page about Jalaram Bapa" />
         </div>
-        <img class="t3" src={`${IMG}/plan.webp`} width="780" height="2752" loading="lazy" alt="Plan your visit, with a one-night plan and places nearby" />
+        <img src={`${IMG}/plan.webp`} width="780" height="2752" loading="lazy" alt="Plan your visit, with a one-night plan and places nearby" />
+        <img class="t2" src={`${IMG}/town.webp`} width="1600" height="1359" loading="lazy" alt="The page about Jalaram Bapa" />
       </div>
     </section>
 
@@ -113,5 +110,5 @@ const FACTS = [
         <p>The site is only in English for now. Hindi and Gujarati drafts are ready for the hotel to check.</p>
         <p>I have also added a private page where the hotel can sign in and put up its own photos, of the hotel and of Jalaram Jayanti each year. They show in the gallery straight away, so it won’t need me for every new photo.</p></div>
     </section>
-  </article>
-</SiteLayout>
+  </div>
+</CaseLayout>

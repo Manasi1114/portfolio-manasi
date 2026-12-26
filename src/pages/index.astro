@@ -1,325 +1,158 @@
 ---
-// Homepage: "Letters from an open book".
-// It has its own styles (src/styles/home.css) and motion (src/scripts/home.js),
-// so nothing here changes the other pages, which use SiteLayout.
+// Homepage: one narrow column, and a small x-ray box that shows the sketch under the finished work.
+// Words: src/data/home.js. Look: src/styles/look.css (shared) and home.css. The box: src/scripts/home.js.
+import "../styles/look.css";
 import "../styles/home.css";
 import Head from "../components/Head.astro";
-import Menu from "../components/Menu.astro";
-import { CV_URL, EMAIL, LINKS, OUTSIDE, SKILLS } from "../data/site.js";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { ABOUT, PROCESS, PROJECTS, SERVICES, TAGLINE, THESIS, THESIS_PHOTO, TOOLS, WHO } from "../data/home.js";
+import { CV_URL, EMAIL } from "../data/site.js";
 
-const title = "Manasi Shrivastava · UI/UX designer";
-const description =
-  "Researched, designed, then built. Product and interface design by Manasi Shrivastava, shaped by a background in publishing, typography and ecology.";
-
-// The contents page: [name, link, page number, short note], work first and then the designer.
-const CHAPTERS = [
-  ["Hotel in Virpur", "#hotel", 4, "Client website"],
-  ["The Digital Reboot", "#digital-reboot", 6, "Master’s project"],
-  ["Fieldwork", "#fieldwork", 8, "Two field studies"],
-  ["A Walk in the Park", "#walk", 10, "Printed guidebook"],
-  ["How I work", "#how", 12],
-  ["What I bring", "#skills", 14],
-  ["Outside work", "#outside", 16],
-];
-const PARTS = [
-  ["Selected work", "main", CHAPTERS.slice(0, 4)],
-  ["The designer", "more", CHAPTERS.slice(4)],
-] as const;
-
-// The big first letter of each chapter, in the same order, starting with "Contents" itself.
-// pic: [file, left, top, width, height] of the picture inside the letter, on a page 720 wide and 900 tall.
-// extra: the same, for a drawing that sits on top of the letter. size: for a letter too wide for the page.
-const LETTERS = [
-  { page: "--paper", pic: ["letters/trees", -200, 60, 1330, 800] },
-  { page: "--paper", pic: ["letters/lights", -50, 140, 821, 620] },
-  { page: "--sky", pic: ["letters/folders", 45, 110, 630, 660], extra: ["digital-reboot/pile/storage", 262, 545, 262, 215] },
-  { page: "--paper", pic: ["letters/ponk", -190, 60, 1330, 800] },
-  { page: "--teal", pic: ["walk-map", -90, 90, 1010, 716] },
-  { page: "--teal", pic: ["letters/tiger", 45, 110, 630, 660] },
-  { page: "--sky", pic: ["letters/me", 10, 140, 702, 735], size: 670 },
-  { page: "--paper", pic: ["letters/dancers", 45, 110, 630, 660] },
-].map((look, i) => ({ ...look, letter: ["Contents", ...CHAPTERS.map(([name]) => String(name).replace("The ", ""))][i][0], id: `ini-${i}` }));
-
-// The skills written along hexagons, from the inside out: [which of the SKILLS, how many times it fits around].
-// The middle of the drawing is 0, 0. Each path goes around twice, so words can cross the place where it starts.
-const corners = (r: number) => [-60, 0, 60, 120, 180, 240].map((a) => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)].map((n) => Math.round((n * r * 20) / Math.sqrt(3)) / 10));
-const RINGS = [[1, 2], [0, 2], [2, 3], [3, 3], [4, 3]].map(([which, times], i) => {
-  const [kind, skills] = SKILLS[which];
-  const all = corners(208 + i * 36);
-  const lap = all.map((corner, n) => {
-    const [from, to] = [all.at(n - 1)!, all[(n + 1) % 6]].map((side) => corner.map((c, k) => c + ((side[k] - c) * 40) / Math.hypot(...all[0])).map((n) => n.toFixed(1))); // 40: how round the corners are
-    return [`L${from}`, `Q${corner}`, to].join(" ");
-  });
-  return {
-    kind,
-    words: skills.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()),
-    path: `M0 ${all[0][1]}${lap.join("").repeat(2)}L0 ${all[0][1]}`,
-    offsets: Array.from({ length: times }, (_, n) => `${((((i * 0.37) % 1) + n) * 50 / times).toFixed(2)}%`),
-  };
+const PIC = "/web/home/xray/";
+// The case studies stand in two uneven columns.
+const COLUMNS = [[0, 2, 4], [1, 3]].map((column) => column.map((i) => ({ ...PROJECTS[i], i })));
+// What the x-ray finds under a picture: a sketch or wireframe, or for the field studies the words of the report.
+const underneath = (file, { sees, at, report }) => ({
+  "data-sees": sees,
+  "data-at": at?.join(),
+  "data-under": report ? undefined : `${PIC}${file}-under.webp`,
+  "data-report": report && JSON.stringify(report),
 });
-const CELL = corners(186); // the yellow one behind the photo
-
-// "Outside work", grouped by kind.
-const KINDS = ["Writing", "Curations", "Photos"].map((kind) => [kind, OUTSIDE.filter((o) => o[2] === kind)] as const);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={title} description={description} />
+    <Head
+      title="Manasi Shrivastava · UI/UX designer"
+      description="I design and build digital experiences with a human-centered approach, using AI tools to provide the best possible design solutions."
+      fonts="family=DM+Mono:wght@400&family=Instrument+Sans:wght@400;500;600"
+    />
+    <noscript><style>.tabs { display: none !important; }</style></noscript>
   </head>
   <body>
-    <a class="skip" href="#contents">Skip to contents</a>
-    <main>
-      <!-- Pages 0–1: opening -->
-      <section class="sp hero" id="top">
-        <div class="right"></div>
-        <Menu />
+    <a class="skip" href="#work">Skip to case studies</a>
+    <Header />
+    <p class="side">[Designing digital experiences]</p>
+    <button class="xray-all" type="button" aria-pressed="false" hidden>[X-ray the page]</button>
 
-        <div class="front">
-          <p class="lab">UI/UX designer, <span class="w">open to roles in Bangalore</span></p>
-          <h1 id="tag" aria-label="Researched, designed, then built.">
-            <span class="l" aria-hidden="true">Researched,</span>
-            <span class="l" aria-hidden="true">designed, then</span>
-            <span class="l big" aria-hidden="true">built.</span>
-          </h1>
-          <p class="lead intro">
-            Product and interface design, shaped by a background in publishing, typography and ecology.
-          </p>
-          <p class="act">
-            <a class="btn" href="#work">See selected work</a>
-            <a href={`mailto:${EMAIL}`}>Email me</a>
-          </p>
-        </div>
-        <div class="who">
-          <p class="v hey">Hello,<br />I’m Manasi.</p>
-          <img
-            class="me"
-            src="/web/home/portrait.webp"
-            width="800"
-            height="1017"
-            alt="Manasi, smiling, in an embroidered cotton kurta"
-            fetchpriority="high"
-          />
-        </div>
-      </section>
+    <!-- home.js puts a second copy of everything in .finished underneath it, drawn as an x-ray. -->
+    <div class="stack">
+      <div class="finished">
+        <main>
+          <section class="col hero">
+            <h1>{TAGLINE[0]}&thinsp; <span class="gap">{TAGLINE[1]}</span> {TAGLINE[2]}</h1>
+            <span class="pic me" {...underneath("me", { sees: "wireframe" })}>
+              <img src={`${PIC}me.webp`} width="300" height="360" alt="Manasi, smiling" />
+            </span>
+            <p class="who soft">{WHO}</p>
+            <p class="act"><a class="btn" href={`mailto:${EMAIL}`}>Email me</a><a href={CV_URL}>Download CV</a></p>
+          </section>
 
-      <!-- Pages 2–3: contents. Pointing at a chapter changes the big letter on the left page. -->
-      <section class="sp toc" id="contents">
-        <div class="ini" aria-hidden="true">
-          {LETTERS.map(({ page, pic, extra, size = 830, letter, id }, i) => (
-            <svg viewBox="0 0 720 900" class:list={{ on: i === 0 }} style={`background: var(${page})`}>
-              <clipPath id={id}><text x="360" y={450 + 0.35 * size} style={`font-size: ${size}px`}>{letter}</text></clipPath>
-              <g clip-path={`url(#${id})`}>
-                <rect width="720" height="900" fill="#f3ead9" />
-                <image data-src={`/web/home/${pic[0]}.webp`} x={pic[1]} y={pic[2]} width={pic[3]} height={pic[4]} preserveAspectRatio="xMidYMid slice" />
-              </g>
-              {extra && <image data-src={`/web/${extra[0]}.webp`} x={extra[1]} y={extra[2]} width={extra[3]} height={extra[4]} />}
-            </svg>
-          ))}
-        </div>
-        <div class="c">
-          <h2>Contents</h2>
-          {PARTS.map(([part, look, chapters]) => (
-            <p class="lab">{part}</p>
-            <ol class={look}>
-              {chapters.map(([name, href, page, note]) => (
-                <li><a href={String(href)}><span class="hl">{name}</span><small>{note}</small><span>{page}</span></a></li>
+          <section class="col show" aria-label="Projects at a glance">
+            <div class="slides">
+              {PROJECTS.map(({ name, href, pic, wide }, i) => (
+                <a class:list={["pic", { on: i === 0 }]} href={href} tabindex="-1" data-slide={i} {...underneath(pic, wide)}>
+                  <img
+                    src={`${PIC}${pic}.webp`}
+                    srcset={`${PIC}${pic}-800.webp 800w, ${PIC}${pic}.webp 1520w`}
+                    sizes="(max-width: 800px) calc(100vw - 40px), 760px"
+                    width="1520"
+                    height="720"
+                    alt={`${name}. ${wide.alt}`}
+                    loading={i ? "lazy" : "eager"}
+                    fetchpriority={i ? undefined : "high"}
+                  />
+                </a>
               ))}
-            </ol>
-          ))}
-        </div>
-        <span class="fo b">3</span>
-      </section>
-
-      <!-- Pages 4–11: the projects. Each article is one spread; on wide screens the pages turn. -->
-      <section class="work" id="work" aria-label="Selected work">
-        <div class="stage">
-          <article class="spread" id="hotel">
-            <div class="pg l sky">
-              <b class="giant" aria-hidden="true">H</b>
-              <img class="ph ph-1" src="/web/home/hotel-booking.webp" width="741" height="792" alt="Booking form with dates, guests and a Book a room button" />
-              <img class="ph ph-2" src="/web/home/hotel-room.webp" width="741" height="1362" alt="Double Room screen with photos of the room" />
-              <span class="fo a">4</span>
             </div>
-            <div class="pg r">
-              <div class="txt stack">
-                <p class="lab">Client project, website</p>
-                <h2>Hotel in Virpur</h2>
-                <p class="lead">
-                  A booking site for a hotel in Gujarat. Guests choose a room and dates, and the site writes the WhatsApp
-                  message for them.
+            <div class="tabs">
+              {PROJECTS.map(({ name }, i) => <button type="button" data-go={i} aria-pressed={i === 0 ? "true" : "false"}>{name}</button>)}
+            </div>
+            <div class="lines">
+              {PROJECTS.map(({ name, href, line }, i) => (
+                <p class:list={{ on: i === 0 }} data-slide={i}>
+                  <span class="soft">{line}</span><a href={href} aria-label={`See the case study: ${name}`}>See the case study</a>
                 </p>
-                <dl>
-                  <dt>Role</dt><dd>Designed and built</dd>
-                  <dt>Year</dt><dd>2026</dd>
-                  <dt>Language</dt><dd>English</dd>
-                </dl>
-                <p><a href="/projects/hotel-in-virpur">Read the case study</a></p>
-              </div>
-              <span class="fo b">5</span>
+              ))}
             </div>
-          </article>
+          </section>
 
-          <article class="spread" id="digital-reboot">
-            <div class="pg l edge dig">
-              <b class="giant" aria-hidden="true">D</b>
-              <div class="file" aria-hidden="true">
-                <i class="back"></i>
-                <img src="/web/digital-reboot/pile/camera.webp" width="441" height="520" alt="" />
-                <img src="/web/digital-reboot/pile/box.webp" width="380" height="520" alt="" />
-                <img src="/web/digital-reboot/pile/guess.webp" width="432" height="520" alt="" />
-                <i class="front"></i>
-              </div>
-              <span class="fo a">6</span>
-            </div>
-            <div class="pg r">
-              <div class="txt stack">
-                <p class="lab">Master’s project, physical and digital</p>
-                <h2>The Digital Reboot</h2>
-                <p class="lead">Four short games about the clutter on our phones.</p>
-                <dl>
-                  <dt>Role</dt><dd>Idea and concept, the physical games, the digital game’s prototype</dd>
-                  <dt>Year</dt><dd>2025</dd>
-                </dl>
-                <p><a href="/projects/digital-reboot">Read the case study</a></p>
-              </div>
-              <span class="fo b">7</span>
-            </div>
-          </article>
+          <section class="col part" id="services">
+            <h2>Services</h2>
+            <ul class="services-list">
+              {SERVICES.map(({ name, what, id }) => <li id={id}><h3>{name}</h3>{what && <p class="soft">{what}</p>}</li>)}
+            </ul>
+          </section>
 
-          <article class="spread" id="fieldwork">
-            <div class="pg l edge">
-              <b class="giant" aria-hidden="true">F</b>
-              <img class="ponk" src="/web/home/ponk.webp" width="1600" height="953" alt="A bunch of ponk, green sorghum, from the Surat market" />
-              <span class="fo a">8</span>
-            </div>
-            <div class="pg r">
-              <img class="mela" src="/web/home/seondha.webp" width="1600" height="738" alt="Crowds beside the river Sindh at Seondha" />
-              <div class="txt stack fw">
-                <h2>Fieldwork</h2>
+          <section class="col part" id="work">
+            <h2>Case studies</h2>
+            <div class="cases">
+              {COLUMNS.map((column) => (
                 <div>
-                  <h3><a href="/projects/project-1">Ponk Nagari of Surat</a></h3>
-                  <p>An ethnographic study of a seasonal market in Surat, Gujarat.</p>
+                  {column.map(({ name, href, pic, line, more, card, i }) => (
+                    <a class={`case case-${i}`} href={href}>
+                      <span class="pic" {...underneath(`${pic}-card`, card)}>
+                        <img src={`${PIC}${pic}-card.webp`} width={card.size[0]} height={card.size[1]} alt={card.alt} loading="lazy" />
+                      </span>
+                      <span class="cap"><b>{name}</b><span class="soft">{line} {more}</span></span>
+                    </a>
+                  ))}
                 </div>
-                <div>
-                  <h3><a href="/projects/project-2">Janatotsav, Seondha</a></h3>
-                  <p>
-                    A social affair in Seondha, Madhya Pradesh: the river Sindh, the Sankua waterfall and the legends
-                    around it.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
-          </article>
+          </section>
 
-          <!-- The same map sits on both pages, half on each, so it crosses the fold. -->
-          <article class="spread park" id="walk">
-            <div class="pg l teal">
-              <div class="ttl">
-                <p class="lab">Master’s thesis, printed guidebook</p>
-                <h2>A Walk in the Park</h2>
-              </div>
-              <img
-                class="map"
-                src="/web/home/walk-map.webp"
-                width="1112"
-                height="788"
-                alt="An open spread of A Walk in the Park with an illustrated map of Indroda Nature Park"
-              />
-              <span class="fo a">10</span>
+          <section class="col part" id="about">
+            <h2>About me</h2>
+            <div class="words">
+              {ABOUT.map((p) => <p>{p}</p>)}
+              <p><a href="/about">Work experience and skills</a></p>
             </div>
-            <div class="pg r teal">
-              <p class="lead ttl">
-                A guidebook for 10 to 14-year-olds visiting an urban forest park in Gandhinagar.
-              </p>
-              <img class="map" src="/web/home/walk-map.webp" width="1112" height="788" alt="" />
-              <div class="pk">
-                <dl>
-                  <dt>Role</dt><dd>Research, photography, writing, illustration and layout</dd>
-                  <dt>Year</dt><dd>2026</dd>
-                </dl>
-                <p><a href="/projects/a-walk-in-the-park">Read the case study</a></p>
-              </div>
-              <span class="fo b">11</span>
+          </section>
+
+          <section class="col part" id="thesis">
+            <h2>My thesis</h2>
+            <figure class="talk">
+              <span class="pic" {...underneath("thesis", THESIS_PHOTO)}>
+                <img
+                  src={`${PIC}thesis.webp`}
+                  srcset={`${PIC}thesis-800.webp 800w, ${PIC}thesis.webp 1520w`}
+                  sizes="(max-width: 800px) calc(100vw - 40px), 760px"
+                  width="1520"
+                  height="800"
+                  alt={THESIS_PHOTO.alt}
+                  loading="lazy"
+                />
+              </span>
+              <figcaption class="cap soft">{THESIS_PHOTO.caption}</figcaption>
+            </figure>
+            <div class="words">{THESIS.map((p) => <p>{p}</p>)}</div>
+          </section>
+
+          <section class="col part" id="process">
+            <h2>Process</h2>
+            <ol class="steps">
+              {PROCESS.map(([name, what], i) => <li><span class="no" aria-hidden="true">{i + 1}</span><h3><span>{name}</span></h3><p class="soft">{what}</p></li>)}
+            </ol>
+          </section>
+
+          <section class="col part" id="tools">
+            <h2>Free tools</h2>
+            <div class="tools">
+              {TOOLS.map(({ name, href, pic, line, ...xray }) => (
+                <a class="case" href={href}>
+                  <span class="pic" {...underneath(pic, xray)}><img src={`${PIC}${pic}.webp`} width="1200" height="750" alt="" loading="lazy" /></span>
+                  <span class="cap"><b>{name}</b><span class="soft">{line}</span></span>
+                </a>
+              ))}
             </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Pages 12–13 -->
-      <section class="sp fold how" id="how">
-        <div class="c">
-          <h2>How I work</h2>
-          <ol>
-            <li><h3 class="it">Read</h3><p>The people, the content and the place, before anything else.</p></li>
-            <li><h3 class="ol">Sketch</h3><p>Structure on paper before pixels on screen.</p></li>
-            <li><h3>Design</h3><p>Flows, systems and type in Figma.</p></li>
-            <li><h3 class="mo">Build</h3><p>A working prototype in code, so I can see it behave.</p></li>
-          </ol>
-        </div>
-        <img class="bleed" src="/web/digital-reboot/whiteboard-plan.webp" width="1600" height="899" alt="Whiteboard covered in the plan for The Digital Reboot’s four games" />
-        <span class="fo a">12</span>
-      </section>
-
-      <!-- Pages 14–15: the skills as a list, and again as words travelling along hexagons around the photo (home.js) -->
-      <section class="sp fold rings" id="skills">
-        <div class="c">
-          <h2>What I bring</h2>
-          <p class="lead">Skills from computer science, communication design and fieldwork.</p>
-          <dl>{SKILLS.map(([kind, skills]) => <div data-kind={kind}><dt>{kind}</dt><dd>{skills}</dd></div>)}</dl>
-          <p><a href="/about">More about me</a></p>
-        </div>
-        <svg viewBox="-430 -378 860 756" aria-hidden="true">
-          <path fill="var(--yellow)" d={`M${CELL.join("L")}Z`}></path>
-          {RINGS.map(({ kind, words, path, offsets }, i) => (
-            <path id={`ring-${i}`} fill="none" d={path} />
-            <g data-kind={kind}>
-              <text>{offsets.map((at) => <textPath href={`#ring-${i}`} startOffset={at}><tspan>{kind}</tspan>&ensp;{words}</textPath>)}</text>
-            </g>
-          ))}
-          <clipPath id="bust"><path d={`M-300 -378H300V0L${CELL.slice(1, 5).join("L")}L-300 0Z`}></path></clipPath>
-          <g class="pic" clip-path="url(#bust)"><image href="/web/home/portrait.webp" x="-169" y="-218" width="338" height="430"></image></g>
-        </svg>
-        <button class="stop" type="button" hidden>Pause</button>
-        <span class="fo a">14</span><span class="fo b">15</span>
-      </section>
-
-      <!-- Pages 16–17 -->
-      <section class="sp fold two" id="outside">
-        <div class="c">
-          <h2>Outside work</h2>
-          <ul class="ix">
-            {KINDS.map(([kind, pages]) => (
-              <li>
-                <p class="lab">{kind}</p>
-                <ul>{pages.map(([name, href]) => <li><a href={href}><span class="hl">{name}</span></a></li>)}</ul>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="c">
-          <blockquote>
-            They know when to shut up and listen<br />They discern the scent of flowers unseen<br />Autumn leaves fight
-            to hit their feet<br />Birds chirping the morning breeze<br />Secretly nod as they leave their seat.
-          </blockquote>
-          <p class="lab">From <a href="/poetry/poetry-3">“Study of People”</a>, a poem of mine</p>
-        </div>
-        <img class="bleed" src="/web/dau11.jpg" width="1600" height="1066" loading="lazy" alt="Low sun and long shadows on a lawn full of fallen leaves, one of my photos" />
-        <span class="fo a">16</span>
-      </section>
-
-      <!-- Ending -->
-      <section class="sp end" id="contact">
-        <h2 class="v" id="bye" aria-label="Come, say hello.">
-          <span aria-hidden="true">Come, say <mark>hello.</mark></span>
-        </h2>
-        <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <p class="links">{LINKS.map(([name, href]) => <a href={href}>{name}</a>)}</p>
-        <p class="v q lead now" id="now">I’m in India (IST).</p>
-        <small>© 2026 Manasi Shrivastava</small>
-      </section>
-    </main>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    </div>
 
     <script>
       import "../scripts/home.js";

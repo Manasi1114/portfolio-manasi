@@ -1,0 +1,12 @@
+---
+// The ending of the new look (look.css).
+import { EMAIL, LINKS } from "../data/site.js";
+---
+
+<footer class="col ending" id="contact">
+  <p class="hello"><span>Come, say hello.</span></p>
+  <p class="links">
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    {LINKS.map(([name, href]) => <a href={href}>{name}</a>)}
+  </p>
+</footer>

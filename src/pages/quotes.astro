@@ -1,30 +1,25 @@
 ---
 // Quotes. Each one lives in src/pages/quotes.
-import SiteLayout from "../layouts/SiteLayout.astro";
-import Spread from "../components/Spread.astro";
+import PageLayout from "../layouts/PageLayout.astro";
 import { curly, inOrder } from "../data/site.js";
 
 const quotes = inOrder(import.meta.glob("./quotes/*.md", { eager: true }));
-const lead = "Lines worth keeping, and why they stay with me.";
 ---
 
-<SiteLayout title="Quotes" section="outside" description={lead}>
-  <Spread title="Quotes" lead={lead}>
-    <Fragment slot="side">
-      <p class="it">
-        “I have the world’s largest collection of seashells. I keep it on all the beaches of the world… perhaps you’ve
-        seen it.”
-      </p>
-      <p class="lab">Steven Wright</p>
-    </Fragment>
-    <ol class="list">
-      {quotes.map(({ url, frontmatter: f }) => (
-        <li>
-          <blockquote class="it quote"><a class="hl" href={url}>“{curly(f.quote)}”</a></blockquote>
-          <p class="lab"><span>{f.author}{f.bibliography && `, ${f.bibliography}`}</span></p>
-          <p class="why">{curly(f.thoughts)}</p>
-        </li>
-      ))}
-    </ol>
-  </Spread>
-</SiteLayout>
+<PageLayout title="Quotes" lead="Lines worth keeping, and why they stay with me." also>
+  <p class="said" slot="intro">
+    “I have the world’s largest collection of seashells. I keep it on all the beaches of the world… perhaps you’ve seen
+    it.”<br /><span class="soft">Steven Wright</span>
+  </p>
+  <ol class="rows">
+    {quotes.map(({ url, frontmatter: f }) => (
+      <li>
+        <p class="soft">{f.author}{f.bibliography && <><br />{f.bibliography}</>}</p>
+        <div>
+          <blockquote><a href={url}>“{curly(f.quote)}”</a></blockquote>
+          <p>{curly(f.thoughts)}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</PageLayout>

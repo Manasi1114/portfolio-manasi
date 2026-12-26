@@ -1,67 +1,39 @@
-/* The two field reports: Ponk Nagari (.shop, a map that opens each stop) and Janatotsav (.fair, a strip of photos).
-   Each fits on one screen; stops are opened by src/scripts/fieldwork.js. */
+/* The two field reports: Ponk Nagari (.shop, a map that opens each stop) and Janatotsav (.strip, a strip of photos).
+   Builds on look.css and case.css. Each fits on about one screen; stops are opened by src/scripts/fieldwork.js. */
 
-.shop h1, .fair h1 { margin-left: calc(-2 * var(--u)); font-size: var(--s4); }
-.shop h2, .fair h2 { margin-bottom: 8px; font-size: var(--s2); line-height: 1; }
-.shop button, .fair button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.shop button:focus-visible, .fair button:focus-visible, .mk:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-.fair button:focus-visible { outline-offset: -3px; }
-.panel p + p, .words p + p { margin-top: 0.6em; }
-.panel b, .words p b { font-weight: 500; }
-.panel dl, .words dl { display: grid; gap: 4px; margin-top: 14px; }
-.panel dl div, .words dl div { display: grid; grid-template-columns: 8.4em 1fr; }
-.panel dt, .panel dd, .words dt, .words dd { font: 400 18px/1.45 var(--s); letter-spacing: 0; text-transform: none; }
-.panel dt, .words dt { font-weight: 500; }
-.panel p i, .words p i { font: italic 400 0.92em / 1 var(--g); }
-.src { font-size: 16px; }
-:is(.shop, .fair) + .next { padding-top: calc(80 * var(--u)); }
+.field .intro { padding: 44px 0 28px; }
+.field .lead { max-width: none; padding-top: 10px; }
+.field h2 { padding-bottom: 8px; }
+.field p + p { margin-top: 12px; }
 
 /* ---------- Ponk Nagari ---------- */
-.shop {
-  --map-h: calc(100vh - 100 * var(--u) - 24px);
-  display: grid;
-  grid-template: auto 1fr auto / calc(var(--map-h) * 0.667) minmax(0, 1fr);
-  column-gap: calc(56 * var(--u));
-  min-height: max(660px, calc(100vh - 100 * var(--u)));
-  margin-top: calc(100 * var(--u) - max(92px, 124 * var(--u)));
-  padding: 0 var(--mx) 24px;
-}
-.shop .map { grid-area: 1 / 1 / 4 / 2; }
-.shop header { grid-area: 1 / 2; }
-.shop .panels { grid-area: 2 / 2; }
-.shop .ctrl { grid-area: 3 / 2; }
-.shop .lead { margin: 8px 0 calc(24 * var(--u)); }
+.shop { display: grid; grid-template: auto 1fr / 420fr 300fr; column-gap: 40px; }
+.shop .map { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; top: calc(var(--bar) + 24px); }
 
-/* every stop sits in the same place, so nothing jumps */
-.panels { display: grid; }
-.panel {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: calc(32 * var(--u));
-  visibility: hidden;
-}
-.panel.on { visibility: visible; }
-.panel img { height: 0; min-height: 100%; object-fit: cover; }
-.no { display: flex; align-items: center; gap: 12px; font: var(--strong) var(--s1) / 1.2 var(--g); }
-.no svg { width: 46px; height: 6px; stroke-width: 3; stroke-dasharray: 12 5; }
-.no .dot { width: 13px; height: 13px; }
+/* every stop sits in the same place, so nothing jumps. The photo takes the room the words leave. */
+.stops { display: grid; }
+.stop { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 16px; visibility: hidden; }
+.stop.on { visibility: visible; }
+.stop img { flex: 1 0 130px; height: 0; max-height: 260px; object-fit: cover; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.mark svg { width: 46px; height: 6px; stroke-width: 3; stroke-dasharray: 12 5; }
+.mark .dot { width: 12px; height: 12px; }
 
-.ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-.tabs { display: flex; gap: 22px; }
-.shop .tabs button { padding: 2px 0; border-bottom: 2px solid transparent; font-weight: 500; line-height: 1.4; white-space: nowrap; }
-.shop .tabs [aria-pressed="true"] { border-color: var(--ink); }
-.shop .tabs button:hover, .shop .steps button:hover { background: var(--yellow); }
-.steps { display: flex; align-items: center; gap: 14px; }
-.shop .steps button { width: 46px; height: 46px; border: 1.5px solid var(--ink); font-size: 22px; line-height: 1; }
-.count { min-width: 4.2em; text-align: center; }
+.ctrl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; padding-bottom: 16px; }
+.tabs { display: flex; justify-content: space-between; gap: 14px; width: 100%; border-bottom: 1px solid var(--line); }
+.tabs button { min-height: 40px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--soft); white-space: nowrap; }
+.tabs button:hover, .tabs [aria-pressed="true"] { color: var(--ink); }
+.tabs [aria-pressed="true"] { border-color: var(--ink); }
+.steps { display: flex; align-items: center; justify-content: space-between; width: 100%; padding-top: 6px; }
+.steps button { width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 8px; font-size: var(--t2); line-height: 1; }
+.steps button:hover { background: var(--ink); color: var(--paper); }
 
 /* the map: colours and lines are Manasi's own */
 .plan { display: block; width: 100%; height: auto; }
-.plan text { fill: var(--ink); font: 500 15.5px var(--s); }
+.plan text { fill: var(--ink); font: 500 15px var(--sans); letter-spacing: -0.03em; }
 .plan .s { font-size: 14px; }
 .plan .ln, .plan .wall { fill: none; stroke: var(--ink); }
-.plan .wall { stroke-width: 2.5; }
+.plan .wall { stroke-width: 2; }
 .plan .w, .plan .d { opacity: 0.25; transition: opacity 0.25s; }
 .plan .on, .plan.all .w, .plan.all .d { opacity: 1; }
 .plan .w > path { fill: none; stroke-width: 2.2; }
@@ -75,94 +47,63 @@
 .mk { cursor: pointer; }
 .mk circle { fill: var(--paper); stroke: var(--c); stroke-width: 2; }
 .mk .hit { fill: transparent; stroke: none; }
-.plan .mk text { font-size: 16px; }
-.mk:hover circle:not(.hit) { fill: var(--yellow); }
+.plan .mk text { font-size: 16px; letter-spacing: 0; }
+.mk:hover circle:not(.hit) { fill: var(--line); }
 .mk.on circle:not(.hit) { fill: var(--ink); stroke: var(--ink); }
 .plan .mk.on text { fill: var(--paper); }
+.mk:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Janatotsav ---------- */
-.fair {
-  display: flex;
-  flex-direction: column;
-  min-height: max(640px, calc(100vh - 98 * var(--u)));
-  margin-top: calc(98 * var(--u) - max(92px, 124 * var(--u)));
-}
-.fair header { display: flex; align-items: baseline; gap: calc(40 * var(--u)); padding: 0 var(--mx) 18px; }
-.strip { flex: 1; display: flex; gap: 3px; }
-.chapter { flex: 0 1 calc(150 * var(--u)); display: flex; min-width: 0; overflow: hidden; transition: flex-basis 0.45s ease-in-out; }
-.chapter.on { flex: 1 0 60%; }
-.fair .chapter button { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; }
-.fair .chapter.on button { flex: 0 0 50%; cursor: default; }
-.chapter img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.strip { display: flex; gap: 4px; height: 640px; }
+.chapter { flex: 0 1 44px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 6px; transition: flex-basis 0.45s ease-in-out; }
+.chapter.on { flex: 1 0 0; margin-inline: 12px; }
+.chapter.on:first-child { margin-left: 0; }
+.chapter.on:last-child { margin-right: 0; }
+.chapter button { position: relative; flex: 1 0 150px; border-radius: 6px; overflow: hidden; }
+.chapter button:focus-visible { outline-offset: -4px; }
+.chapter.on button { cursor: default; }
+.study .chapter img { position: absolute; inset: 0; height: 100%; border-radius: 0; object-fit: cover; }
 .tag {
   position: absolute;
-  left: 0;
-  bottom: 0;
+  inset: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 6px;
+  gap: 8px;
+  padding: 0 0 14px;
   background: var(--paper);
-  font-weight: 500;
-  line-height: 1.2;
+  line-height: 44px;
   white-space: nowrap;
   writing-mode: vertical-rl;
-  transform: rotate(180deg);
 }
-.tag b { font: var(--strong) var(--s1) / 1 var(--g); transform: rotate(90deg); }
-.chapter button:hover .tag { background: var(--yellow); }
-.chapter.on .tag { display: none; }
-.words { flex: 0 0 0; width: 0; visibility: hidden; }
-.words > div { width: calc(420 * var(--u)); padding: calc(26 * var(--u)) calc(32 * var(--u)); }
-.chapter.on .words { flex: 1 1 50%; visibility: visible; }
-.chapter.on .words > div { width: auto; }
+.tag b { width: 100%; line-height: 1.2; text-align: center; writing-mode: horizontal-tb; }
+.chapter button:hover .tag { background: var(--ink); color: var(--paper); }
+.chapter.on .tag, .strip .words { display: none; }
+.chapter.on .words { display: block; min-width: 300px; padding: 22px 8px 0 0; }
 
-/* ---------- tablets ---------- */
-@media (min-width: 701px) and (max-width: 1180px) {
-  .shop { grid-template: auto auto 1fr / 40vw minmax(0, 1fr); margin-top: 0; }
-  .shop .map { position: sticky; top: 16px; align-self: start; }
-  .shop .ctrl { grid-area: 2 / 2; margin: 0 0 18px; }
-  .shop .panels { grid-area: 3 / 2; }
-  .panel { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 18px; }
-  .panel img { flex: none; height: 260px; min-height: 0; }
-
-  .fair { margin-top: 0; }
-  .chapter { flex-basis: 44px; }
-  .fair .chapter.on button { flex-basis: 42%; }
-  .words > div { width: 38vw; }
-}
-@media (max-width: 960px) {
-  .count { display: none; }
-}
-
-/* ---------- phones ---------- */
+/* ---------- phones: the map moves in on each stop; the strip becomes a list that opens ---------- */
 @media (max-width: 700px) {
-  .shop h1, .fair h1 { font-size: var(--s3); }
-  .shop { display: flex; flex-direction: column; min-height: 0; margin-top: 0; }
-  .shop .lead { margin: 6px 0 12px; }
+  .field .intro { padding: 32px 0 20px; }
+  .shop { display: flex; flex-direction: column; }
+  .shop .map { position: static; align-self: stretch; }
   .plan { height: 300px; }
-  .plan text { font-size: 14px; }
-  .ctrl { margin: 10px 0 14px; }
-  .tabs { gap: 14px; }
-  .steps { gap: 8px; }
-  .shop .steps button { width: 40px; height: 40px; }
-  .panel { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 16px; }
-  .panel img { flex: none; height: 230px; min-height: 0; }
+  .plan text { font-size: 13.5px; }
+  .ctrl { flex-wrap: nowrap; gap: 10px; padding: 8px 0 18px; }
+  .tabs { gap: 12px; width: auto; border: 0; }
+  .tabs button { min-height: 44px; }
+  .steps { width: auto; gap: 6px; padding: 0; }
+  .steps button { width: 40px; }
+  .count { display: none; }
+  .stop { flex-direction: column-reverse; justify-content: flex-end; }
+  .stop img { flex: none; height: 230px; }
 
-  .fair { min-height: 0; margin-top: 0; }
-  .fair header { display: block; padding-bottom: 14px; }
-  .fair .lead { margin-top: 6px; }
-  .strip, .chapter { display: block; }
-  .chapter { margin-bottom: 3px; }
-  .fair .chapter button { display: block; width: 100%; height: 56px; }
-  .fair .chapter.on button { height: 210px; }
-  .tag { top: 8px; bottom: auto; padding: 9px 14px 9px 20px; writing-mode: horizontal-tb; transform: none; }
-  .tag b { transform: none; }
-  .words { display: none; }
-  .chapter.on .words { display: block; width: auto; }
-  .chapter.on .words > div { padding: 18px 20px 24px; }
+  .strip, .chapter { display: block; height: auto; }
+  .chapter, .chapter.on { margin: 0 0 4px; }
+  .chapter button { display: block; width: 100%; height: 56px; }
+  .chapter.on button { height: 210px; }
+  .tag { inset: 6px auto 6px 0; padding: 0 14px 0 12px; border-radius: 0 6px 6px 0; line-height: 1.2; writing-mode: horizontal-tb; }
+  .tag b { width: auto; }
+  .chapter.on .words { min-width: 0; padding: 18px 0 28px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .plan .on .rv { animation: none; }
+@media (max-width: 380px) {
+  .ctrl { flex-wrap: wrap; }
 }

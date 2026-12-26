@@ -4,7 +4,7 @@
   // the pages the book shows for each part of the story: [left, right, page number]
   const SPREADS = [['front', '', 0], ['p14', 'p15', 14], ['p92', 'p93', 92], ['p18', 'p19', 18], ['p26', 'p27', 26], ['p50', 'p51', 50], ['p52', 'p53', 52], ['p76', 'p77', 76], ['p78', 'p79', 78], ['p58', 'p59', 58], ['p86', 'p87', 86], ['back', '', 108]];
   const DIR = '/web/a-walk-in-the-park/book/', TIME = 1150, H = 1.4; // a page is 1 wide and 1.4 tall
-  const book = document.querySelector('.book'), canvas = book.querySelector('canvas'), secs = [...document.querySelectorAll('.words section')], still = matchMedia('(prefers-reduced-motion: reduce)');
+  const book = document.querySelector('.book'), canvas = book.querySelector('canvas'), secs = [document.querySelector('.intro'), ...document.querySelectorAll('.words section')], still = matchMedia('(prefers-reduced-motion: reduce)');
   const VERT = `#version 300 es
 in vec2 a; out vec2 v; void main() { v = a; gl_Position = vec4(a, 0., 1.); }`;
   // One page rolls over a cylinder that lies at a slant and travels from the bottom corner to the spine.

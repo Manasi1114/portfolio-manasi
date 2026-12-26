@@ -1,26 +1,20 @@
 ---
 // Magazine. Photos and their rows are PHOTOS in src/data/site.js.
-import SiteLayout from "../layouts/SiteLayout.astro";
+import PageLayout from "../layouts/PageLayout.astro";
 import { PHOTOS } from "../data/site.js";
-
-const lead = "Photographs from campus, cities and the light in between.";
 ---
 
-<SiteLayout title="Magazine" section="outside" description={lead}>
-  <div class="open">
-    <h1>Magazine</h1>
-    <p class="lead">{lead}</p>
-  </div>
+<PageLayout title="Magazine" lead="Photographs from campus, cities and the light in between." also>
   <div class="roll">
     {PHOTOS.map((row, r) => (
       <div>
         {row.map((p) => (
           <figure style={`--r: ${(p.w / p.h).toFixed(3)}`}>
             <img src={p.src} width={p.w} height={p.h} alt={p.caption} loading={r ? "lazy" : "eager"} />
-            <figcaption class="cap">{p.caption}</figcaption>
+            <figcaption>{p.caption}<span class="soft">{p.place}</span></figcaption>
           </figure>
         ))}
       </div>
     ))}
   </div>
-</SiteLayout>
+</PageLayout>

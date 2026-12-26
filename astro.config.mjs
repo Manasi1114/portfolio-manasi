@@ -17,9 +17,9 @@ export default defineConfig({
   redirects: {
     '/projects': '/#work',
     '/work': '/#work',
-    '/design': '/#outside',
+    '/design': '/#tools',
     '/socials': '/#contact',
-    '/sitemap': '/#contents',
+    '/sitemap': '/',
   },
 
   vite: {

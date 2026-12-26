@@ -1,0 +1,123 @@
+/* The new look (December 2026): one narrow column in the middle of the screen, white around it.
+   Typefaces: Instrument Sans for everything, DM Mono only for the x-ray's small labels.
+   Colours: ink on white, a softer grey for second lines, one hairline. No accent colour.
+   Used by every page. home.css, pages.css and case.css add what only their own pages need. */
+
+:root {
+  --ink: #101314;
+  --paper: #fff;
+  --soft: #5a6062; /* second lines */
+  --line: #dcdfdf; /* hairlines */
+
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+
+  /* text sizes: each step is 1.28 times the last (13, 16, 20, 26, 33, 42, 54, 70; 33 and 54 are not used) */
+  --t0: 13px; /* x-ray labels */
+  --t1: 16px; /* reading text, menu, captions */
+  --t2: 20px; /* small headings */
+  --t3: 26px; /* section headings */
+  --t4: clamp(26px, 4.4vw, 42px); /* the tagline */
+  --t5: clamp(42px, 9.2vw, 70px); /* "Come, say hello." */
+
+  --col: min(760px, 100% - 40px); /* the column: 760 wide, or the screen less 20 on each side */
+  --bar: 64px; /* height of the menu */
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 32px); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--t1) / 1.55 var(--sans);
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3, b { font-weight: 500; }
+h2 { font-size: var(--t3); line-height: 1.2; letter-spacing: -0.03em; }
+h3 { font-size: var(--t2); line-height: 1.35; letter-spacing: -0.02em; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:is(a, button, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.col { width: var(--col); margin-inline: auto; }
+.soft { color: var(--soft); }
+.skip { position: absolute; z-index: 30; left: 12px; top: -80px; padding: 12px 18px; background: var(--ink); color: #fff; }
+.skip:focus { top: 12px; }
+.btn {
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { text-decoration: underline; }
+
+/* menu (Header.astro). Each panel is a <details>, so it opens by click, tap or keyboard without any script;
+   menu.js adds opening by pointing at it. */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+.bar > div { position: relative; display: flex; align-items: center; height: var(--bar); border-bottom: 1px solid var(--line); }
+.bar a, .bar summary { text-decoration: none; }
+.bar .name { margin-right: auto; font-weight: 600; letter-spacing: -0.01em; }
+.bar nav { display: flex; gap: 26px; }
+.bar nav > a, .bar summary { display: flex; align-items: center; gap: 7px; height: 44px; cursor: pointer; }
+.bar summary { list-style: none; }
+.bar summary::-webkit-details-marker { display: none; }
+.bar :is(a, summary):hover, .bar [aria-current] { text-decoration: underline; }
+.bar summary svg { transition: transform 0.2s; }
+.bar [open] summary svg { transform: scaleY(-1); }
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 28px 30px;
+  padding: 26px 24px 30px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.panel ul { display: grid; gap: 14px; }
+.panel li a { display: block; line-height: 1.4; }
+.panel small { display: block; color: var(--soft); font-size: 1em; }
+.panel p { padding-bottom: 14px; color: var(--soft); }
+.panel.services ul { grid-template-columns: repeat(3, 1fr); gap: 14px 30px; }
+.panel.about { grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); }
+/* keeps the panel open while the mouse crosses from the word to the panel */
+.bar [open] summary { position: relative; }
+.bar [open] summary::after { content: ""; position: absolute; inset: 100% 0 auto -40px; height: 12px; }
+
+/* "[Designing digital experiences]" up the left side, on screens with room for it */
+.side { position: fixed; z-index: 3; left: 30px; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); pointer-events: none; }
+@media (max-width: 1180px) { .side { display: none; } }
+
+/* ending (Footer.astro) */
+.ending { padding: 180px 0 70px; }
+.ending .hello { font-size: var(--t5); line-height: 1; letter-spacing: -0.055em; font-weight: 500; }
+.ending .links { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 32px; }
+.ending .links a:first-child { margin-right: auto; overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  :root { --bar: 92px; }
+  .bar > div { flex-wrap: wrap; align-content: center; padding-top: 6px; }
+  .bar .name { width: 100%; }
+  .bar nav { gap: 22px; }
+  .panel { max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; }
+  .panel.services ul { grid-template-columns: 1fr 1fr; }
+  .panel li a { padding: 4px 0; }
+  .panel ul { gap: 8px; }
+  .ending { padding: 130px 0 56px; }
+  .ending .links a:first-child { width: 100%; }
+}
+@media (max-width: 480px) {
+  .panel.about ul { grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
